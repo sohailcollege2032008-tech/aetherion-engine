@@ -1,0 +1,104 @@
+ÆTHERION audio verification — 2026-12-17 05:37:48 — elapsed 237.6 s
+
+VOICE_LINES:
+  act 0: start=2.4s dur=4.3s text='Before the first light, there was the engine.'
+  act 1: start=2.4s dur=3.65s text='We gave it a heart of fire.'
+  act 2: start=2.4s dur=4.15s text='Every orbit bends the shape of time.'
+  act 3: start=2.4s dur=4.7s text='Step closer. The horizon is listening.'
+  act 4: start=2.4s dur=5.05s text='Made of nothing. Built to be remembered.'
+
+ACTS (14 s stereo 48 kHz WAV, voice-in-mix):
+  act              LUFS  truePk  smplPk     RMS  crest  centHz  on/s  sil% clip  bands sub/bass/lowmid/mid/hi-mid/treb/air %
+  0 GENESIS       -14.4    -2.3    -2.3   -17.5   15.2    1434   4.9   0.0    0  18.6/13.8/35.0/12.7/9.2/9.0/1.7
+  1 AWAKENING     -15.0    -2.8    -2.9   -17.5   14.7     891   5.6   0.0    0  8.6/32.7/32.4/14.0/7.5/3.9/0.9
+  2 ORBIT         -13.9    -2.2    -2.4   -16.8   14.4     995   7.5   0.0    0  3.1/41.6/24.1/17.0/8.8/4.5/0.9
+  3 RIFT          -13.3    -1.9    -2.0   -16.5   14.5    1464   7.1   0.0    0  5.6/21.7/35.5/18.8/6.8/10.1/1.5
+  4 ETERNITY      -14.1    -2.5    -2.6   -16.2   13.7     712   5.4   0.0    0  20.4/40.2/17.3/12.5/6.0/2.9/0.7
+  lufs/peak targets: -20..-13 LUFS, sample & true peak <= -0.8 dBFS, 0 clipped samples.
+  act distinctness (band-profile L1 fraction | centroid Δ Hz | onset-rate Δ/s):
+    0-1: 0.402 | 543 Hz | 0.71
+    0-2: 0.641 | 439 Hz | 2.57
+    0-3: 0.312 | 30 Hz | 2.21
+    0-4: 0.564 | 722 Hz | 0.50
+    1-2: 0.277 | 103 Hz | 1.86
+    1-3: 0.294 | 572 Hz | 1.50
+    1-4: 0.387 | 179 Hz | 0.21
+    2-3: 0.438 | 469 Hz | 0.36
+    2-4: 0.347 | 282 Hz | 2.07
+    3-4: 0.666 | 752 Hz | 1.71
+
+VOICE-ONLY STEMS (line at 0.35 s):
+  act     dur activeRMS    peak  f0 med active%    first/last s  centHz  pitch10-90
+  0      6.10     -17.2    -2.8    92.8    100%       0.36/4.78    3602  [87.1, 98.0]
+  1      5.45     -17.3    -3.2    93.6     97%       0.44/4.14    2547  [85.7, 99.6]
+  2      5.95     -17.2    -2.6    93.2    100%       0.34/4.64    2816  [85.7, 99.4]
+  3      6.50     -17.1    -2.5    89.9    100%       0.34/5.18    4090  [83.9, 97.0]
+  4      6.85     -18.0    -3.0    91.1     98%       0.44/5.54    2203  [86.8, 97.3]
+
+VOICE-IN-MIX (Act 2 full vs no-voice deterministic render):
+  diff_pre_voice_rms_dbfs: -55.0
+  diff_during_speech_rms_dbfs: -16.05
+  diff_onset_above_-52dbfs_s: 0.92
+  voice_mix_midband_envelope_corr: 0.983
+  voice_mix_envelope_best_corr: 0.983
+  voice_mix_envelope_best_lag_ms: 0
+
+LIVE AUDIOENGINE:
+  PASS  prestart_no_audiocontext
+  PASS  prestart_levels_zero_shape
+  PASS  prestart_noops_safe
+  PASS  start_running
+  PASS  start_levels_nonzero
+  PASS  start_idempotent
+  PASS  all_acts_switch
+  PASS  all_acts_levels_nonzero
+  PASS  surge_audible_levels
+  PASS  setMuted_true_silences_levels
+  PASS  setMuted_false_restores_audio
+  PASS  suspend_zeros_levels
+  PASS  resume_restores_audio
+  PASS  dispose_safe
+  PASS  live_console_clean
+  act 0: max level 0.300, bass 0.799, mid 0.382, treble 0.350, max bin 208 (n=10)
+  act 1: max level 0.306, bass 0.815, mid 0.490, treble 0.339, max bin 211 (n=10)
+  act 2: max level 0.296, bass 0.814, mid 0.545, treble 0.319, max bin 224 (n=10)
+  act 3: max level 0.303, bass 0.811, mid 0.572, treble 0.322, max bin 211 (n=10)
+  act 4: max level 0.295, bass 0.902, mid 0.539, treble 0.323, max bin 235 (n=10)
+  console errors: 0; page errors: 0
+
+CHECKS: 33/33 passed
+  PASS  live.prestart_no_audiocontext
+  PASS  live.prestart_levels_zero_shape
+  PASS  live.prestart_noops_safe
+  PASS  live.start_running
+  PASS  live.start_levels_nonzero
+  PASS  live.start_idempotent
+  PASS  live.all_acts_switch
+  PASS  live.all_acts_levels_nonzero
+  PASS  live.surge_audible_levels
+  PASS  live.setMuted_true_silences_levels
+  PASS  live.setMuted_false_restores_audio
+  PASS  live.suspend_zeros_levels
+  PASS  live.resume_restores_audio
+  PASS  live.dispose_safe
+  PASS  live.live_console_clean
+  PASS  offline_rendered_no_exception
+  PASS  console_errors_zero
+  PASS  page_errors_zero
+  PASS  voice_lines_exact
+  PASS  acts_stereo_48k_14s
+  PASS  acts_no_clipping
+  PASS  acts_peak_le_-0.8dBFS
+  PASS  acts_lufs_-20_to_-13
+  PASS  acts_no_long_silence
+  PASS  acts_differ
+  PASS  genesis_is_sparse_low
+  PASS  orbit_rift_denser_than_genesis_eternity
+  PASS  voice_in_mix_absent_without_voice
+  PASS  voice_in_mix_present_during_speech
+  PASS  voice_stems_no_clipping
+  PASS  voice_stems_peak_le_-0.8dBFS
+  PASS  voice_stems_active_after_lead
+  PASS  voice_deep_f0_78_108hz
+
+RESULT: ALL PASS

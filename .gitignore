@@ -1,0 +1,11 @@
+# Local verification artifacts (kept on the server; reproducible via the scripts)
+verify/shots/
+verify/audio/*.wav
+verify/audio/*.png
+review/*/*.png
+review/*/*.jpg
+review/*/*.webm
+
+# OS noise
+.DS_Store
+node_modules/
