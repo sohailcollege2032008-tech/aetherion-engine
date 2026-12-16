@@ -1,0 +1,12 @@
+{
+  "score-procedural-music-from-scratch": {
+    "prompt": [
+      "(?i)procedural\\s+(music|score)",
+      "(?i)music\\s+from\\s+scratch",
+      "(?i)web\\s*audio\\s+(music|score|synth)",
+      "(?i)(compose|score|make).{0,40}(music|soundtrack).{0,40}(no\\s+samples|from\\s+scratch|zero\\s+assets)",
+      "اعمل موسيقى|موسيقى من الصفر|ساوند\\s*تراك|موسيقى للديمو|موسيقى للفيلم|إزاي السب إيجنت.*موسيقى|صوت.*من الصفر"
+    ],
+    "command": ["^(score|music-from-scratch|procedural-music)\\b"]
+  }
+}
