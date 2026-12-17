@@ -486,7 +486,7 @@ const ACTS = [
         arp: ['F4', 'A4', 'C5', 'E5', 'F5', 'G5', 'A5', 'C6', 'E6', 'F6'], lead: LEADS.orbitF,
       }),
       chord({
-        name: 'Cadd9', root: 'C2', notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'B3', 'D4', 'G4'],
+        name: 'Cmaj9', root: 'C2', notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'B3', 'D4', 'G4'],
         arp: ['C4', 'E4', 'G4', 'B4', 'C5', 'D5', 'E5', 'G5', 'B5', 'D6'], lead: LEADS.orbitC,
       }),
     ],
@@ -544,8 +544,8 @@ const ACTS = [
       }),
     ],
     pad: {
-      hp: 150, cutoff: 1400, q: 1.3, attack: 0.12, release: 0.38, waves: ['sawtooth', 'square', 'sawtooth'],
-      detunes: [-11, 0, 10], pans: [-0.62, 0, 0.62], osc: 0.38, gain: 0.28, lfoRate: 0.19, lfoDepth: 180,
+      hp: 190, cutoff: 1500, q: 1.3, attack: 0.12, release: 0.38, waves: ['sawtooth', 'square', 'sawtooth'],
+      detunes: [-11, 0, 10], pans: [-0.62, 0, 0.62], osc: 0.38, gain: 0.22, lfoRate: 0.19, lfoDepth: 180,
       rev: 0.2, openStart: 0.9, openEnd: 1.1, distort: 1.7,
     },
     acid: { gain: 0.155, cutoff: 600, envAmt: 4.4, q: 10.5, drive: 2.5, fdecay: 0.085, sub: 0.24 },
@@ -821,6 +821,7 @@ function buildGraph(ctx, opts = {}) {
   const voiceHP = biquad(ctx, 'highpass', 115, 0.7);
   const voiceMud = biquad(ctx, 'peaking', 320, 0.9, -2.8);   // cut boxy low-mid
   const voiceEQ = biquad(ctx, 'peaking', 2500, 0.85, 1.0);   // gentle clarity only; no high boost on fricatives
+  const voiceTone = biquad(ctx, 'lowpass', 5200, 0.6);       // soften harsh upper buzz before the compressor
   const voiceComp = ctx.createDynamicsCompressor();
   voiceComp.threshold.value = -22;
   voiceComp.knee.value = 16;
@@ -831,7 +832,8 @@ function buildGraph(ctx, opts = {}) {
   voiceInput.connect(voiceHP);
   voiceHP.connect(voiceMud);
   voiceMud.connect(voiceEQ);
-  voiceEQ.connect(voiceComp);
+  voiceEQ.connect(voiceTone);
+  voiceTone.connect(voiceComp);
   voiceComp.connect(voiceDry);
   voiceDry.connect(preGlue);
 
@@ -1586,10 +1588,10 @@ function scheduleVoiceLine(ctx, graph, act, lineT, opts = {}) {
   // ---- glottal excitation: saw main + slightly detuned shimmer + sub-octave ----
   const voiceG = gainNode(ctx, 0.0001); // voicing envelope on the glottal path
   const branches = [
-    { wave: 'sawtooth', gain: 0.64, mult: 1, detune: 0 },   // glottal buzz
-    { wave: 'triangle', gain: 0.66, mult: 1, detune: 0 },   // soft glottal body (mellower, less bit-crushed)
-    { wave: 'sawtooth', gain: 0.12, mult: 1, detune: 7 },   // +7 cents halo
-    { wave: 'sawtooth', gain: 0.025, mult: 0.5, detune: 0 }, // minimal sub octave (no mud)
+    { wave: 'sawtooth', gain: 0.56, mult: 1, detune: 0 },   // glottal buzz
+    { wave: 'triangle', gain: 0.74, mult: 1, detune: 0 },   // soft glottal body (mellower, less bit-crushed)
+    { wave: 'sawtooth', gain: 0.11, mult: 1, detune: 7 },   // +7 cents halo
+    { wave: 'sawtooth', gain: 0.022, mult: 0.5, detune: 0 }, // minimal sub octave (no mud)
   ];
   const glottalOscs = [];
   for (const b of branches) {
@@ -1605,10 +1607,10 @@ function scheduleVoiceLine(ctx, graph, act, lineT, opts = {}) {
   // four parallel formant bandpass filters fed by the voiced glottal path
   const formantSum = gainNode(ctx, 1);
   const formants = [
-    { f: biquad(ctx, 'bandpass', 500, 5.6), g: gainNode(ctx, 1.0) },
-    { f: biquad(ctx, 'bandpass', 1500, 6.8), g: gainNode(ctx, 0.90) },
-    { f: biquad(ctx, 'bandpass', 2500, 8.2), g: gainNode(ctx, 0.52) },
-    { f: biquad(ctx, 'bandpass', 3500, 7.0), g: gainNode(ctx, 0.18) },
+    { f: biquad(ctx, 'bandpass', 500, 4.8), g: gainNode(ctx, 1.0) },
+    { f: biquad(ctx, 'bandpass', 1500, 5.8), g: gainNode(ctx, 0.90) },
+    { f: biquad(ctx, 'bandpass', 2500, 7.0), g: gainNode(ctx, 0.50) },
+    { f: biquad(ctx, 'bandpass', 3500, 6.2), g: gainNode(ctx, 0.15) },
   ];
   for (const { f, g } of formants) {
     voiceG.connect(f);
@@ -1820,12 +1822,13 @@ function playSurge(ctx, graph, act, now) {
   const dur = 0.62;
 
   // --- rising sweep: saw + sine through an opening lowpass ---
-  const filt = biquad(ctx, 'lowpass', 280, 4.2);
-  filt.frequency.setValueAtTime(280, t);
-  filt.frequency.exponentialRampToValueAtTime(5200, t + dur * 0.93);
+  const filt = biquad(ctx, 'lowpass', 420, 3.8);
+  filt.frequency.setValueAtTime(420, t);
+  filt.frequency.exponentialRampToValueAtTime(6400, t + dur * 0.93);
   const swAmp = gainNode(ctx, 0);
   swAmp.gain.setValueAtTime(0.0001, t);
-  swAmp.gain.exponentialRampToValueAtTime(0.19, t + dur * 0.86);
+  swAmp.gain.exponentialRampToValueAtTime(0.34, t + 0.085);
+  swAmp.gain.exponentialRampToValueAtTime(0.22, t + dur * 0.62);
   swAmp.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.09);
   for (const [wave, lvl, det] of [['sawtooth', 0.62, -6], ['sawtooth', 0.4, 8], ['sine', 0.38, 0]]) {
     const osc = ctx.createOscillator();
@@ -1844,13 +1847,13 @@ function playSurge(ctx, graph, act, now) {
 
   // airy noise whoosh riding the sweep
   const nn = noiseSrc(ctx, tx);
-  const nb = biquad(ctx, 'bandpass', 700, 1.3);
-  nb.frequency.setValueAtTime(700, t);
-  nb.frequency.exponentialRampToValueAtTime(7000, t + dur * 0.92);
+  const nb = biquad(ctx, 'bandpass', 1400, 1.15);
+  nb.frequency.setValueAtTime(1400, t);
+  nb.frequency.exponentialRampToValueAtTime(8200, t + dur * 0.92);
   const ng = gainNode(ctx, 0);
   ng.gain.setValueAtTime(0.0001, t);
-  ng.gain.exponentialRampToValueAtTime(0.055, t + dur * 0.88);
-  ng.gain.linearRampToValueAtTime(0.0001, t + dur + 0.06);
+  ng.gain.exponentialRampToValueAtTime(0.11, t + 0.09);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.06);
   nn.connect(nb); nb.connect(ng);
   routeOut(ng, tx, 1, 0.25, 0.1);
   nn.start(t, 0.2); nn.stop(t + dur + 0.12);
@@ -1861,22 +1864,33 @@ function playSurge(ctx, graph, act, now) {
   sub.frequency.setValueAtTime(74, t);
   sub.frequency.exponentialRampToValueAtTime(42, t + 0.075);
   const sg = gainNode(ctx, 0);
-  percEnv(sg.gain, t, 0.34, 0.008, 0.42, 0.0001);
+  percEnv(sg.gain, t, 0.16, 0.008, 0.30, 0.0001);
   sub.connect(sg);
   routeOut(sg, tx, 1, 0.08, 0);
-  sub.start(t); sub.stop(t + 0.55);
+  sub.start(t); sub.stop(t + 0.42);
+
+  // immediate bright attack at press time: glass ping + airy splash so the surge lands in the upper bands at once
+  playBell(ctx, tx, t, hz(root + 36), { gain: 0.13, dur: 0.62, index: 1.25, ratio: 2.005, rev: 0.36, del: 0.28, tine: 0.26, lp: 11000 });
+  {
+    const sp = noiseSrc(ctx, tx);
+    const sf = biquad(ctx, 'bandpass', 3400, 0.8);
+    const spg = gainNode(ctx, 0);
+    percEnv(spg.gain, t, 0.14, 0.002, 0.17, 0.0001);
+    sp.connect(sf); sf.connect(spg); routeOut(spg, tx, 1, 0.3, 0.1);
+    sp.start(t, 0.31); sp.stop(t + 0.24);
+  }
 
   // tiny bright splash at the sweep crest
-  playCrash(ctx, tx, t + dur * 0.86, { gain: 0.075, decay: 0.55, rev: 0.4, hp: 5200 });
+  playCrash(ctx, tx, t + dur * 0.86, { gain: 0.10, decay: 0.55, rev: 0.4, hp: 5000 });
 
-  // shimmering chime arpeggio in the act's key
+  // shimmering chime arpeggio in the act's key (first notes land inside the attack window)
   const notes = SURGE_NOTES[act].map(hzName);
-  const offsets = [0.06, 0.15, 0.24, 0.34, 0.46];
+  const offsets = [0.015, 0.095, 0.185, 0.285, 0.41];
   for (let i = 0; i < notes.length; i++) {
-    const tt = t + offsets[i] + 0.08;
+    const tt = t + offsets[i] + 0.02;
     playBell(ctx, tx, tt, notes[i], {
-      gain: 0.06 * (i === notes.length - 1 ? 0.9 : 1), dur: 0.86 - i * 0.03, index: 1.05,
-      ratio: 3.01, pan: (i % 2 ? 0.36 : -0.36), rev: 0.46, del: 0.36, tine: 0.2, lp: 9500,
+      gain: 0.10 * (i === notes.length - 1 ? 0.9 : 1), dur: 0.9 - i * 0.03, index: 1.15,
+      ratio: 3.01, pan: (i % 2 ? 0.36 : -0.36), rev: 0.46, del: 0.36, tine: 0.24, lp: 10200,
     });
   }
 }
@@ -1885,11 +1899,24 @@ function playSurge(ctx, graph, act, now) {
 function playTransition(ctx, graph, fromAct, toAct, now) {
   const tx = makeTransient(ctx, graph);
   const t = now + 0.004;
-  playImpact(ctx, tx, t, { gain: 0.29, f0: 92, f1: 32, decay: 1.7, rev: 0.42, wash: 0.1, crash: 0.08 });
+  playImpact(ctx, tx, t, { gain: 0.21, f0: 92, f1: 34, decay: 1.45, rev: 0.42, wash: 0.1, crash: 0.07 });
+  // immediate bright air burst + destination-root ping at t=0 so the switch lands instantly above the sub band
+  {
+    const sp = noiseSrc(ctx, tx);
+    const sf = biquad(ctx, 'bandpass', 2900, 0.7);
+    const spg = gainNode(ctx, 0);
+    percEnv(spg.gain, t, 0.13, 0.002, 0.34, 0.0001);
+    sp.connect(sf); sf.connect(spg); routeOut(spg, tx, 1, 0.35, 0.12);
+    sp.start(t, 0.43); sp.stop(t + 0.42);
+  }
+  {
+    const ch0 = ACTS[toAct].chords[0];
+    playBell(ctx, tx, t, hz(ch0.arpMidis[ch0.arpMidis.length - 1]), { gain: 0.085, dur: 0.9, index: 1.1, ratio: 2.005, rev: 0.45, del: 0.3, tine: 0.22, lp: 10500 });
+  }
   // reverse swell leading into the crash hit
-  playReverseSwell(ctx, tx, t, 0.72, { gain: 0.065 });
+  playReverseSwell(ctx, tx, t, 0.72, { gain: 0.10 });
   // upward riser with slight tail that lands on the new downbeat shimmer
-  playRiser(ctx, tx, t + 0.04, 0.7, { gain: 0.085, f0: 260, f1: 6500, q: 1.1, rev: 0.35 });
+  playRiser(ctx, tx, t + 0.02, 0.7, { gain: 0.125, f0: 460, f1: 7600, q: 1.0, rev: 0.35 });
   const hit = t + 0.74;
   playCrash(ctx, tx, hit, { gain: 0.16, decay: 1.6, rev: 0.42, hp: 4100 });
   // sparkle cluster in the destination key
@@ -2090,7 +2117,7 @@ function triggerChord(ctx, sess, act, chord, chordIdx, bar, time, opts) {
     case 3: {
       const loop = Math.floor(bar / 8);
       const tension = chord.name.indexOf('A7b9') === 0 ? 1.12 : 1.0;
-      playPadChord(ctx, sess, time, chordDur, chord.noteMidis, A.pad, (0.68 + 0.16 * Math.min(loop, 4)) * tension, 0.96);
+      playPadChord(ctx, sess, time, chordDur, chord.noteMidis, A.pad, (0.62 + 0.20 * Math.min(loop, 4)) * tension, 0.96);
       playSub(ctx, sess, time, chordDur, chord.rootMidi, { gain: 0.095, attack: 0.04, release: 0.25, rev: 0.03 });
       break;
     }
@@ -2314,7 +2341,7 @@ function stepRift(ctx, sess, A, bar, s, time, chord, chordIdx, barInChord, opts)
   if (kicks.includes(s)) {
     const heavy = s === 0 || s === 8;
     playKick(ctx, sess, time, {
-      gain: heavy ? 0.56 : 0.46, f0: 178, f1: 47, pitchTime: 0.048, decay: heavy ? 0.28 : 0.24, click: 0.36,
+      gain: (heavy ? 0.50 : 0.40) + 0.05 * Math.min(loop, 2), f0: 178, f1: 47, pitchTime: 0.048, decay: heavy ? 0.28 : 0.24, click: 0.36,
       clickFreq: 3100, rev: 0.025, duck: heavy ? 0.5 : 0.58, duckTime: 0.21, lowpass: heavy ? 0 : 260,
     });
     if (heavy) {
@@ -2325,7 +2352,7 @@ function stepRift(ctx, sess, A, bar, s, time, chord, chordIdx, barInChord, opts)
   // aggressive claps & snares on 2 and 4
   if (s === 4 || s === 12) {
     playSnare(ctx, sess, time, {
-      gain: 0.42, tone: 196, toneEnd: 150, decay: 0.17, noiseDecay: 0.16, rev: 0.22, toneGain: 0.50, noiseGain: 0.90,
+      gain: 0.42 * (0.86 + 0.09 * Math.min(loop, 2)), tone: 196, toneEnd: 150, decay: 0.17, noiseDecay: 0.16, rev: 0.22, toneGain: 0.50, noiseGain: 0.90,
       bright: 1.12, drive: 1.35,
     });
     playClap(ctx, sess, time - 0.003, { gain: 0.27, decay: 0.135, freq: 1550, q: 0.95, rev: 0.22, spread: 0.5, spacing: 0.0095, hp: 560 });
@@ -2353,7 +2380,7 @@ function stepRift(ctx, sess, A, bar, s, time, chord, chordIdx, barInChord, opts)
     const accented = s % 4 === 0 || s === 6 || s === 14;
     if (inHorizon(opts, time)) {
       playAcid(ctx, sess, time, 0.122, chord.rootMidi + off, {
-        gain: acid.gain * (accented ? 1.12 : 0.9), cutoff: acid.cutoff + 45 * Math.min(loop, 3) + (accented ? 150 : 0),
+        gain: acid.gain * (accented ? 1.12 : 0.9) * (0.80 + 0.12 * Math.min(loop, 2)), cutoff: acid.cutoff + 55 * Math.min(loop, 3) + (accented ? 150 : 0),
         envAmt: acid.envAmt + (accented ? 0.6 : 0), q: acid.q, drive: acid.drive, fdecay: acid.fdecay, sub: acid.sub,
       });
     }

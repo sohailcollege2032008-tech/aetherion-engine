@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-12-17 19:08:21",
+  "before_root": "/tmp/aetherion-wip5",
+  "after_root": "/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac",
+  "floors": {
+    "min_ssim8": 0.92,
+    "min_psnr_db": 26.0,
+    "max_mean_abs_255": 4.0
+  },
+  "tiers": {
+    "high": {
+      "console_errors_before": [],
+      "console_errors_after": [],
+      "states": {
+        "intro": {
+          "psnr_db": 27.42,
+          "mean_abs_255": 2.42,
+          "p95_abs_255": 9.0,
+          "p99_abs_255": 47.0,
+          "ssim8_luma": 0.9582,
+          "luma_before": 20.863,
+          "luma_after": 20.43,
+          "luma_delta_pct": -2.08,
+          "passes_floor": true
+        },
+        "genesis": {
+          "psnr_db": 30.43,
+          "mean_abs_255": 1.673,
+          "p95_abs_255": 4.0,
+          "p99_abs_255": 37.0,
+          "ssim8_luma": 0.9764,
+          "luma_before": 16.703,
+          "luma_after": 16.851,
+          "luma_delta_pct": 0.88,
+          "passes_floor": true
+        },
+        "awakening": {
+          "psnr_db": 30.51,
+          "mean_abs_255": 1.846,
+          "p95_abs_255": 5.0,
+          "p99_abs_255": 40.0,
+          "ssim8_luma": 0.9732,
+          "luma_before": 19.768,
+          "luma_after": 19.464,
+          "luma_delta_pct": -1.54,
+          "passes_floor": true
+        },
+        "orbit": {
+          "psnr_db": 30.15,
+          "mean_abs_255": 2.184,
+          "p95_abs_255": 9.0,
+          "p99_abs_255": 41.0,
+          "ssim8_luma": 0.9717,
+          "luma_before": 21.372,
+          "luma_after": 20.676,
+          "luma_delta_pct": -3.26,
+          "passes_floor": true
+        },
+        "rift": {
+          "psnr_db": 29.21,
+          "mean_abs_255": 2.608,
+          "p95_abs_255": 14.0,
+          "p99_abs_255": 45.0,
+          "ssim8_luma": 0.9686,
+          "luma_before": 23.734,
+          "luma_after": 22.833,
+          "luma_delta_pct": -3.8,
+          "passes_floor": true
+        },
+        "eternity": {
+          "psnr_db": 31.49,
+          "mean_abs_255": 1.687,
+          "p95_abs_255": 5.0,
+          "p99_abs_255": 36.0,
+          "ssim8_luma": 0.9748,
+          "luma_before": 16.76,
+          "luma_after": 16.562,
+          "luma_delta_pct": -1.19,
+          "passes_floor": true
+        }
+      }
+    },
+    "soft": {
+      "console_errors_before": [],
+      "console_errors_after": [],
+      "states": {
+        "intro": {
+          "psnr_db": 26.96,
+          "mean_abs_255": 3.049,
+          "p95_abs_255": 12.0,
+          "p99_abs_255": 48.0,
+          "ssim8_luma": 0.9415,
+          "luma_before": 21.507,
+          "luma_after": 20.997,
+          "luma_delta_pct": -2.37,
+          "passes_floor": true
+        },
+        "genesis": {
+          "psnr_db": 29.29,
+          "mean_abs_255": 2.606,
+          "p95_abs_255": 8.0,
+          "p99_abs_255": 41.0,
+          "ssim8_luma": 0.9456,
+          "luma_before": 17.264,
+          "luma_after": 17.098,
+          "luma_delta_pct": -0.96,
+          "passes_floor": true
+        },
+        "awakening": {
+          "psnr_db": 29.21,
+          "mean_abs_255": 2.815,
+          "p95_abs_255": 10.0,
+          "p99_abs_255": 45.0,
+          "ssim8_luma": 0.9433,
+          "luma_before": 19.826,
+          "luma_after": 19.251,
+          "luma_delta_pct": -2.9,
+          "passes_floor": true
+        },
+        "orbit": {
+          "psnr_db": 28.4,
+          "mean_abs_255": 3.169,
+          "p95_abs_255": 13.0,
+          "p99_abs_255": 46.0,
+          "ssim8_luma": 0.9437,
+          "luma_before": 23.255,
+          "luma_after": 22.259,
+          "luma_delta_pct": -4.28,
+          "passes_floor": true
+        },
+        "rift": {
+          "psnr_db": 28.39,
+          "mean_abs_255": 3.625,
+          "p95_abs_255": 17.0,
+          "p99_abs_255": 48.0,
+          "ssim8_luma": 0.9386,
+          "luma_before": 26.111,
+          "luma_after": 24.982,
+          "luma_delta_pct": -4.32,
+          "passes_floor": true
+        },
+        "eternity": {
+          "psnr_db": 30.4,
+          "mean_abs_255": 2.567,
+          "p95_abs_255": 9.0,
+          "p99_abs_255": 40.0,
+          "ssim8_luma": 0.9412,
+          "luma_before": 17.081,
+          "luma_after": 16.792,
+          "luma_delta_pct": -1.69,
+          "passes_floor": true
+        }
+      }
+    }
+  },
+  "failures": [],
+  "all_pass": true
+}

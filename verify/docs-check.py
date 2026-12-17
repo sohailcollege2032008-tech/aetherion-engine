@@ -21,8 +21,9 @@ def ck(name, ok, detail=""):
     print(("PASS " if ok else "FAIL ") + name + (f"  [{detail}]" if detail else ""))
 
 # ---------- source-derived facts ----------
-progs = re.findall(r":\s*P\([A-Z0-9_]+,\s*[A-Z0-9_]+,\s*'[a-z]+'\)", main_js)
-n_progs = len(progs)
+progs = re.findall(r":\s*P\([A-Z0-9_]+,\s*[A-Z0-9_]+,\s*'[A-Za-z0-9_]+'\)", main_js)
+ring_styles = 4 if "ring: [0, 1, 2, 3].map" in main_js else 0
+n_progs = len(progs) + ring_styles
 def seed(name):
     m = re.search(rf"build{name}\((\d+),\s*0x", main_js)
     return int(m.group(1)) if m else None
@@ -34,7 +35,7 @@ n_voices = len(voice_targets)
 bpm = int(re.search(r"const BPM = (\d+);", audio_js).group(1))
 modules = sorted(f for f in os.listdir(os.path.join(ROOT, "js")) if f.endswith(".js"))
 deps_absent = not any(os.path.exists(os.path.join(ROOT, f)) for f in ("package.json", "node_modules", "package-lock.json"))
-ck("source_counts", n_progs == 14 and shards == 150 and ticks == 108 and disk == 6800 and dust == 620 and stars == 1900 and streaks == 300 and points == 9320 and n_acts == 5 and n_voices == 5 and bpm == 96,
+ck("source_counts", n_progs == 16 and shards == 150 and ticks == 108 and disk == 6800 and dust == 620 and stars == 1900 and streaks == 300 and points == 9320 and n_acts == 5 and n_voices == 5 and bpm == 96,
    f"progs={n_progs} shards={shards} ticks={ticks} disk={disk} dust={dust} stars={stars} streaks={streaks} points={points} acts={n_acts} voices={n_voices} bpm={bpm}")
 ck("zero_dependency_manifests_absent", deps_absent and len(modules) == 7 and len(re.findall(r"<script[^>]+src=\"js/", index)) == 1, f"modules={modules}")
 
@@ -53,6 +54,7 @@ def report(name):
     path = os.path.join(ROOT, "verify", name)
     return json.load(open(path)) if os.path.exists(path) else {}
 fn = report("functional-report.json"); au = report("audio/report.json"); lv = report("live-report.json")
+pab = report("perf-ab.json"); pvis = report("perf-visual-report.json")
 ck("functional_report_all_passed", fn.get("all_passed") is True and fn.get("passed") == fn.get("total"), f"{fn.get('passed')}/{fn.get('total')}")
 ck("audio_report_all_passed", au.get("all_passed") is True and au.get("checks"), f"{sum(1 for v in au.get('checks', {}).values() if v)}/{len(au.get('checks', {}))}")
 ck("live_report_all_passed", lv.get("all_passed") is True, f"{lv.get('passed')}/{lv.get('total')}")
@@ -62,6 +64,10 @@ ck("audio_count_in_readme", f"{a_pass}/{a_tot}" in readme, f"{a_pass}/{a_tot}")
 ck("live_count_in_readme", f"{lv.get('passed')}/{lv.get('total')}" in readme, f"{lv.get('passed')}/{lv.get('total')}")
 ck("audio_report_has_music_only_and_duck_measurements", bool(au.get("music_only")) and bool(au.get("duck_margin")) and bool(au.get("voice_timbre_dry")) and bool(au.get("sfx")) and bool(au.get("long_form")))
 ck("live_report_has_csp", "Content-Security-Policy" in json.dumps(lv.get("files", {})) or "content-security-policy" in json.dumps(lv).lower())
+ck("perf_ab_report_all_modes_ge_2_5x", bool(pab.get("modes")) and all((e.get("speedup") or 0) >= 2.5 for e in pab["modes"].values()),
+   str({k: e.get("speedup") for k, e in pab.get("modes", {}).items()}))
+ck("perf_visual_guard_all_passed", pvis.get("all_pass") is True, f"failures={pvis.get('failures')}")
+ck("readme_perf_speedups_present", bool(pab.get("modes")) and all(f"{e.get('speedup'):.2f}×" in readme for e in pab["modes"].values()))
 
 # ---------- README claims ----------
 must = [
@@ -79,7 +85,7 @@ for label, val in [("GL programs", n_progs), ("shards", shards), ("ticks", ticks
 lo, hi = min(voice_targets), max(voice_targets)
 ck("readme_oracle_target_range_3_65_5_05", f"{lo:.2f}–{hi:.2f}" in readme or f"{lo:.2f}-{hi:.2f}" in readme, f"{lo:.2f}–{hi:.2f}")
 ck("readme_music_only_tonal_section", "Music-only" in readme or "music-only" in readme)
-ck("readme_honest_fps_statement", "0.3–1.5 fps" in readme and "not 60 fps" in readme)
+ck("readme_honest_fps_statement", "~3–5 fps" in readme and "not 60 fps" in readme and "0.3–1.5 fps" not in readme)
 ck("readme_deployment_steps", "systemctl reload caddy" in readme and "caddy:caddy" in readme)
 
 stale = [

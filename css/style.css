@@ -565,6 +565,8 @@ body.is-muted .status-dot {
 }
 
 /* ───────────────────────────── CORE MARKER ───────────────────────────── */
+body.caption-on .marker-label { opacity: 0 !important; }
+body.caption-on .core-marker { opacity: 0.14 !important; }
 .core-marker {
   position: absolute;
   left: 0;
@@ -632,6 +634,7 @@ body.is-muted .status-dot {
   letter-spacing: 0.15em;
   color: rgba(245, 240, 230, 0.84);
   white-space: nowrap;
+  transition: opacity 0.3s ease;
 }
 #markerTag { color: var(--accent); }
 body.ui-dim .core-marker { opacity: 0.55; }
@@ -1235,9 +1238,9 @@ body.is-ready.is-intro .intro-foot { animation: riseIn 1s var(--ease-out) 0.66s 
   gap: 16px;
   margin: 0 -12px 4px;
   padding: clamp(16px, 3.3vw, 44px) 12px 10px;
-  background: linear-gradient(180deg, rgba(9, 12, 20, 0.998) 0%, rgba(8, 11, 18, 0.975) 84%, rgba(8, 11, 18, 0.0) 100%);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: #090c14;
+  border-bottom: 1px solid rgba(245, 240, 230, 0.10);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
 }
 .about-close {
   display: inline-flex;
@@ -1819,7 +1822,7 @@ body.is-dragging .cursor-ring { width: 24px; height: 24px; border-color: rgba(va
   .intro-credit { display: none; }
 
   .about-panel { width: 100vw; padding: 0 20px 38px; border-left: 0; }
-  .about-top { margin: 0 -20px 6px; padding: 14px 20px 10px; background: linear-gradient(180deg, rgba(8, 10, 17, 0.998) 0%, rgba(8, 10, 17, 0.98) 84%, rgba(8, 10, 17, 0.0) 100%); }
+  .about-top { margin: 0 -20px 6px; padding: 14px 20px 10px; background: #090c14; }
   .about-close { min-height: 44px; padding: 10px 12px; font-size: 9.5px; }
   .about-title { margin-top: 8px; font-size: clamp(30px, 9.3vw, 40px); line-height: 1.02; }
   .about-lead { margin-top: 14px; font-size: 15px; line-height: 1.6; }
@@ -1919,6 +1922,21 @@ body.is-dragging .cursor-ring { width: 24px; height: 24px; border-color: rgba(va
   .intro-foot, .intro-top, .intro-center > * { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
 
+
+/* Promote the main HUD panels to their own compositor layers so canvas updates never force the browser
+   to repaint text/panels on the main layer. `will-change: transform` preserves each element's own
+   transform (telemetry vertical centring etc.). */
+/* Applied on the software-renderer tier only (where backdrop filters are already disabled, so the
+   rendering is pixel-identical); hardware tiers keep native single-pass compositing. Each small HUD
+   block gets its own tightly-bounded compositor layer instead of promoting a full-screen wrapper, so
+   per-frame software blending only touches the area each panel actually covers. */
+.is-soft #ui .topbar, .is-soft #ui .hero, .is-soft #ui .telemetry, .is-soft #ui .timeline,
+.is-soft .intro-top, .is-soft .intro-foot, .is-soft .intro-center { will-change: transform; }
+
+/* Full-screen edge + intro gradients are drawn inside the WebGL composite pass once the engine is ready
+   (pixel-identical CSS gradient stop values), removing two full-viewport DOM blend layers. */
+body.is-ready:not(.is-fallback) .edge-shade,
+body.is-ready:not(.is-fallback) .intro-shade { display: none !important; }
 
 /* ── Software WebGL (SwiftShader / llvmpipe) — keep the UI light so frames stay interactive ── */
 .is-soft .telemetry,

@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T04:34:39+00:00",
+  "generated_at": "2026-12-17T11:34:16+00:00",
   "origin": "https://aetherion.sohail-remote.top",
-  "elapsed_s": 37.0,
+  "elapsed_s": 41.9,
   "passed": 35,
   "total": 35,
   "all_passed": true,
@@ -73,7 +73,7 @@
       "audioState": "running",
       "gl": true,
       "hdr": true,
-      "level": 0.0865
+      "level": 0.0145
     },
     "live_requests": [
       "/?quality=low&adaptive=0",
@@ -112,8 +112,8 @@
       "path": "/css/style.css",
       "status": "HTTP/2 200",
       "content_type": "text/css; charset=utf-8",
-      "bytes": 59563,
-      "sha256": "78ac6f73e03d240d",
+      "bytes": 60696,
+      "sha256": "5b7c1c2b4b97a056",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
@@ -122,8 +122,8 @@
       "path": "/js/main.js",
       "status": "HTTP/2 200",
       "content_type": "text/javascript; charset=utf-8",
-      "bytes": 66514,
-      "sha256": "ebc6f75aa4199e5d",
+      "bytes": 87462,
+      "sha256": "9e1daeed53491a84",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
@@ -132,8 +132,8 @@
       "path": "/js/shaders.js",
       "status": "HTTP/2 200",
       "content_type": "text/javascript; charset=utf-8",
-      "bytes": 47457,
-      "sha256": "881a57ece7e5b053",
+      "bytes": 47810,
+      "sha256": "e43f4c2044c71e2f",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
@@ -142,8 +142,8 @@
       "path": "/js/audio.js",
       "status": "HTTP/2 200",
       "content_type": "text/javascript; charset=utf-8",
-      "bytes": 130241,
-      "sha256": "f2971dbb1a395e1d",
+      "bytes": 131756,
+      "sha256": "2fbe296a25004a57",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
@@ -153,7 +153,7 @@
       "status": "HTTP/2 200",
       "content_type": "text/javascript; charset=utf-8",
       "bytes": 6866,
-      "sha256": "5e51030360bc397d",
+      "sha256": "bfaec64261fabf88",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"

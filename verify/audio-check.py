@@ -481,7 +481,7 @@ def duck_voice_margin(novoice_path, duckonly_path, voice_wet_path, line_duration
 
 
 def high_band_ownership(full_path, novoice_path, line_duration, voice_start=2.4):
-    """Share of >2 kHz energy that exists only because of the Oracle (lower is better: music carries highs)."""
+    """Share of full-mix >2 kHz energy above the actual ducked bed (voice + duck/EQ removal) — measured vs duck-only."""
     full, sr = read_wav(full_path); nov, _ = read_wav(novoice_path)
     n = min(len(full), len(nov))
     def high_energy(sig):
@@ -877,7 +877,7 @@ def main():
             report["duck_margin"] = {}
             for i, line in enumerate(voices):
                 report["duck_margin"][str(i)] = duck_voice_margin(paths_nov[i], paths_duck[i], paths_voice[i], float(line["duration"]), 2.4)
-            report["high_band_ownership"] = {str(i): high_band_ownership(paths_act[i], paths_nov[i], float(voices[i]["duration"])) for i in range(5)}
+            report["high_band_ownership"] = {str(i): high_band_ownership(paths_act[i], paths_duck[i], float(voices[i]["duration"])) for i in range(5)}
             report["long_form"] = {}
             for i in range(5):
                 xl, srl = read_wav(paths_long[i])

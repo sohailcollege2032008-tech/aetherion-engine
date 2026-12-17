@@ -1,4 +1,4 @@
-ÆTHERION audio verification — 2026-12-17 12:16:04 — elapsed 975.9 s
+ÆTHERION audio verification — 2026-12-17 19:13:13 — elapsed 935.3 s
 
 VOICE_LINES:
   act 0: start=2.4s dur=4.3s text='Before the first light, there was the engine.'
@@ -9,38 +9,38 @@ VOICE_LINES:
 
 ACTS (14 s stereo 48 kHz WAV, voice-in-mix):
   act              LUFS  truePk  smplPk     RMS  crest  centHz  on/s  sil% clip  bands sub/bass/lowmid/mid/hi-mid/treb/air %
-  0 GENESIS       -15.5    -3.4    -3.4   -19.2   15.8    1291   4.9   0.0    0  2.3/13.5/28.8/37.1/13.3/4.8/0.1
-  1 AWAKENING     -16.5    -1.9    -2.0   -19.5   17.5     986   3.8   0.0    0  2.0/22.9/38.6/25.1/7.0/3.2/1.2
-  2 ORBIT         -15.5    -1.8    -1.8   -18.8   17.0    1152   6.5   0.0    0  0.8/22.7/30.4/29.9/11.8/3.4/1.1
-  3 RIFT          -14.7    -1.8    -2.0   -17.7   15.7     942   6.9   0.0    0  2.7/20.7/41.4/24.2/7.0/3.1/0.8
-  4 ETERNITY      -13.3    -2.1    -2.1   -16.9   14.8    1348   4.8   0.0    0  3.6/16.5/23.6/36.2/15.2/4.1/0.9
+  0 GENESIS       -15.4    -3.2    -3.2   -19.2   16.0    1300   5.5   0.0    0  2.3/16.7/27.2/34.4/14.8/4.5/0.1
+  1 AWAKENING     -16.5    -1.9    -2.0   -19.5   17.5     994   3.8   0.0    0  2.0/26.1/36.3/23.2/8.1/3.1/1.1
+  2 ORBIT         -15.4    -1.8    -1.8   -18.7   16.9    1159   6.4   0.0    0  0.8/25.5/28.5/28.0/12.9/3.2/1.1
+  3 RIFT          -15.4    -1.8    -2.0   -18.5   16.5    1088   6.7   0.0    0  2.7/21.6/38.4/22.8/10.0/3.5/1.0
+  4 ETERNITY      -13.3    -2.1    -2.1   -16.9   14.8    1343   4.6   0.0    0  3.5/19.6/21.2/35.2/15.6/4.0/0.9
   lufs/peak targets: -20..-13 LUFS, sample & true peak <= -0.8 dBFS, 0 clipped samples.
   act distinctness (band-profile L1 fraction | centroid Δ Hz | onset-rate Δ/s):
-    0-1: 0.406 | 305 Hz | 1.07
-    0-2: 0.236 | 140 Hz | 1.64
-    0-3: 0.420 | 349 Hz | 2.00
-    0-4: 0.137 | 57 Hz | 0.07
-    1-2: 0.194 | 166 Hz | 2.71
-    1-3: 0.069 | 44 Hz | 3.07
-    1-4: 0.434 | 362 Hz | 1.00
-    2-3: 0.259 | 210 Hz | 0.36
-    2-4: 0.265 | 196 Hz | 1.71
-    3-4: 0.441 | 406 Hz | 2.07
+    0-1: 0.392 | 307 Hz | 1.71
+    0-2: 0.222 | 141 Hz | 0.93
+    0-3: 0.350 | 212 Hz | 1.21
+    0-4: 0.131 | 43 Hz | 0.86
+    1-2: 0.194 | 166 Hz | 2.64
+    1-3: 0.102 | 94 Hz | 2.92
+    1-4: 0.438 | 350 Hz | 0.85
+    2-3: 0.241 | 72 Hz | 0.28
+    2-4: 0.268 | 184 Hz | 1.79
+    3-4: 0.387 | 255 Hz | 2.07
 
 VOICE-ONLY STEMS (line at 0.35 s):
   act     dur activeRMS    peak  f0 med active%    first/last s  centHz  pitch10-90
-  0      6.10     -17.5    -3.7    92.7    100%       0.36/4.78    1024  [83.2, 97.4]
-  1      5.45     -17.0    -4.1    93.3     97%       0.44/4.14     854  [85.3, 99.8]
-  2      5.95     -17.1    -4.0    92.8    100%       0.34/4.64     914  [85.1, 98.8]
-  3      6.50     -17.3    -3.8    91.1    100%       0.34/5.18    1140  [83.0, 97.3]
-  4      6.85     -17.2    -3.9    91.8     98%       0.44/5.54     720  [83.3, 97.4]
+  0      6.10     -17.4    -3.7    92.7    100%       0.36/4.78    1048  [83.2, 97.4]
+  1      5.45     -17.0    -4.0    93.4     97%       0.44/4.14     871  [85.3, 100.0]
+  2      5.95     -17.0    -4.0    93.0    100%       0.34/4.64     936  [85.1, 98.8]
+  3      6.50     -17.2    -3.9    91.1    100%       0.34/5.18    1166  [83.0, 97.0]
+  4      6.85     -17.1    -3.7    92.0     98%       0.44/5.54     721  [83.5, 97.4]
 
 VOICE-IN-MIX (Act 2 full vs no-voice deterministic render):
   diff_pre_voice_rms_dbfs: -49.45
-  diff_during_speech_rms_dbfs: -16.48
+  diff_during_speech_rms_dbfs: -16.37
   diff_onset_above_-52dbfs_s: 0.92
-  voice_mix_midband_envelope_corr: 0.976
-  voice_mix_envelope_best_corr: 0.976
+  voice_mix_midband_envelope_corr: 0.975
+  voice_mix_envelope_best_corr: 0.975
   voice_mix_envelope_best_lag_ms: 0
 
 LIVE AUDIOENGINE:
@@ -59,11 +59,11 @@ LIVE AUDIOENGINE:
   PASS  resume_restores_audio
   PASS  dispose_safe
   PASS  live_console_clean
-  act 0: max level 0.296, bass 0.741, mid 0.428, treble 0.349, max bin 197 (n=10)
-  act 1: max level 0.283, bass 0.802, mid 0.507, treble 0.318, max bin 200 (n=10)
-  act 2: max level 0.328, bass 0.751, mid 0.540, treble 0.360, max bin 200 (n=10)
-  act 3: max level 0.353, bass 0.828, mid 0.608, treble 0.387, max bin 206 (n=10)
-  act 4: max level 0.336, bass 0.811, mid 0.574, treble 0.376, max bin 214 (n=10)
+  act 0: max level 0.285, bass 0.698, mid 0.424, treble 0.338, max bin 184 (n=10)
+  act 1: max level 0.303, bass 0.746, mid 0.515, treble 0.343, max bin 193 (n=10)
+  act 2: max level 0.306, bass 0.718, mid 0.529, treble 0.341, max bin 193 (n=9)
+  act 3: max level 0.309, bass 0.754, mid 0.579, treble 0.336, max bin 196 (n=10)
+  act 4: max level 0.356, bass 0.757, mid 0.535, treble 0.393, max bin 199 (n=9)
   console errors: 0; page errors: 0
 
 MUSIC-ONLY BEDS (no Oracle; 14 s):
@@ -71,41 +71,41 @@ MUSIC-ONLY BEDS (no Oracle; 14 s):
   0 GENESIS       -16.6    1604       10.8         8.5   22.5       13.3          0.4  4.1/9.2/24.2/40.0/14.0/8.3/0.2
   1 AWAKENING     -18.9    1125       12.9         7.0    9.6       29.9          6.8  5.4/24.5/41.3/19.3/2.5/4.9/2.1
   2 ORBIT         -16.9    1413        9.2         7.2   17.6       29.4          7.1  2.1/27.3/23.0/30.1/10.2/5.3/2.0
-  3 RIFT          -15.8     869        7.8         4.3    6.8       29.6          8.9  5.5/24.1/40.8/22.8/2.5/3.0/1.3
+  3 RIFT          -17.2    1082       10.8         6.3    9.3       29.4          7.1  6.5/22.9/38.9/22.5/2.9/4.4/1.9
   4 ETERNITY      -13.2    1721        6.6         7.1   25.6       18.0          4.0  5.0/13.0/10.9/45.6/18.4/5.9/1.2
 
 ORACLE DRY TIMBRE (phoneme window):
-  act 0: centroid 1022 Hz, >2 kHz 15.4%, >2.5 kHz 12.4%, >4.5 kHz 3.3%
-  act 1: centroid 851 Hz, >2 kHz 12.5%, >2.5 kHz 8.5%, >4.5 kHz 1.5%
-  act 2: centroid 901 Hz, >2 kHz 13.9%, >2.5 kHz 10.3%, >4.5 kHz 1.7%
-  act 3: centroid 1136 Hz, >2 kHz 17.8%, >2.5 kHz 14.8%, >4.5 kHz 5.3%
-  act 4: centroid 717 Hz, >2 kHz 10.3%, >2.5 kHz 6.4%, >4.5 kHz 1.0%
+  act 0: centroid 1043 Hz, >2 kHz 17.7%, >2.5 kHz 14.5%, >4.5 kHz 3.1%
+  act 1: centroid 864 Hz, >2 kHz 14.2%, >2.5 kHz 10.1%, >4.5 kHz 1.4%
+  act 2: centroid 919 Hz, >2 kHz 15.8%, >2.5 kHz 12.1%, >4.5 kHz 1.6%
+  act 3: centroid 1162 Hz, >2 kHz 20.2%, >2.5 kHz 17.1%, >4.5 kHz 5.0%
+  act 4: centroid 716 Hz, >2 kHz 11.4%, >2.5 kHz 7.5%, >4.5 kHz 1.0%
 
 DUCK / ORACLE MARGIN:
-  act 0: output duck -7.83 dB | voice vs ducked bed: broadband +12.61 dB, 250-4500 Hz +14.72 dB, 1-4.5 kHz +13.96 dB, 300 ms SNR p10 +10.35 dB
-  act 1: output duck -6.79 dB | voice vs ducked bed: broadband +14.34 dB, 250-4500 Hz +15.91 dB, 1-4.5 kHz +22.20 dB, 300 ms SNR p10 +11.47 dB
-  act 2: output duck -6.87 dB | voice vs ducked bed: broadband +11.36 dB, 250-4500 Hz +14.24 dB, 1-4.5 kHz +17.35 dB, 300 ms SNR p10 +9.91 dB
-  act 3: output duck -6.41 dB | voice vs ducked bed: broadband +8.16 dB, 250-4500 Hz +11.30 dB, 1-4.5 kHz +15.89 dB, 300 ms SNR p10 +6.28 dB
-  act 4: output duck -8.70 dB | voice vs ducked bed: broadband +10.12 dB, 250-4500 Hz +10.49 dB, 1-4.5 kHz +10.84 dB, 300 ms SNR p10 +6.68 dB
+  act 0: output duck -7.83 dB | voice vs ducked bed: broadband +12.72 dB, 250-4500 Hz +14.48 dB, 1-4.5 kHz +14.30 dB, 300 ms SNR p10 +10.13 dB
+  act 1: output duck -6.79 dB | voice vs ducked bed: broadband +14.43 dB, 250-4500 Hz +15.59 dB, 1-4.5 kHz +22.44 dB, 300 ms SNR p10 +11.62 dB
+  act 2: output duck -6.88 dB | voice vs ducked bed: broadband +11.47 dB, 250-4500 Hz +14.00 dB, 1-4.5 kHz +17.72 dB, 300 ms SNR p10 +9.87 dB
+  act 3: output duck -6.58 dB | voice vs ducked bed: broadband +10.01 dB, 250-4500 Hz +12.78 dB, 1-4.5 kHz +17.89 dB, 300 ms SNR p10 +7.93 dB
+  act 4: output duck -8.71 dB | voice vs ducked bed: broadband +10.21 dB, 250-4500 Hz +10.05 dB, 1-4.5 kHz +11.07 dB, 300 ms SNR p10 +7.06 dB
 
 LONG-FORM (25 s music-only, bar RMS dBFS):
-  act 0: 25.0 s, bars [-23.38, -21.6, -21.89, -21.83, -20.86, -20.21, -20.49, -19.78, -19.42, -18.78], last4-first4 +2.56 dB
-  act 1: 25.0 s, bars [-26.25, -25.15, -22.27, -22.67, -19.2, -19.33, -19.88, -19.97, -19.03, -19.45], last4-first4 +4.50 dB
+  act 0: 25.0 s, bars [-23.37, -21.59, -21.88, -21.84, -20.85, -20.21, -20.49, -19.77, -19.47, -18.79], last4-first4 +2.54 dB
+  act 1: 25.0 s, bars [-26.25, -25.15, -22.26, -22.67, -19.22, -19.35, -19.9, -19.97, -19.03, -19.46], last4-first4 +4.49 dB
   act 2: 25.0 s, bars [-22.24, -21.72, -20.32, -21.65, -18.18, -20.44, -18.76, -20.86, -18.78, -20.84], last4-first4 +1.67 dB
-  act 3: 25.0 s, bars [-18.44, -18.75, -18.89, -18.75, -17.93, -18.64, -18.87, -18.65, -18.02, -18.68], last4-first4 +0.15 dB
+  act 3: 25.0 s, bars [-19.95, -20.29, -20.48, -20.33, -19.44, -20.17, -20.45, -20.18, -19.05, -19.7], last4-first4 +0.42 dB
   act 4: 25.0 s, bars [-19.77, -19.71, -17.34, -17.41, -16.34, -17.07, -16.42, -16.29, -15.32, -15.53], last4-first4 +2.67 dB
 
 SFX:
-  surge_act0         peak  -13.7 dBFS  RMS  -32.8  centroid  1061 Hz  clipped 0
-  surge_act1         peak  -13.7 dBFS  RMS  -32.6  centroid  1025 Hz  clipped 0
-  surge_act2         peak  -13.7 dBFS  RMS  -32.7  centroid  1022 Hz  clipped 0
-  surge_act3         peak  -13.7 dBFS  RMS  -32.7  centroid  1028 Hz  clipped 0
-  surge_act4         peak  -13.7 dBFS  RMS  -32.7  centroid  1057 Hz  clipped 0
-  transition_0_1     peak  -13.4 dBFS  RMS  -29.9  centroid  1200 Hz  clipped 0
-  transition_1_2     peak  -13.6 dBFS  RMS  -29.9  centroid  1200 Hz  clipped 0
-  transition_2_3     peak  -13.6 dBFS  RMS  -30.0  centroid  1165 Hz  clipped 0
-  transition_3_4     peak  -13.0 dBFS  RMS  -29.9  centroid  1363 Hz  clipped 0
-  transition_4_0     peak  -13.2 dBFS  RMS  -30.0  centroid   993 Hz  clipped 0
+  surge_act0         peak  -10.3 dBFS  RMS  -28.1  centroid  1043 Hz  clipped 0
+  surge_act1         peak  -10.7 dBFS  RMS  -27.9  centroid  1026 Hz  clipped 0
+  surge_act2         peak  -10.6 dBFS  RMS  -28.0  centroid  1020 Hz  clipped 0
+  surge_act3         peak  -10.9 dBFS  RMS  -28.0  centroid  1020 Hz  clipped 0
+  surge_act4         peak   -9.8 dBFS  RMS  -28.0  centroid  1052 Hz  clipped 0
+  transition_0_1     peak  -13.2 dBFS  RMS  -31.6  centroid  2071 Hz  clipped 0
+  transition_1_2     peak  -13.3 dBFS  RMS  -31.7  centroid  2078 Hz  clipped 0
+  transition_2_3     peak  -13.7 dBFS  RMS  -31.8  centroid  2029 Hz  clipped 0
+  transition_3_4     peak  -13.1 dBFS  RMS  -31.6  centroid  2410 Hz  clipped 0
+  transition_4_0     peak  -13.2 dBFS  RMS  -31.9  centroid  1742 Hz  clipped 0
   hover              peak  -38.8 dBFS  RMS  -64.3  centroid  1599 Hz  clipped 0
   click              peak  -34.6 dBFS  RMS  -58.0  centroid  1190 Hz  clipped 0
 

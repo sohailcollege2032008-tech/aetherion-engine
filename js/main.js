@@ -16,8 +16,8 @@ import {
 import {
   FS_VS, BG_FS, CORE_VS, CORE_FS, RING_VS, RING_FS, SHARD_VS, SHARD_FS,
   TICK_VS, TICK_FS, HALO_VS, HALO_FS, SHOCK_FS, POINTS_VS, POINTS_FS,
-  STARS_VS, STARS_FS, STREAK_VS, STREAK_FS, BRIGHT_FS, DOWNSAMPLE_FS,
-  BLUR_FS, COMPOSITE_FS,
+  STARS_VS, STARS_FS, STREAK_VS, STREAK_FS, BRIGHT_FS, BLOOM_MEGA_FS,
+  COMPOSITE_FS,
 } from './shaders.js';
 import { ACTS, VEC_MOOD_KEYS, NUM_MOOD_KEYS, WORLD } from './acts.js';
 
@@ -46,11 +46,11 @@ const $ = (id) => document.getElementById(id);
 // Ring definitions — geometry is generated from these parameters at boot.
 const RINGS = [
   // R, r, segU, segV, style, arcCount, arcFraction, arcOffset, glyph, spin, x, y, z, phase, dir
-  { R: 2.55, r: 0.072, segU: 240, segV: 24, style: 0, arcCount: 0, arcFrac: 1.0, arcOffset: 0.00, glyph: 1.42, spin: 0.095, x: 1.13, y: 0.30, z: 0.22, phase: 0.4, dir: 1 },
-  { R: 1.96, r: 0.036, segU: 220, segV: 18, style: 2, arcCount: 0, arcFrac: 1.0, arcOffset: 0.21, glyph: 1.80, spin: -0.235, x: 0.40, y: -0.42, z: -0.55, phase: 1.7, dir: -1 },
-  { R: 2.94, r: 0.046, segU: 240, segV: 20, style: 3, arcCount: 3, arcFrac: 0.70, arcOffset: 0.13, glyph: 1.00, spin: 0.068, x: 1.33, y: 0.10, z: -0.34, phase: 0.0, dir: 1 },
-  { R: 2.26, r: 0.052, segU: 220, segV: 22, style: 1, arcCount: 0, arcFrac: 1.0, arcOffset: 0.37, glyph: 1.18, spin: -0.155, x: 0.84, y: 0.65, z: 0.72, phase: 2.6, dir: -1 },
-  { R: 3.28, r: 0.022, segU: 240, segV: 14, style: 2, arcCount: 7, arcFrac: 0.44, arcOffset: 0.04, glyph: 1.90, spin: 0.042, x: 0.90, y: 0.80, z: -0.18, phase: 1.1, dir: 1 },
+  { R: 2.55, r: 0.072, segU: 144, segV: 16, style: 0, arcCount: 0, arcFrac: 1.0, arcOffset: 0.00, glyph: 1.42, spin: 0.095, x: 1.13, y: 0.30, z: 0.22, phase: 0.4, dir: 1 },
+  { R: 1.96, r: 0.036, segU: 136, segV: 14, style: 2, arcCount: 0, arcFrac: 1.0, arcOffset: 0.21, glyph: 1.80, spin: -0.235, x: 0.40, y: -0.42, z: -0.55, phase: 1.7, dir: -1 },
+  { R: 2.94, r: 0.046, segU: 144, segV: 16, style: 3, arcCount: 3, arcFrac: 0.70, arcOffset: 0.13, glyph: 1.00, spin: 0.068, x: 1.33, y: 0.10, z: -0.34, phase: 0.0, dir: 1 },
+  { R: 2.26, r: 0.052, segU: 136, segV: 16, style: 1, arcCount: 0, arcFrac: 1.0, arcOffset: 0.37, glyph: 1.18, spin: -0.155, x: 0.84, y: 0.65, z: 0.72, phase: 2.6, dir: -1 },
+  { R: 3.28, r: 0.022, segU: 144, segV: 12, style: 2, arcCount: 7, arcFrac: 0.44, arcOffset: 0.04, glyph: 1.90, spin: 0.042, x: 0.90, y: 0.80, z: -0.18, phase: 1.1, dir: 1 },
 ];
 
 class AetherionApp {
@@ -98,6 +98,10 @@ class AetherionApp {
 
     // State
     this.time = 0;
+    this.introShade = 1;       // opacity of the intro title-card shade, rendered inside the composite pass
+    this.introFading = false;
+    this.introFadeT = 0;
+    this.uiAccum = 0;
     this.actIndex = 2;
     this.actTime = 3.2;
     this.attract = true;
@@ -304,7 +308,7 @@ class AetherionApp {
     this.prog = {
       bg: P(FS_VS, BG_FS, 'background'),
       core: P(CORE_VS, CORE_FS, 'core'),
-      ring: P(RING_VS, RING_FS, 'ring'),
+      ring: [0, 1, 2, 3].map((st) => new Program(gl, RING_VS, RING_FS.replace('#define RING_STYLE 0', `#define RING_STYLE ${st}`), `ring${st}`)),
       shard: P(SHARD_VS, SHARD_FS, 'shard'),
       tick: P(TICK_VS, TICK_FS, 'tick'),
       halo: P(HALO_VS, HALO_FS, 'halo'),
@@ -313,27 +317,123 @@ class AetherionApp {
       stars: P(STARS_VS, STARS_FS, 'stars'),
       streak: P(STREAK_VS, STREAK_FS, 'streak'),
       bright: P(FS_VS, BRIGHT_FS, 'bright'),
-      down: P(FS_VS, DOWNSAMPLE_FS, 'downsample'),
-      blur: P(FS_VS, BLUR_FS, 'blur'),
+      bloomMega: P(FS_VS, BLOOM_MEGA_FS, 'bloomMega'),
       composite: P(FS_VS, COMPOSITE_FS, 'composite'),
     };
 
     this.fs = makeFullscreenVAO(gl);
+    this.buildOverlayLUTs();
 
-    this.rtScene = new RenderTarget(gl, 4, 4, { hdr: this.hdr, depth: true });
-    this.rtB = [];
-    this.rtBt = [];
-    this.rtBb = [];
-    for (let i = 0; i < 3; i++) {
-      this.rtB.push(new RenderTarget(gl, 4, 4, { hdr: this.hdr }));
-      this.rtBt.push(new RenderTarget(gl, 4, 4, { hdr: this.hdr }));
-      this.rtBb.push(new RenderTarget(gl, 4, 4, { hdr: this.hdr }));
-    }
+    this.rtScene = new RenderTarget(gl, 4, 4, { hdr: false, depth: true });
+    this.rtBgQ = new RenderTarget(gl, 4, 2, { hdr: false });       // quarter-res sky + sea + halo (LDR)
+    this.rtBright = new RenderTarget(gl, 4, 4, { hdr: false });    // quarter-res bright pass (LDR)
+    this.rtBloom = new RenderTarget(gl, 4, 4, { hdr: false });     // quarter-res combined bloom + flare (LDR)
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
     gl.disable(gl.CULL_FACE);
     gl.clearDepth(1.0);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  }
+
+
+  // Precomputed frame-overlay LUTs (RGBA8, bilinear): R = edge light factor, G = ink coverage, B = vignette.
+  // Replaces the piecewise CSS-gradient + smoothstep ALU in the composite pass with a single texture fetch.
+  buildOverlayLUTs() {
+    const gl = this.gl;
+    const N = 256;
+    const soft = this.softwareGL;
+    const aVstops = soft ? [0.88, 0.18, 0.0, 0.66, 0.90, 0.97, 0.99] : [0.86, 0.16, 0.0, 0.58, 0.86, 0.96, 0.99];
+    const aHstops = soft ? [0.66, 0.26, 0.0, 0.0, 0.48] : [0.62, 0.22, 0.0, 0.0, 0.44];
+    const edgeV = (t, s) => {
+      let a = s[0];
+      a = lerp(a, s[1], clamp(t / 0.15, 0, 1));
+      a = lerp(a, s[2], clamp((t - 0.15) / 0.37, 0, 1));
+      a = lerp(a, s[3], clamp((t - 0.52) / 0.19, 0, 1));
+      a = lerp(a, s[4], clamp((t - 0.71) / 0.10, 0, 1));
+      a = lerp(a, s[5], clamp((t - 0.81) / 0.10, 0, 1));
+      a = lerp(a, s[6], clamp((t - 0.91) / 0.09, 0, 1));
+      return a;
+    };
+    const edgeH = (t, s) => {
+      let b = s[0];
+      b = lerp(b, s[1], clamp(t / 0.27, 0, 1));
+      b = lerp(b, s[2], clamp((t - 0.27) / 0.19, 0, 1));
+      b = lerp(b, s[3], clamp((t - 0.46) / 0.30, 0, 1));
+      b = lerp(b, s[4], clamp((t - 0.76) / 0.24, 0, 1));
+      return b;
+    };
+    const radialA = (t) => {
+      let a = 0.0;
+      a = lerp(a, 0.06, clamp(t / 0.34, 0, 1));
+      a = lerp(a, 0.54, clamp((t - 0.34) / 0.38, 0, 1));
+      a = lerp(a, 0.88, clamp((t - 0.72) / 0.28, 0, 1));
+      return a;
+    };
+    const introFactor = (u, v) => {
+      const yT = 1 - v;
+      let a0 = 0.92;
+      a0 = lerp(a0, 0.0, clamp(v / 0.28, 0, 1));
+      a0 = lerp(a0, 0.72, clamp((v - 0.82) / 0.18, 0, 1));
+      let a1 = 0.90;
+      a1 = lerp(a1, 0.74, clamp(u / 0.24, 0, 1));
+      a1 = lerp(a1, 0.22, clamp((u - 0.24) / 0.28, 0, 1));
+      a1 = lerp(a1, 0.08, clamp((u - 0.52) / 0.26, 0, 1));
+      a1 = lerp(a1, 0.28, clamp((u - 0.78) / 0.22, 0, 1));
+      const a2 = radialA(Math.hypot((u - 0.67) / 0.70, (yT - 0.47) / 0.80));
+      return (1 - a2) * (1 - a1) * (1 - a0);
+    };
+    const edge = new Uint8Array(N * N * 4);
+    const combined = new Uint8Array(N * N * 4);
+    for (let y = 0; y < N; y++) {
+      const v = (y + 0.5) / N;
+      const aV = edgeV(1 - v, aVstops);
+      for (let x = 0; x < N; x++) {
+        const u = (x + 0.5) / N;
+        const aH = edgeH(u, aHstops);
+        const f = (1 - aV) * (1 - aH);
+        const dx = (u - 0.5) * 1.06, dy = v - 0.5;
+        const vig = 1 - smoothstep(0.28, 1.22, Math.hypot(dx, dy));
+        const o = (y * N + x) * 4;
+        edge[o] = Math.round(f * 255);
+        edge[o + 1] = Math.round((1 - f) * 255);
+        edge[o + 2] = Math.round(vig * 255);
+        edge[o + 3] = 255;
+        // fully visible intro card: edge + intro shade collapsed into one sample
+        const fc = f * introFactor(u, v);
+        combined[o] = Math.round(fc * 255);
+        combined[o + 1] = Math.round((1 - fc) * 255);
+        combined[o + 2] = Math.round(vig * 255);
+        combined[o + 3] = 255;
+      }
+    }
+    const mk = (data, n) => {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, n, n, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return tex;
+    };
+    this.edgeLutTex = mk(edge, N);
+    this.introEdgeLutTex = mk(combined, N);
+    // partial-fade intro LUT (only sampled during the 1.15 s title-card fade)
+    const M = 192;
+    const intro = new Uint8Array(M * M * 4);
+    for (let y = 0; y < M; y++) {
+      const v = (y + 0.5) / M;
+      for (let x = 0; x < M; x++) {
+        const u = (x + 0.5) / M;
+        const f = introFactor(u, v);
+        const o = (y * M + x) * 4;
+        intro[o] = Math.round(f * 255);
+        intro[o + 1] = Math.round((1 - f) * 255);
+        intro[o + 2] = 0; intro[o + 3] = 255;
+      }
+    }
+    this.introLutTex = mk(intro, M);
+    gl.bindTexture(gl.TEXTURE_2D, null);
   }
 
   initGeometry() {
@@ -348,24 +448,25 @@ class AetherionApp {
       mesh: createMesh(gl, buildTorus(r.R, r.r, r.segU, r.segV)),
     }));
 
-    // Shards
+    // Shards: orbit matrices are computed once per instance on the CPU each frame (150 transforms)
+    // and uploaded as instanced attributes, instead of re-running the full orbital/rotation math in
+    // the vertex shader for every one of the 72 vertices of each crystal.
     const crystal = buildCrystal();
-    const shardSeeds = buildShardSeeds(150, 0x5a4d);
+    this.shardSeeds = buildShardSeeds(150, 0x5a4d);
     this.shardMesh = createMesh(gl, crystal);
-    addInstanceBuffer(gl, this.shardMesh, 3, shardSeeds.seeds, 4);
-    addInstanceBuffer(gl, this.shardMesh, 4, shardSeeds.extra, 4);
-    this.shardCount = shardSeeds.count;
+    this.shardInst = this.makeDynamicInstances(this.shardMesh, 3, 6, this.shardSeeds.count);
+    this.shardCount = this.shardSeeds.count;
 
-    // Tick ring
-    const tickSeeds = buildTickSeeds(108, 0x71c4);
+    // Tick ring: same per-instance transform bake (108 ticks x 36 vertices).
+    this.tickSeeds = buildTickSeeds(108, 0x71c4);
     this.tickMesh = createMesh(gl, buildBox());
-    addInstanceBuffer(gl, this.tickMesh, 2, tickSeeds.seeds, 4);
+    this.tickInst = this.makeDynamicInstances(this.tickMesh, 3, 4, this.tickSeeds.count);
     this.tickMesh.count = 36;
-    this.tickCount = tickSeeds.count;
+    this.tickCount = this.tickSeeds.count;
 
     // Point clouds
-    this.disk = this.makePointCloud(buildDiskSeeds(6800, 0xa37e));
-    this.dust = this.makePointCloud(buildDustSeeds(620, 0xd057));
+    this.disk = this.makePointCloud(buildDiskSeeds(6800, 0xa37e), 0);
+    this.dust = this.makePointCloud(buildDustSeeds(620, 0xd057), 1);
     this.stars = this.makeStars(buildStarData(1900, 0x57a2));
     this.streaks = this.makeStreaks(buildStreakSeeds(300, 0x57ea));
 
@@ -374,69 +475,183 @@ class AetherionApp {
     this.mTmpB = m4Identity();
   }
 
-  makePointCloud({ seeds, extra, count }) {
+  makeDynamicInstances(mesh, startLoc, nVec4, count) {
     const gl = this.gl;
+    const data = new Float32Array(count * nVec4 * 4);
+    const buf = gl.createBuffer();
+    gl.bindVertexArray(mesh.vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+    const stride = nVec4 * 16;
+    for (let i = 0; i < nVec4; i++) {
+      const loc = startLoc + i;
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, stride, i * 16);
+      gl.vertexAttribDivisor(loc, 1);
+    }
+    gl.bindVertexArray(null);
+    mesh.buffers.push({ buf, loc: startLoc });
+    return { buf, data, count, nVec4 };
+  }
+
+  makePointCloud({ seeds, extra, count }, mode) {
+    const gl = this.gl;
+    // Precompute per-particle static terms once (radius, angular speed, sprite size, colour mix, base brightness)
+    // so the vertex shader only evaluates the per-frame motion.
+    const pre = new Float32Array(count * 4);
+    const meta = new Float32Array(count * 4);
+    for (let i = 0; i < count; i++) {
+      const sx = seeds[i * 4], sw = seeds[i * 4 + 3];
+      const rx = extra[i * 2], ry = extra[i * 2 + 1];
+      if (mode === 0) {
+        const r = lerp(1.46, 5.10, Math.pow(sx, 1.32));
+        const omega = 0.52 / Math.pow(r, 0.82);
+        const size = 1.10 + 3.8 * rx * rx;
+        const hot = Math.exp(-Math.pow((r - 2.0) * 0.70, 2.0));
+        pre[i * 4] = r; pre[i * 4 + 1] = omega; pre[i * 4 + 2] = size; pre[i * 4 + 3] = hot;
+        meta[i * 4] = (0.36 + 0.95 * ry * ry) * (0.68 + 0.38 * hot);
+      } else {
+        const r = lerp(1.85, 6.2, sx);
+        const omega = (0.05 + 0.10 * rx) * (1.15 - sx * 0.45);
+        const size = 3.2 + 9.5 * rx * rx;
+        pre[i * 4] = r; pre[i * 4 + 1] = omega; pre[i * 4 + 2] = size; pre[i * 4 + 3] = smoothstep(0.30, 0.92, sw);
+        meta[i * 4] = 0.18 + 0.58 * ry;
+      }
+    }
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
-    const b1 = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, b1);
-    gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
-    const b2 = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, b2);
-    gl.bufferData(gl.ARRAY_BUFFER, extra, gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(1);
-    gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 0, 0);
+    const attach = (loc, data, size) => {
+      const b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+      return b;
+    };
+    const b1 = attach(0, seeds, 4);
+    const b2 = attach(1, extra, 2);
+    const b3 = attach(2, pre, 4);
+    const b4 = attach(3, meta, 4);
     gl.bindVertexArray(null);
-    return { vao, count, buffers: [b1, b2] };
+    return { vao, count, buffers: [b1, b2, b3, b4] };
   }
 
   makeStars({ pos, seeds, count }) {
     const gl = this.gl;
+    // Precompute star colour, twinkle phase/speed, base brightness and sprite size once at boot.
+    const colPhase = new Float32Array(count * 4);
+    const pre = new Float32Array(count * 3);
+    const white = [1, 1, 1];
+    for (let i = 0; i < count; i++) {
+      const sx = seeds[i * 4], sy = seeds[i * 4 + 1], sz = seeds[i * 4 + 2], sw = seeds[i * 4 + 3];
+      const warm = [1.0, 0.80, 0.60], cool = [0.60, 0.78, 1.0];
+      const tw = smoothstep(0.58, 1.0, sw);
+      const cw = 0.30 + 0.42 * smoothstep(0.0, 0.45, sw);
+      colPhase[i * 4] = lerp(lerp(cool[0], warm[0], tw), white[0], cw);
+      colPhase[i * 4 + 1] = lerp(lerp(cool[1], warm[1], tw), white[1], cw);
+      colPhase[i * 4 + 2] = lerp(lerp(cool[2], warm[2], tw), white[2], cw);
+      colPhase[i * 4 + 3] = sy * TAU;
+      pre[i * 3] = sx;
+      pre[i * 3 + 1] = 0.30 + 0.88 * Math.pow(sz, 2.0);
+      pre[i * 3 + 2] = lerp(0.9, 2.7, Math.pow(sz, 3.2)) * 1.12;
+    }
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
-    const b1 = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, b1);
-    gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
-    const b2 = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, b2);
-    gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(1);
-    gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
+    const attach = (loc, data, size) => {
+      const b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+      return b;
+    };
+    const b1 = attach(0, pos, 3);
+    const b2 = attach(1, colPhase, 4);
+    const b3 = attach(2, pre, 3);
     gl.bindVertexArray(null);
-    return { vao, count, buffers: [b1, b2] };
+    return { vao, count, buffers: [b1, b2, b3] };
   }
 
   makeStreaks(data) {
     const gl = this.gl;
-    const { seeds, extra, count } = data;
+    this.streakSeeds = data;
+    const count = data.count;
+    // One merged triangle list (300 ribbons x 6 vertices): world position, colour+brightness, along/side.
+    const verts = new Float32Array(count * 6 * 9);
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
-    const corners = new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]);
-    const b0 = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, b0);
-    gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, verts, gl.DYNAMIC_DRAW);
+    const stride = 9 * 4;
     gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-    const b1 = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, b1);
-    gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
     gl.enableVertexAttribArray(1);
-    gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
-    gl.vertexAttribDivisor(1, 1);
-
-    const b2 = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, b2);
-    gl.bufferData(gl.ARRAY_BUFFER, extra, gl.STATIC_DRAW);
+    gl.vertexAttribPointer(1, 4, gl.FLOAT, false, stride, 12);
     gl.enableVertexAttribArray(2);
-    gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
-    gl.vertexAttribDivisor(2, 1);
+    gl.vertexAttribPointer(2, 2, gl.FLOAT, false, stride, 28);
     gl.bindVertexArray(null);
-    return { vao, count, buffers: [b0, b1, b2] };
+    return { vao, count: count * 6, buffers: [buf], verts, buf };
+  }
+
+  // Per-frame ribbon bake: 300 ribbons (p0, p1, side, colour) expanded to 1,800 world-space vertices and
+  // uploaded once — one non-instanced draw, no per-vertex orbital trig.
+  updateStreakInstances() {
+    const m = this.moodCur;
+    const t = this.time;
+    const surge = this.surge;
+    const center = WORLD.engineCenter;
+    const eye = this.eye;
+    const R = this.diskRot3;
+    const seeds = this.streakSeeds.seeds, extra = this.streakSeeds.extra;
+    const out = this.streaks.verts;
+    const flow = m.diskFlow, thick = m.diskThick, disperse = m.shardDisperse;
+    const palA = m.palA, palB = m.palB, hotPal = m.hot;
+    const CX = [-1, 1, 1, -1, 1, -1], CY = [-1, -1, 1, -1, 1, 1];
+    for (let i = 0; i < this.streakSeeds.count; i++) {
+      const k = i * 4, e = i * 2;
+      const sx = seeds[k], sy = seeds[k + 1], sz = seeds[k + 2], sw = seeds[k + 3];
+      const rx = extra[e], ry = extra[e + 1];
+      const r = lerp(1.68, 4.85, Math.pow(sx, 1.22));
+      const omega = (0.52 / Math.pow(r, 0.82)) * flow;
+      const ang = sy * TAU + t * omega;
+      const span = sw * (0.10 + 0.11 / Math.max(r * 0.4, 1.0));
+      const rOff = rx * TAU + t * 0.35, thPh = ry * TAU + t * 0.7;
+      const dp = (a) => {
+        const rr = r + Math.sin(a * 3.0 + r * 3.6 + rOff) * 0.10 + disperse * (ry - 0.5) * 0.5;
+        const th = (sz - 0.5) * (0.22 + 0.10 * r) * thick + Math.sin(a * 2.0 + thPh) * 0.055;
+        const cx = Math.cos(a) * rr, cz = Math.sin(a) * rr;
+        return [R[0] * cx + R[3] * th + R[6] * cz, R[1] * cx + R[4] * th + R[7] * cz, R[2] * cx + R[5] * th + R[8] * cz];
+      };
+      const p0 = dp(ang - span), p1 = dp(ang + span);
+      let tx = p1[0] - p0[0] + 1e-5, ty = p1[1] - p0[1] + 1e-5, tz = p1[2] - p0[2] + 1e-5;
+      const tl = Math.hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl;
+      const wpx = center[0] + (p0[0] + p1[0]) * 0.5, wpy = center[1] + (p0[1] + p1[1]) * 0.5, wpz = center[2] + (p0[2] + p1[2]) * 0.5;
+      let vx = eye[0] - wpx, vy = eye[1] - wpy, vz = eye[2] - wpz;
+      const vl = Math.hypot(vx, vy, vz) || 1; vx /= vl; vy /= vl; vz /= vl;
+      let sdx = ty * vz - tz * vy, sdy = tz * vx - tx * vz, sdz = tx * vy - ty * vx;
+      const sl = Math.hypot(sdx, sdy, sdz) || 1; sdx /= sl; sdy /= sl; sdz /= sl;
+      const width = 0.012 + 0.016 * rx;
+      const hue = smoothstep(0.1, 0.9, ry + 0.3 * Math.sin(ang * 2.0 + r));
+      const hot = Math.exp(-Math.pow((r - 2.0) * 0.8, 2.0)) * 0.8;
+      const cr = lerp(palA[0], palB[0], hue) + hotPal[0] * hot;
+      const cg = lerp(palA[1], palB[1], hue) + hotPal[1] * hot;
+      const cb = lerp(palA[2], palB[2], hue) + hotPal[2] * hot;
+      const bright = (0.35 + 0.60 * rx) * (1.0 + 0.55 * surge);
+      for (let v = 0; v < 6; v++) {
+        const cx = CX[v], cy = CY[v];
+        const mixT = cx * 0.5 + 0.5;
+        const o = (i * 6 + v) * 9;
+        out[o] = center[0] + p0[0] + (p1[0] - p0[0]) * mixT + sdx * cy * width;
+        out[o + 1] = center[1] + p0[1] + (p1[1] - p0[1]) * mixT + sdy * cy * width;
+        out[o + 2] = center[2] + p0[2] + (p1[2] - p0[2]) * mixT + sdz * cy * width;
+        out[o + 3] = cr; out[o + 4] = cg; out[o + 5] = cb; out[o + 6] = bright;
+        out[o + 7] = cx; out[o + 8] = cy;
+      }
+    }
+    const gl = this.gl;
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.streaks.buf);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, out);
   }
 
   // ------------------------------------------------------------------------
@@ -451,28 +666,27 @@ class AetherionApp {
     const maxPixels = w < 800 ? 2.0e6 : 3.2e6;
     if (w * h * dpr * dpr > maxPixels) dpr = Math.sqrt(maxPixels / (w * h));
     this.dpr = dpr;
-    const cw = Math.max(2, Math.round(w * dpr));
-    const ch = Math.max(2, Math.round(h * dpr));
-    if (this.canvas.width !== cw) this.canvas.width = cw;
-    if (this.canvas.height !== ch) this.canvas.height = ch;
     this.applyRenderScale();
     this.drawCursorSize = 1;
   }
 
   applyRenderScale() {
-    const cw = this.canvas.width, ch = this.canvas.height;
-    const sw = Math.max(64, Math.round(cw * this.renderScale));
-    const sh = Math.max(64, Math.round(ch * this.renderScale));
+    // The WebGL canvas backing store IS the internal render resolution; CSS stretches it to the viewport,
+    // so the browser compositor performs the final bilinear upscale for free (no full-res blit pass).
+    const fw = Math.max(2, Math.round(this.cssW * this.dpr));
+    const fh = Math.max(2, Math.round(this.cssH * this.dpr));
+    const sw = Math.max(64, Math.round(fw * this.renderScale));
+    const sh = Math.max(64, Math.round(fh * this.renderScale));
+    if (this.canvas.width !== sw) this.canvas.width = sw;
+    if (this.canvas.height !== sh) this.canvas.height = sh;
     this.sceneW = sw;
     this.sceneH = sh;
     this.rtScene.resize(sw, sh);
-    for (let i = 0; i < 3; i++) {
-      const bw = Math.max(8, Math.round(sw / (2 << i)));
-      const bh = Math.max(8, Math.round(sh / (2 << i)));
-      this.rtB[i].resize(bw, bh);
-      this.rtBt[i].resize(bw, bh);
-      this.rtBb[i].resize(bw, bh);
-    }
+    this.rtBgQ.resize(Math.max(8, Math.round(sw / 4)), Math.max(8, Math.round(sh / 4)));
+    // Bloom chain runs at quarter scene resolution: 1/16 the fragments of the scene.
+    const bw = Math.max(8, Math.round(sw / 4)), bh = Math.max(8, Math.round(sh / 4));
+    this.rtBright.resize(bw, bh);
+    this.rtBloom.resize(bw, bh);
   }
 
   // ------------------------------------------------------------------------
@@ -919,6 +1133,8 @@ class AetherionApp {
     this.attract = false;
     this.dom.body.classList.remove('is-intro');
     this.dom.body.classList.add('is-entered');
+    if (this.reducedMotion) { this.introShade = 0; this.introFading = false; }
+    else { this.introFadeT = 0; this.introFading = true; }
     this.dom.intro.setAttribute('aria-hidden', 'true');
     this.dom.intro.inert = true;
     this.dom.ui.inert = false;
@@ -1082,10 +1298,11 @@ class AetherionApp {
       this.updateAutoUI();
       this.dom.aboutClose.focus({ preventScroll: true });
     } else {
-      // Chrome still treats the just-un-inerted HUD as inert for focus in the same task; defer a frame.
-      requestAnimationFrame(() => {
-        if (!this.aboutOpen) this.dom.aboutBtn.focus({ preventScroll: true });
-      });
+      // Chrome still treats the just-un-inerted HUD as inert for focus in the same task; defer a frame
+      // (macrotask + rAF so focus returns promptly even when software frames are scarce).
+      const restoreAboutFocus = () => { if (!this.aboutOpen) this.dom.aboutBtn.focus({ preventScroll: true }); };
+      setTimeout(restoreAboutFocus, 0);
+      requestAnimationFrame(restoreAboutFocus);
     }
     this.noteActivity();
   }
@@ -1193,16 +1410,34 @@ class AetherionApp {
       }
     }
 
+    if (this.introFading) {
+      this.introFadeT += Math.min(Math.max(rawDt, 0.001), 0.1);
+      const p = clamp(this.introFadeT / 1.15, 0, 1);
+      this.introShade = 1 - (p * p * (3 - 2 * p));
+      if (p >= 1) { this.introFading = false; this.introShade = 0; }
+    } else {
+      this.introShade = this.attract ? 1 : 0;
+    }
+
     this.updateMood(dt);
     this.updateCamera(dt);
     this.updateEnergy(dt);
     this.updateEffects(dt);
     this.updateCaptions();
-    this.updateTelemetry(rawDt);
-    this.updateTimeline();
-    this.updateCursor(dt);
-    this.drawViz();
-    this.updateMarker();
+    // HUD DOM updates are throttled on the software-renderer tier so per-frame style/paint invalidations
+    // do not dominate frame time; readouts still refresh ~6x/s. Hardware tiers update every frame as before.
+    this.uiAccum += Math.min(rawDt, 0.25);
+    const uiDt = this.uiAccum;
+    const uiTick = !this.softwareGL || uiDt >= 0.16 || this.frameCount < 3;
+    if (uiTick) {
+      this.uiAccum = 0;
+      const domDt = this.softwareGL ? uiDt : rawDt;
+      this.updateTelemetry(domDt);
+      this.updateTimeline();
+      this.drawViz();
+      this.updateCursor(domDt);
+      this.updateMarker();
+    }
 
     this.render();
 
@@ -1214,15 +1449,18 @@ class AetherionApp {
       this.dom.body.classList.add('is-ready');
     }
 
-    // FPS sampling (raw, uncapped) and adaptive resolution
+    // FPS sampling (raw, uncapped) and adaptive resolution. Slow frames react faster (shorter window,
+    // larger step) so a struggling device reaches a comfortable internal resolution within a few frames.
     const instFps = 1 / Math.max(rawDt, 0.0005);
     this.fpsAvg = lerp(this.fpsAvg, instFps, 0.06);
-    if (this.adaptive && this.frameCount > 8 && Number.isFinite(rawDt)) {
+    if (this.adaptive && this.frameCount > 3 && Number.isFinite(rawDt)) {
       this.adaptTimer += rawDt;
-      if (this.adaptTimer > 1.8) {
+      const verySlow = rawDt > 0.085;
+      if (this.adaptTimer > (verySlow ? 0.7 : 1.6)) {
         this.adaptTimer = 0;
         if (rawDt > 0.036 && this.renderScale > this.adaptFloor) {
-          this.renderScale = Math.max(this.adaptFloor, this.renderScale - 0.065);
+          const step = rawDt > 0.16 ? 0.09 : verySlow ? 0.07 : 0.055;
+          this.renderScale = Math.max(this.adaptFloor, this.renderScale - step);
           this.applyRenderScale();
         } else if (rawDt < 0.0185 && this.renderScale < this.baseQuality) {
           this.renderScale = Math.min(this.baseQuality, this.renderScale + 0.03);
@@ -1388,6 +1626,177 @@ class AetherionApp {
     d.marker.style.opacity = this.attract || this.aboutOpen ? '0' : '';
   }
 
+  // Per-instance transform bake for floating shards. Mirrors the original vertex shader math exactly,
+  // but runs once per shard (150) instead of once per crystal vertex (~10,800 invocations).
+  updateShardInstances() {
+    const m = this.moodCur;
+    const t = this.time;
+    const center = WORLD.engineCenter;
+    const eye = this.eye;
+    const out = this.shardInst.data;
+    const seeds = this.shardSeeds.seeds, extra = this.shardSeeds.extra;
+    const align = m.align;
+    const disperse = m.shardDisperse;
+    const orbitSpeed = m.orbitSpeed;
+    const shardScale = m.shardScale;
+    const reveal = clamp(m.ringReveal, 0, 1.06);
+    const seaY = WORLD.seaY;
+    const camToCoreX = center[0] - eye[0], camToCoreY = center[1] - eye[1], camToCoreZ = center[2] - eye[2];
+    const distToCore = Math.hypot(camToCoreX, camToCoreY, camToCoreZ) || 0.001;
+    const alignC = clamp(align, 0, 1);
+    for (let i = 0; i < this.shardCount; i++) {
+      const k = i * 4;
+      const sx = seeds[k], sy = seeds[k + 1], szz = seeds[k + 2], sww = seeds[k + 3];
+      const ex = extra[k], ey = extra[k + 1], ez = extra[k + 2], ew = extra[k + 3];
+      const baseR = lerp(2.05, 4.50, Math.pow(sx, 0.86));
+      const tier = Math.floor(sx * 3.0);
+      const alignedR = 2.32 + tier * 0.42 + (sx * 2.0 - 1.0) * 0.10;
+      const orbitR = lerp(baseR, alignedR, alignC) * (1.0 + disperse * 0.30 * (0.35 + sww));
+      const ang = sy * TAU + t * (0.065 + 0.20 * ey) * orbitSpeed;
+      const incl = lerp(szz * 1.55 - 0.78, (szz - 0.5) * 0.20, alignC);
+      const ecc = 0.76 + 0.24 * alignC;
+      let px = Math.cos(ang) * orbitR, py = 0.0, pz = Math.sin(ang) * orbitR * ecc;
+      const ci = Math.cos(incl), si = Math.sin(incl);
+      let ty = py * ci - pz * si; pz = py * si + pz * ci; py = ty;
+      const zi = (sww - 0.5) * 0.34 + alignC * 0.04;
+      const czi = Math.cos(zi), szi = Math.sin(zi);
+      ty = px * szi + py * czi; px = px * czi - py * szi; py = ty;
+      let yFloat = Math.sin(ang * 2.0 + sy * 17.0 + t * 0.50) * (0.20 + 0.45 * ez) * (1.0 + disperse * 2.0);
+      yFloat += Math.sin(t * 0.55 + sy * 41.0) * disperse * 0.75;
+      yFloat -= alignC * 0.18;
+      const bx = center[0] + px, by = Math.max(center[1] + py + yFloat + alignC * 0.46, seaY + 0.32), bz = center[2] + pz;
+
+      // tangent frame
+      const sag = Math.sin(ang);
+      let tx = -sag, tz = Math.cos(ang) * ecc;
+      const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+      let sdx = -tz, sdz = tx; // cross(tangDir, up) = (-tz, 0, tx)
+      let upx = -sdz * 0 - 0, // cross(side, tangDir)
+          upy = sdz * tx - sdx * tz,
+          upz = sdx * 0 - 0 * tx;
+      upx = 0 * tz - sdz * 0; // (side.y*tang.z - side.z*tang.y) with side.y=0 → -sdz*0 = 0
+      // side = (sdx, 0, sdz); up = side × tang = (0*tz - sdz*0, sdz*tx - sdx*tz, sdx*0 - 0*tx) = (0, sdz*tx - sdx*tz, 0)??
+      // NOTE: both side and tang are horizontal, so side × tang is vertical (0, ±1, 0).
+      upx = 0; upz = 0; upy = (sdz * tx - sdx * tz) >= 0 ? 1 : -1;
+
+      // camera lens / sight-line shrink
+      const ctx = bx - eye[0], cty = by - eye[1], ctz = bz - eye[2];
+      const camDist = Math.hypot(ctx, cty, ctz) || 0.001;
+      const invCd = 1 / camDist;
+      const cdx = ctx * invCd, cdy = cty * invCd, cdz = ctz * invCd;
+      const cdv = camToCoreX * cdx + camToCoreY * cdy + camToCoreZ * cdz;
+      const perp = Math.hypot(camToCoreX - cdx * cdv, camToCoreY - cdy * cdv, camToCoreZ - cdz * cdv);
+      const sightClear = smoothstep(1.05, 2.0, perp);
+      const lensClear = smoothstep(2.9, 5.4, camDist);
+      const shrink = camDist < distToCore + 0.25 ? lerp(0.16, 1.0, sightClear) : 1.0;
+      const sc = (0.16 + ew * 0.32) * shardScale * reveal * lerp(0.24, 1.0, lensClear) * shrink;
+      const su = 0.56 * sc, sv = sc, sw = 0.56 * sc;
+
+      // rotation R = Ry(aY) * Rx(aX) * Rz(aZ), applied to basis vectors
+      const tumbleAmt = (0.20 + ey * 0.30) * (1.0 - 0.78 * alignC);
+      const spin = t * (0.30 + ez * 0.85) + sww * 37.0;
+      const aZ = spin * 0.55 * tumbleAmt + szz * 2.0 * (1.0 - alignC);
+      const aX = spin * 0.75 * tumbleAmt + sy * 3.0 * (1.0 - alignC);
+      const aY = spin * 0.40 * tumbleAmt;
+      const czr = Math.cos(aZ), szr = Math.sin(aZ), cxr = Math.cos(aX), sxr = Math.sin(aX), cyr = Math.cos(aY), syr = Math.sin(aY);
+      // rotated images of e_x, e_y, e_z
+      // e_x: Rz -> (czr, szr, 0); Rx -> (czr, szr*cxr, szr*sxr); Ry -> (czr*cyr + szr*sxr*syr, szr*cxr, -czr*syr + szr*sxr*cyr)
+      const r0x = czr * cyr + szr * sxr * syr, r0y = szr * cxr, r0z = -czr * syr + szr * sxr * cyr;
+      // e_y: Rz -> (-szr, czr, 0); Rx -> (-szr, czr*cxr, czr*sxr); Ry -> (-szr*cyr + czr*sxr*syr, czr*cxr, szr*syr + czr*sxr*cyr)
+      const r1x = -szr * cyr + czr * sxr * syr, r1y = czr * cxr, r1z = szr * syr + czr * sxr * cyr;
+      // e_z: Rz -> (0,0,1); Rx -> (0, -sxr, cxr); Ry -> (syr*cxr, -sxr, cyr*cxr)
+      const r2x = syr * cxr, r2y = -sxr, r2z = cyr * cxr;
+
+      const o = i * 24;
+      // colX = side*su*r0.x + tang*sv*r0.y + up*sw*r0.z
+      out[o + 0] = sdx * su * r0x + tx * sv * r0y;
+      out[o + 1] = upy * sw * r0z;
+      out[o + 2] = sdz * su * r0x + tz * sv * r0y;
+      out[o + 3] = ex; // hue
+      out[o + 4] = sdx * su * r1x + tx * sv * r1y;
+      out[o + 5] = upy * sw * r1z;
+      out[o + 6] = sdz * su * r1x + tz * sv * r1y;
+      out[o + 7] = 0;
+      out[o + 8] = sdx * su * r2x + tx * sv * r2y;
+      out[o + 9] = upy * sw * r2z;
+      out[o + 10] = sdz * su * r2x + tz * sv * r2y;
+      out[o + 11] = 0;
+      // normal columns
+      out[o + 12] = sdx * r0x + tx * r0y;
+      out[o + 13] = upy * r0z;
+      out[o + 14] = sdz * r0x + tz * r0y;
+      out[o + 15] = bx;
+      out[o + 16] = sdx * r1x + tx * r1y;
+      out[o + 17] = upy * r1z;
+      out[o + 18] = sdz * r1x + tz * r1y;
+      out[o + 19] = by;
+      out[o + 20] = sdx * r2x + tx * r2y;
+      out[o + 21] = upy * r2z;
+      out[o + 22] = sdz * r2x + tz * r2y;
+      out[o + 23] = bz;
+    }
+    const gl = this.gl;
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.shardInst.buf);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, out);
+  }
+
+  // Per-instance transform bake for the instrument tick ring (108 ticks instead of 3,888 vertex evaluations).
+  updateTickInstances(reveal) {
+    const m = this.moodCur;
+    const t = this.time;
+    const center = WORLD.engineCenter;
+    const out = this.tickInst.data;
+    const seeds = this.tickSeeds.seeds;
+    const tiltX = 1.07 + (m.ringSpread - 1) * 0.25;
+    const tiltZ = 0.24 + (m.ringSpread - 1) * 0.12;
+    const cx = Math.cos(tiltX), sx = Math.sin(tiltX);
+    const cz = Math.cos(tiltZ), sz = Math.sin(tiltZ);
+    for (let i = 0; i < this.tickCount; i++) {
+      const k = i * 4;
+      const a = seeds[k] * TAU + t * 0.035 * m.ringSpeed;
+      const longTick = seeds[k + 1] >= 0.76 ? 1 : 0;
+      const layer = seeds[k + 2] >= 0.60 ? 1 : 0;
+      const len = longTick ? 0.205 : 0.034;
+      const rad = 2.88 + layer * 0.14 + seeds[k + 3] * 0.02;
+      const zoff = 0.055 + layer * 0.12 + len * 0.5;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      // radial = (ca, 0, sa), tangent = (-sa, 0, ca)
+      // v' = Rz(Rx(v)): rx = Rz_x((vx, vy*cx - vz*sx, vy*sx + vz*cx))
+      const zofR = rad + zoff;
+      const ofx = ca * zofR, ofz = sa * zofR;
+      const ofy1 = -ofz * sx, ofz1 = ofz * cx;
+      const o = i * 16;
+      out[o + 0] = (-sa * 0.018) * cz - (0) * sz; // colX x part (vy=0 for tangent)
+      const txv = -sa * 0.018, tyv = 0, tzv = ca * 0.018;
+      const ty1 = tyv * cx - tzv * sx, tz1 = tyv * sx + tzv * cx;
+      out[o + 0] = (txv * cz - ty1 * sz) * reveal;
+      out[o + 1] = (txv * sz + ty1 * cz) * reveal;
+      out[o + 2] = tz1 * reveal;
+      out[o + 3] = 0;
+      // colY = R * (0, 0.016, 0)
+      const yy1 = 0.016 * cx, yz1 = 0.016 * sx;
+      out[o + 4] = (-yy1 * sz) * reveal;
+      out[o + 5] = (yy1 * cz) * reveal;
+      out[o + 6] = yz1 * reveal;
+      out[o + 7] = 0;
+      // colZ = R * radial * len
+      const zx = ca * len, zz = sa * len;
+      const zy1 = -zz * sx, zz1 = zz * cx;
+      out[o + 8] = (zx * cz - zy1 * sz) * reveal;
+      out[o + 9] = (zx * sz + zy1 * cz) * reveal;
+      out[o + 10] = zz1 * reveal;
+      out[o + 11] = 0;
+      // offset + brightness
+      out[o + 12] = center[0] + (ofx * cz - ofy1 * sz) * reveal;
+      out[o + 13] = center[1] + (ofx * sz + ofy1 * cz) * reveal;
+      out[o + 14] = center[2] + ofz1 * reveal;
+      out[o + 15] = (0.32 + 0.68 * longTick) * (1.0 + 0.65 * layer);
+    }
+    const gl = this.gl;
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.tickInst.buf);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, out);
+  }
+
   // ------------------------------------------------------------------------
   //  Render
   // ------------------------------------------------------------------------
@@ -1403,16 +1812,15 @@ class AetherionApp {
     const pointScale = Math.max(0.55, sceneH / 900);
     const pulseForAct = clamp(pulse, 0, 1.35);
 
-    // ----- 1. SCENE TARGET ------------------------------------------------
-    this.rtScene.bind();
-    gl.disable(gl.BLEND);
-    gl.disable(gl.DEPTH_TEST);
-    gl.depthMask(true);
-    gl.clearColor(0, 0, 0, 1);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-
-    // Background & living sea
+    // ----- 1. SCENE TARGET & SKY LAYER ----------------------------------
+    // Sky + sea + halo are smooth, low-frequency light layers: rendered together in a quarter-resolution LDR
+    // target and combined with the object scene inside the bright + composite passes (no full-res copy blits).
     {
+      const q = this.rtBgQ;
+      q.bind();
+      gl.disable(gl.BLEND);
+      gl.disable(gl.DEPTH_TEST);
+      gl.depthMask(false);
       const p = this.prog.bg.use();
       p.v3('uCamPos', this.eye).v3('uCamRight', this.right).v3('uCamUp', this.up).v3('uCamFwd', this.fwd)
         .f('uTanHalfFov', Math.tan(this.cam.fov * Math.PI / 360)).f('uAspect', this.cssW / Math.max(1, this.cssH))
@@ -1422,21 +1830,23 @@ class AetherionApp {
         .f('uLowCost', (this.quality === 'soft' && !this.dbg.includes('full')) ? 1.0 : 0.0);
       gl.bindVertexArray(this.fs.vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-
-    // Halo / lens atmosphere (additive, behind solid bodies)
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
-    gl.disable(gl.DEPTH_TEST);
-    gl.depthMask(false);
-    {
-      const p = this.prog.halo.use();
-      p.v3('uCenter', center).v3('uCamRight', this.right).v3('uCamUp', this.up).f('uSize', 7.55)
+      // Halo / lens atmosphere, additively blended over the sky directly in rtBgQ
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      const hp = this.prog.halo.use();
+      hp.v3('uCenter', center).v3('uCamRight', this.right).v3('uCamUp', this.up).f('uSize', 7.55)
         .m4('uView', this.view).m4('uProj', this.proj).f('uTime', time).f('uPulse', pulseForAct)
         .f('uSurge', surge).f('uIntensity', m.haloIntensity * (0.94 + 0.14 * m.coreFlare + 0.08 * m.coreLaminar)).f('uReveal', clamp(m.coreReveal, 0, 1.1))
         .v3('uCoreB', m.coreB).v3('uCoreC', m.coreC).v3('uEmissive', m.emissive);
       this.haloMesh.draw();
     }
+    // Object scene target: cleared to transparent (coverage alpha = 0 sky, 1 opaque) + depth 1
+    this.rtScene.bind();
+    gl.disable(gl.BLEND);
+    gl.disable(gl.DEPTH_TEST);
+    gl.depthMask(true);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
     // Opaque solids
     gl.disable(gl.BLEND);
@@ -1456,16 +1866,13 @@ class AetherionApp {
       this.coreMesh.draw();
     }
 
-    // Armillary rings
+    // Armillary rings (each style has its own specialised shader: no runtime style branching)
     {
-      const p = this.prog.ring.use();
-      p.v3('uCamPos', this.eye).v3('uBaseCol', m.ringBase).v3('uHiCol', m.ringHi)
-        .v3('uEmissive', m.emissive).v3('uAccent', m.accent)
-        .f('uTime', time).f('uPulse', pulseForAct).f('uSurge', surge).f('uCoreDim', 0)
-        .m4('uView', this.view).m4('uProj', this.proj);
       const T = m4Translate(center[0], center[1], center[2]);
+      const glyphBase = 0.78 + 0.22 * clamp(m.ringSpread, 0, 1.3);
       for (let i = 0; i < this.rings.length; i++) {
         const r = this.rings[i];
+        const p = this.prog.ring[r.style].use();
         const spread = m.ringSpread;
         const scale = clamp(m.ringReveal * (1 + (spread - 1) * (i === 0 ? 0.15 : i === 2 ? 0.55 : 0.32)), 0.02, 1.25);
         const tx = r.x * spread + Math.sin(time * 0.21 + i * 1.7) * 0.012 * spread;
@@ -1474,40 +1881,42 @@ class AetherionApp {
         const orient = m4Mul(m4RotZ(tz), m4Mul(m4RotX(tx), m4RotY(ty)));
         const spin = m4RotY(r.phase + time * r.spin * m.ringSpeed);
         const model = m4Mul(T, m4Mul(orient, m4Mul(spin, m4Scale(scale))));
-        p.m4('uModel', model)
+        p.v3('uCamPos', this.eye).v3('uBaseCol', m.ringBase).v3('uHiCol', m.ringHi)
+          .v3('uEmissive', m.emissive).v3('uAccent', m.accent)
+          .f('uTime', time).f('uPulse', pulseForAct).f('uSurge', surge).f('uCoreDim', 0)
+          .m4('uView', this.view).m4('uProj', this.proj).m4('uModel', model)
           .f('uArcCount', r.arcCount).f('uArcFraction', r.arcFrac).f('uArcOffset', r.arcOffset)
-          .f('uGlyphStrength', r.glyph * (0.78 + 0.22 * clamp(m.ringSpread, 0, 1.3)) * (act === 3 ? 0.72 : 1.0))
-          .f('uStyle', r.style);
+          .f('uGlyphStrength', r.glyph * glyphBase * (act === 3 ? 0.72 : 1.0));
         r.mesh.draw();
       }
     }
 
-    // Floating shards
+    // Floating shards (per-instance transforms baked on CPU, uploaded once per frame)
     {
+      this.updateShardInstances();
       const p = this.prog.shard.use();
-      p.v3('uCenter', center).m4('uView', this.view).m4('uProj', this.proj).f('uTime', time)
-        .f('uPulse', pulseForAct).f('uDisperse', m.shardDisperse).f('uShardScale', m.shardScale)
-        .f('uOrbitSpeed', m.orbitSpeed).f('uReveal', clamp(m.ringReveal, 0, 1.06)).f('uAlign', m.align)
-        .f('uSeaY', WORLD.seaY).v3('uCamPos', this.eye).v3('uBaseCol', m.ringBase)
-        .v3('uHiCol', m.ringHi).v3('uEmissive', m.emissive).v3('uAccent', m.accent).f('uSurge', surge);
+      p.m4('uView', this.view).m4('uProj', this.proj).f('uPulse', pulseForAct).f('uSurge', surge)
+        .v3('uCamPos', this.eye).v3('uBaseCol', m.ringBase)
+        .v3('uHiCol', m.ringHi).v3('uEmissive', m.emissive).v3('uAccent', m.accent);
       gl.bindVertexArray(this.shardMesh.vao);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, this.shardMesh.count, this.shardCount);
     }
 
-    // Instrument tick ring
+    // Instrument tick ring (per-instance transforms baked on CPU)
     if (m.tickReveal > 0.02) {
+      const tickReveal = clamp(m.tickReveal, 0, 1.08);
+      this.updateTickInstances(tickReveal);
       const p = this.prog.tick.use();
-      p.v3('uCenter', center).m4('uView', this.view).m4('uProj', this.proj).f('uTime', time)
-        .f('uRadius', 2.88).f('uTiltX', 1.07 + (m.ringSpread - 1) * 0.25).f('uTiltZ', 0.24 + (m.ringSpread - 1) * 0.12)
-        .f('uSpeed', m.ringSpeed).f('uReveal', clamp(m.tickReveal, 0, 1.08)).v3('uHiCol', m.ringHi)
+      p.m4('uView', this.view).m4('uProj', this.proj).v3('uHiCol', m.ringHi)
         .v3('uEmissive', m.emissive).f('uPulse', pulseForAct).f('uOpacity', clamp(m.tickReveal, 0, 1.05));
       gl.bindVertexArray(this.tickMesh.vao);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, this.tickCount);
     }
 
     // ----- 2. ADDITIVE PARTICLES & LIGHT --------------------------------
+    // RGB adds, alpha coverage is left untouched (ZERO source / ONE dest) so sky pixels stay alpha 0.
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
     gl.enable(gl.DEPTH_TEST);
     gl.depthMask(false);
 
@@ -1537,15 +1946,13 @@ class AetherionApp {
       gl.drawArrays(gl.POINTS, 0, this.dust.count);
     }
 
-    // Orbital light streaks
+    // Orbital light streaks (merged non-instanced triangle list baked on CPU)
     {
+      this.updateStreakInstances();
       const p = this.prog.streak.use();
-      p.v3('uCenter', center).v3('uCamPos', this.eye).m4('uView', this.view).m4('uProj', this.proj)
-        .m3('uDiskRot', this.diskRot3).f('uTime', time).f('uFlow', m.diskFlow).f('uDiskThick', m.diskThick)
-        .f('uDisperse', m.shardDisperse).f('uSurge', surge).v3('uPalA', m.palA).v3('uPalB', m.palB)
-        .v3('uHot', m.hot).f('uAlpha', 0.70 * clamp(m.diskAlpha, 0.3, 1.15));
+      p.m4('uView', this.view).m4('uProj', this.proj).f('uAlpha', 0.70 * clamp(m.diskAlpha, 0.3, 1.15));
       gl.bindVertexArray(this.streaks.vao);
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, this.streaks.count);
+      gl.drawArrays(gl.TRIANGLES, 0, this.streaks.count);
     }
 
     // Shockwaves (always on top, additive)
@@ -1567,51 +1974,40 @@ class AetherionApp {
     gl.disable(gl.DEPTH_TEST);
     gl.depthMask(true);
 
-    // Bright pass: scene -> B0
-    this.rtB[0].bind();
+    // Bright pass: coverage scene + sky layer -> quarter-res LDR bright buffer
+    this.rtBright.bind();
     {
       const p = this.prog.bright.use();
-      p.tex('uTex', this.rtScene.texture)
+      p.tex('uTex', this.rtScene.texture).tex('uBg', this.rtBgQ.texture)
         .v2('uTexel', 1 / this.rtScene.w, 1 / this.rtScene.h)
         .f('uThreshold', 0.78).f('uKnee', 0.34);
       gl.bindVertexArray(this.fs.vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    // Downsample chain
-    for (let i = 1; i < 3; i++) {
-      this.rtB[i].bind();
-      const p = this.prog.down.use();
-      p.tex('uTex', this.rtB[i - 1].texture).v2('uTexel', 1 / this.rtB[i - 1].w, 1 / this.rtB[i - 1].h);
-      gl.bindVertexArray(this.fs.vao);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-    // Separable blur each tier
-    for (let i = 0; i < 3; i++) {
-      const bw = this.rtB[i].w, bh = this.rtB[i].h;
-      this.rtBt[i].bind();
-      let p = this.prog.blur.use();
-      p.tex('uTex', this.rtB[i].texture).v2('uDir', 1 / bw, 0);
-      gl.bindVertexArray(this.fs.vao);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-      this.rtBb[i].bind();
-      p = this.prog.blur.use();
-      p.tex('uTex', this.rtBt[i].texture).v2('uDir', 0, 1 / bh);
+    // Single-pass multi-scale bloom + anamorphic streak, pre-combined into quarter-res LDR rtBloom
+    this.rtBloom.bind();
+    {
+      const p = this.prog.bloomMega.use();
+      p.tex('uTex', this.rtBright.texture)
+        .v2('uTexel', 1 / this.rtBright.w, 1 / this.rtBright.h)
+        .f('uBloomStr', m.bloom).f('uStreakStr', 0.34 + 0.20 * surge + 0.10 * (m.haloIntensity - 1))
+        .f('uSurge', surge).v3('uHighTint', m.highTint);
       gl.bindVertexArray(this.fs.vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
-    // Composite -> canvas
+    // Composite straight to the (internal-resolution) canvas; the compositor upscales it to the viewport.
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     {
       const p = this.prog.composite.use();
-      p.tex('uScene', this.rtScene.texture).tex('uBloom0', this.rtBb[0].texture)
-        .tex('uBloom1', this.rtBb[1].texture).tex('uBloom2', this.rtBb[2].texture)
+      p.tex('uScene', this.rtScene.texture).tex('uBloom', this.rtBloom.texture).tex('uBg', this.rtBgQ.texture)
+        .tex('uOverlay', this.edgeLutTex).tex('uOverlayIntro', this.introEdgeLutTex).tex('uIntroLut', this.introLutTex)
         .v2('uResolution', this.canvas.width, this.canvas.height).f('uTime', time)
-        .f('uExposure', m.exposure).f('uBloomStr', m.bloom).f('uStreakStr', 0.34 + 0.20 * surge + 0.10 * (m.haloIntensity - 1))
+        .f('uExposure', m.exposure)
         .f('uCA', m.ca).f('uWarp', 0.010 + (act === 3 ? 0.012 : 0) + 0.02 * surge)
         .f('uSurge', surge).f('uGrain', m.grain).f('uVignette', m.vignette).f('uFlash', this.flash)
+        .f('uIntroShade', this.introShade)
         .v3('uShadowTint', m.shadowTint).v3('uHighTint', m.highTint);
       gl.bindVertexArray(this.fs.vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
