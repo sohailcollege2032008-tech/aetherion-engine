@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T02:38:33+00:00",
+  "generated_at": "2026-12-17T02:49:57+00:00",
   "origin": "https://aetherion.sohail-remote.top",
-  "elapsed_s": 49.9,
+  "elapsed_s": 40.2,
   "passed": 35,
   "total": 35,
   "all_passed": true,
@@ -73,7 +73,7 @@
       "audioState": "running",
       "gl": true,
       "hdr": true,
-      "level": 0.1892
+      "level": 0.0939
     },
     "live_requests": [
       "/?quality=low&adaptive=0",
@@ -142,8 +142,8 @@
       "path": "/js/audio.js",
       "status": "HTTP/2 200",
       "content_type": "text/javascript; charset=utf-8",
-      "bytes": 128560,
-      "sha256": "6f45b58e6327aa36",
+      "bytes": 128682,
+      "sha256": "7cab72f7342c9828",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
