@@ -46,14 +46,12 @@ const $ = (id) => document.getElementById(id);
 // Ring definitions — geometry is generated from these parameters at boot.
 const RINGS = [
   // R, r, segU, segV, style, arcCount, arcFraction, arcOffset, glyph, spin, x, y, z, phase, dir
-  { R: 2.55, r: 0.082, segU: 240, segV: 24, style: 0, arcCount: 0, arcFrac: 1.0, arcOffset: 0.00, glyph: 1.62, spin: 0.095, x: 1.13, y: 0.30, z: 0.22, phase: 0.4, dir: 1 },
-  { R: 1.96, r: 0.036, segU: 220, segV: 18, style: 2, arcCount: 0, arcFrac: 1.0, arcOffset: 0.21, glyph: 2.15, spin: -0.235, x: 0.40, y: -0.42, z: -0.55, phase: 1.7, dir: -1 },
-  { R: 2.94, r: 0.052, segU: 240, segV: 20, style: 3, arcCount: 3, arcFrac: 0.70, arcOffset: 0.13, glyph: 1.08, spin: 0.068, x: 1.33, y: 0.10, z: -0.34, phase: 0.0, dir: 1 },
-  { R: 2.26, r: 0.058, segU: 220, segV: 22, style: 1, arcCount: 0, arcFrac: 1.0, arcOffset: 0.37, glyph: 1.30, spin: -0.155, x: 0.84, y: 0.65, z: 0.72, phase: 2.6, dir: -1 },
-  { R: 3.28, r: 0.022, segU: 240, segV: 14, style: 2, arcCount: 7, arcFrac: 0.44, arcOffset: 0.04, glyph: 2.30, spin: 0.042, x: 0.90, y: 0.80, z: -0.18, phase: 1.1, dir: 1 },
+  { R: 2.55, r: 0.072, segU: 240, segV: 24, style: 0, arcCount: 0, arcFrac: 1.0, arcOffset: 0.00, glyph: 1.42, spin: 0.095, x: 1.13, y: 0.30, z: 0.22, phase: 0.4, dir: 1 },
+  { R: 1.96, r: 0.036, segU: 220, segV: 18, style: 2, arcCount: 0, arcFrac: 1.0, arcOffset: 0.21, glyph: 1.80, spin: -0.235, x: 0.40, y: -0.42, z: -0.55, phase: 1.7, dir: -1 },
+  { R: 2.94, r: 0.046, segU: 240, segV: 20, style: 3, arcCount: 3, arcFrac: 0.70, arcOffset: 0.13, glyph: 1.00, spin: 0.068, x: 1.33, y: 0.10, z: -0.34, phase: 0.0, dir: 1 },
+  { R: 2.26, r: 0.052, segU: 220, segV: 22, style: 1, arcCount: 0, arcFrac: 1.0, arcOffset: 0.37, glyph: 1.18, spin: -0.155, x: 0.84, y: 0.65, z: 0.72, phase: 2.6, dir: -1 },
+  { R: 3.28, r: 0.022, segU: 240, segV: 14, style: 2, arcCount: 7, arcFrac: 0.44, arcOffset: 0.04, glyph: 1.90, spin: 0.042, x: 0.90, y: 0.80, z: -0.18, phase: 1.1, dir: 1 },
 ];
-
-const MOTE = 1; // kept for readability in tuning constants
 
 class AetherionApp {
   constructor() {
@@ -68,13 +66,26 @@ class AetherionApp {
 
     const params = new URLSearchParams(location.search);
     this.dbg = params.get('dbg') || '';
-    const q = (params.get('quality') || 'high').toLowerCase();
-    this.quality = ['ultra', 'high', 'balanced', 'low'].includes(q) ? q : 'high';
+    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let glRenderer = '';
+    try {
+      const dbgInfo = this.gl.getExtension('WEBGL_debug_renderer_info');
+      if (dbgInfo) glRenderer = String(this.gl.getParameter(dbgInfo.UNMASKED_RENDERER_WEBGL) || '');
+    } catch (err) { /* renderer string is optional */ }
+    this.glRenderer = glRenderer;
+    this.softwareGL = /swiftshader|llvmpipe|software|softpipe|basic render/i.test(glRenderer);
+    const qParam = params.get('quality');
+    const knownQ = ['ultra', 'high', 'balanced', 'low', 'soft'];
+    this.quality = qParam ? (knownQ.includes(qParam.toLowerCase()) ? qParam.toLowerCase() : 'high') : (this.softwareGL ? 'soft' : 'high');
     const qualityMap = {
       ultra: { base: 1.0, floor: 1.0, adaptive: false },
       high: { base: 1.0, floor: 0.76, adaptive: params.get('adaptive') !== '0' },
       balanced: { base: 0.86, floor: 0.68, adaptive: true },
-      low: { base: 0.66, floor: 0.55, adaptive: false },
+      low: { base: 0.62, floor: 0.50, adaptive: params.get('adaptive') === '1' },
+      // GPU-less machines (SwiftShader/llvmpipe in VMs, CI, headless review): lighter internal
+      // resolution while keeping all five acts, audio and HUD fully functional.
+      soft: { base: 0.56, floor: 0.42, adaptive: params.get('adaptive') !== '0' },
     };
     this.qcfg = qualityMap[this.quality];
     this.baseQuality = this.qcfg.base;
@@ -91,7 +102,7 @@ class AetherionApp {
     this.attract = true;
     this.booting = true;
     this.ready = false;
-    this.autoTour = params.get('tour') !== '0';
+    this.autoTour = params.get('tour') !== '0' && !this.reducedMotion;
     this.uiHidden = false;
     this.aboutOpen = false;
     this.audioStarted = false;
@@ -121,6 +132,7 @@ class AetherionApp {
     this.captionAct = -1;
     this.captionVisible = false;
     this.idleTimer = 0;
+    this.idleMs = 12000;
     this.telemetryClock = 0;
     this.vizBars = new Float32Array(48).fill(0.05);
     this.cursor = { x: innerWidth * 0.5, y: innerHeight * 0.5, tx: innerWidth * 0.5, ty: innerHeight * 0.5, rx: innerWidth * 0.5, ry: innerHeight * 0.5, active: false };
@@ -159,6 +171,10 @@ class AetherionApp {
 
     this.dom = this.collectDom();
     this.buildChapterButtons();
+    // Modal semantics: while the title card is up the HUD behind it is inert.
+    this.dom.ui.inert = true;
+    this.dom.intro.inert = false;
+    this.dom.about.inert = true;
 
     try {
       this.initGL();
@@ -170,10 +186,12 @@ class AetherionApp {
     }
 
     this.bindEvents();
-    this.dom.html.classList.toggle('has-cursor', matchMedia('(pointer:fine)').matches);
+    this.dom.html.classList.toggle('has-cursor', this.finePointer);
+    this.dom.body.classList.toggle('is-soft', this.softwareGL);
     this.resize();
     this.applyActUI(2, true);
     this.updateSoundUI();
+    this.updateAutoUI();
 
     // First paint, then remove the boot curtain.
     this.lastFrame = 0;
@@ -239,6 +257,7 @@ class AetherionApp {
       statusText: $('statusText'),
       about: $('about'),
       aboutClose: $('aboutClose'),
+      aboutAutoBtn: $('aboutAutoBtn'),
       aboutBackdrop: $('aboutBackdrop'),
       aboutStats: $('aboutStats'),
       toast: $('toast'),
@@ -655,7 +674,7 @@ class AetherionApp {
       if (Number.isFinite(i)) {
         this.audioClick();
         if (this.attract) this.enter(i);
-        else this.setAct(i);
+        else this.userSetAct(i);
       }
     });
     d.soundBtn.addEventListener('click', () => { this.audioClick(); this.toggleMute(); });
@@ -663,6 +682,7 @@ class AetherionApp {
     d.aboutBtn.addEventListener('click', () => { this.audioClick(); this.toggleAbout(true); });
     d.fullscreenBtn.addEventListener('click', () => { this.audioClick(); this.toggleFullscreen(); });
     d.aboutClose.addEventListener('click', () => { this.audioClick(); this.toggleAbout(false); });
+    if (d.aboutAutoBtn) d.aboutAutoBtn.addEventListener('click', () => { this.audioClick(); this.toggleAuto(true); });
     d.aboutBackdrop.addEventListener('click', () => this.toggleAbout(false));
     if (d.uiReveal) d.uiReveal.addEventListener('click', () => this.toggleUI(false));
 
@@ -704,6 +724,23 @@ class AetherionApp {
     document.addEventListener('fullscreenchange', () => this.updateFullscreenUI());
   }
 
+  trapFocus(e, container) {
+    if (e.key !== 'Tab') return false;
+    const els = [...container.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => el instanceof HTMLElement && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');
+    if (!els.length) return false;
+    const first = els[0], last = els[els.length - 1];
+    const ae = document.activeElement;
+    if (!container.contains(ae)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+      return true;
+    }
+    if (e.shiftKey && (ae === first || ae === container)) { e.preventDefault(); last.focus(); return true; }
+    if (!e.shiftKey && ae === last) { e.preventDefault(); first.focus(); return true; }
+    return false;
+  }
+
   onKey(e) {
     const tag = (e.target && e.target.tagName) || '';
     const typing = tag === 'INPUT' || tag === 'TEXTAREA';
@@ -712,16 +749,21 @@ class AetherionApp {
     const code = e.code;
 
     if (this.aboutOpen) {
+      if (this.trapFocus(e, this.dom.about)) return;
       if (key === 'Escape' || key === 'i' || key === 'I') { e.preventDefault(); this.toggleAbout(false); }
       return;
     }
 
     if (this.attract) {
+      if (this.trapFocus(e, this.dom.intro)) return;
       if (key === 'Enter' || code === 'Space') {
+        const ae = document.activeElement;
+        // Let a focused button perform its own native activation (Enter the Engine / Skip prologue).
+        if (ae && ae.tagName === 'BUTTON') return;
         e.preventDefault();
-        if (document.activeElement === this.dom.skipBtn) return; // let the button do its job
         this.enter(0);
       } else if (key === '3') {
+        e.preventDefault();
         this.enter(2);
       }
       return;
@@ -733,17 +775,17 @@ class AetherionApp {
       e.preventDefault();
       this.doSurge();
     } else if (key >= '1' && key <= '5') {
-      this.setAct(Number(key) - 1);
+      this.userSetAct(Number(key) - 1);
     } else if (key === 'ArrowRight') {
-      this.setAct((this.actIndex + 1) % ACTS.length);
+      this.userSetAct((this.actIndex + 1) % ACTS.length);
     } else if (key === 'ArrowLeft') {
-      this.setAct((this.actIndex + ACTS.length - 1) % ACTS.length);
+      this.userSetAct((this.actIndex + ACTS.length - 1) % ACTS.length);
     } else if (key === 'm' || key === 'M') {
       this.toggleMute();
     } else if (key === 'h' || key === 'H') {
       this.toggleUI(!this.uiHidden);
     } else if (key === 'a' || key === 'A') {
-      this.toggleAuto();
+      this.toggleAuto(true);
     } else if (key === 'r' || key === 'R') {
       this.resetView();
     } else if (key === 'f' || key === 'F') {
@@ -757,6 +799,7 @@ class AetherionApp {
   }
 
   onPointerMoveWindow(e) {
+    if (!this.finePointer || e.pointerType === 'touch') return;
     const c = this.cursor;
     c.tx = e.clientX; c.ty = e.clientY;
     if (!c.active) {
@@ -769,6 +812,7 @@ class AetherionApp {
   }
 
   onPointerDownWindow(e) {
+    if (!this.finePointer || e.pointerType === 'touch') return;
     this.dom.cursorRing.classList.add('is-down');
     this.noteActivity();
   }
@@ -870,6 +914,8 @@ class AetherionApp {
     this.dom.body.classList.remove('is-intro');
     this.dom.body.classList.add('is-entered');
     this.dom.intro.setAttribute('aria-hidden', 'true');
+    this.dom.intro.inert = true;
+    this.dom.ui.inert = false;
     this.actIndex = i;
     this.actTime = 0;
     this.captionAct = -1;
@@ -906,10 +952,19 @@ class AetherionApp {
     }
   }
 
+  userSetAct(index) {
+    const i = ((index % ACTS.length) + ACTS.length) % ACTS.length;
+    const wasAuto = this.autoTour;
+    if (wasAuto) this.autoTour = false;
+    this.setAct(i, { syncAudio: this.audioStarted });
+    this.updateAutoUI();
+    if (wasAuto) this.showToast('CINEMATIC TOUR PAUSED · YOU DRIVE — PRESS A OR USE MANIFESTO TO RESUME', 3200);
+  }
+
   setAct(index, opts = {}) {
     const i = ((index % ACTS.length) + ACTS.length) % ACTS.length;
     this.actIndex = i;
-    this.actTime = 0;
+    this.actTime = Number.isFinite(opts.atTime) ? Math.max(0, opts.atTime) : 0;
     this.captionAct = -1;
     this.captionVisible = false;
     this.applyActUI(i, false);
@@ -964,12 +1019,21 @@ class AetherionApp {
     this.showToast(this.audioMuted ? 'SOUND MUTED' : 'SOUND ON');
   }
 
-  toggleAuto() {
-    this.autoTour = !this.autoTour;
-    this.dom.autoBtn.setAttribute('aria-pressed', this.autoTour ? 'true' : 'false');
-    const v = this.dom.autoBtn.querySelector('.auto-state');
+  updateAutoUI() {
+    const d = this.dom;
+    d.autoBtn.setAttribute('aria-pressed', this.autoTour ? 'true' : 'false');
+    const v = d.autoBtn.querySelector('.auto-state');
     if (v) v.textContent = this.autoTour ? 'AUTO ON' : 'AUTO OFF';
-    this.showToast(this.autoTour ? 'CINEMATIC TOUR — RESUMED' : 'CINEMATIC TOUR — PAUSED · YOU DRIVE');
+    if (d.aboutAutoBtn) {
+      d.aboutAutoBtn.setAttribute('aria-pressed', this.autoTour ? 'true' : 'false');
+      d.aboutAutoBtn.textContent = this.autoTour ? 'AUTO TOUR · ON' : 'AUTO TOUR · OFF';
+    }
+  }
+
+  toggleAuto(announce = true) {
+    this.autoTour = !this.autoTour;
+    this.updateAutoUI();
+    if (announce) this.showToast(this.autoTour ? 'CINEMATIC TOUR — RESUMED' : 'CINEMATIC TOUR — PAUSED · YOU DRIVE');
     this.noteActivity();
   }
 
@@ -987,7 +1051,10 @@ class AetherionApp {
     this.dom.body.classList.toggle('about-open', next);
     this.dom.about.classList.toggle('is-open', next);
     this.dom.about.setAttribute('aria-hidden', next ? 'false' : 'true');
+    this.dom.about.inert = !next;
+    this.dom.ui.inert = next;
     if (next) {
+      this.updateAutoUI();
       this.dom.aboutClose.focus({ preventScroll: true });
     } else {
       this.dom.aboutBtn.focus({ preventScroll: true });
@@ -1042,7 +1109,7 @@ class AetherionApp {
     if (this.attract) return;
     this.idleTimer = setTimeout(() => {
       if (!this.attract && !this.aboutOpen && !this.uiHidden) this.dom.body.classList.add('ui-dim');
-    }, 12000);
+    }, this.idleMs);
   }
 
   // ------------------------------------------------------------------------
@@ -1055,18 +1122,22 @@ class AetherionApp {
     const rawDt = (now - this.lastFrame) / 1000;
     this.lastFrame = now;
     const dt = clamp(rawDt, 0.001, 0.1);
+    // Music runs on wall/audio time. Keep a separate clock (capped only for long stalls) so
+    // captions, auto-tour and UI stay in sync even when the renderer drops to a few FPS.
+    const clockDt = this.dbg.includes('snap') ? dt : clamp(rawDt, 0.001, 30.0);
 
     this.time += dt;
 
     // Act clock / auto tour
     if (this.attract) {
-      this.actTime += dt;
+      this.actTime += clockDt;
       if (this.actTime > 120) this.actTime = 3.2;
     } else if (!this.aboutOpen) {
-      this.actTime += dt;
-      if (this.autoTour && this.actTime >= ACTS[this.actIndex].duration) {
+      this.actTime += clockDt;
+      const dur = ACTS[this.actIndex].duration;
+      if (this.autoTour && this.actTime >= dur) {
         const next = (this.actIndex + 1) % ACTS.length;
-        this.setAct(next, { syncAudio: true, surge: true });
+        this.setAct(next, { syncAudio: true, surge: true, atTime: Math.min(0.4, this.actTime - dur) });
       }
     }
 
@@ -1141,10 +1212,13 @@ class AetherionApp {
     }
 
     const drift = this.attract ? 0.028 : c.drift;
-    let yaw = c.yaw + t * drift + 0.055 * Math.sin(t * 0.125 + 0.3) + (this.attract ? 0 : this.userYaw);
-    let pitch = c.pitch + 0.024 * Math.sin(t * 0.165 + 0.9) + (this.attract ? 0 : this.userPitch);
-    let dist = c.dist + c.introDolly * Math.exp(-t * 0.21) + 0.22 * Math.sin(t * 0.105 + 0.2);
+    const motion = this.reducedMotion ? 0 : 1;
+    const shortLand = portrait < 0.5 ? clamp((560 - this.cssH) / 200, 0, 1) : 0;
+    let yaw = c.yaw + (t * drift + 0.055 * Math.sin(t * 0.125 + 0.3)) * motion + (this.attract ? 0 : this.userYaw);
+    let pitch = c.pitch + 0.024 * Math.sin(t * 0.165 + 0.9) * motion + (this.attract ? 0 : this.userPitch);
+    let dist = c.dist + (c.introDolly * Math.exp(-t * 0.21) + 0.22 * Math.sin(t * 0.105 + 0.2)) * motion;
     dist *= 1 + 0.24 * portrait;
+    dist *= 1 - 0.09 * shortLand;
     if (!this.attract) dist *= this.userZoom;
     // In portrait the engine sits lower on screen, beneath the title block.
     pitch = clamp(pitch + 0.035 * portrait, 0.025, 0.63);
@@ -1272,7 +1346,6 @@ class AetherionApp {
     const act = this.attract ? 2 : this.actIndex;
     const sceneH = this.sceneH;
     const pointScale = Math.max(0.55, sceneH / 900);
-    const survivor = (e) => e;
     const pulseForAct = clamp(pulse, 0, 1.35);
 
     // ----- 1. SCENE TARGET ------------------------------------------------
@@ -1290,7 +1363,8 @@ class AetherionApp {
         .f('uTanHalfFov', Math.tan(this.cam.fov * Math.PI / 360)).f('uAspect', this.cssW / Math.max(1, this.cssH))
         .f('uTime', time).v3('uNebA', m.nebA).v3('uNebB', m.nebB).v3('uNebC', m.nebC)
         .v3('uCoreA', m.coreA).v3('uCoreB', m.coreB).v3('uCoreC', m.coreC).v3('uCorePos', center)
-        .f('uHalo', m.haloIntensity).f('uSurge', surge).f('uSeaY', WORLD.seaY).f('uSeaStrength', m.seaStrength);
+        .f('uHalo', m.haloIntensity).f('uSurge', surge).f('uSeaY', WORLD.seaY).f('uSeaStrength', m.seaStrength)
+        .f('uLowCost', (this.quality === 'soft' && !this.dbg.includes('full')) ? 1.0 : 0.0);
       gl.bindVertexArray(this.fs.vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -1301,27 +1375,27 @@ class AetherionApp {
     gl.disable(gl.DEPTH_TEST);
     gl.depthMask(false);
     {
-      if (!this.dbg.includes('nohalo')) {
       const p = this.prog.halo.use();
       p.v3('uCenter', center).v3('uCamRight', this.right).v3('uCamUp', this.up).f('uSize', 7.55)
         .m4('uView', this.view).m4('uProj', this.proj).f('uTime', time).f('uPulse', pulseForAct)
-        .f('uSurge', surge).f('uIntensity', m.haloIntensity).f('uReveal', clamp(m.coreReveal, 0, 1.1))
+        .f('uSurge', surge).f('uIntensity', m.haloIntensity * (0.94 + 0.14 * m.coreFlare + 0.08 * m.coreLaminar)).f('uReveal', clamp(m.coreReveal, 0, 1.1))
         .v3('uCoreB', m.coreB).v3('uCoreC', m.coreC).v3('uEmissive', m.emissive);
       this.haloMesh.draw();
-      }
     }
 
     // Opaque solids
     gl.disable(gl.BLEND);
     gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true);
-    gl.enable(gl.DEPTH_TEST);
 
     // Core
     {
       const p = this.prog.core.use();
       p.v3('uCenter', center).f('uRadius', WORLD.coreRadius).f('uTime', time).f('uPulse', pulseForAct)
         .f('uSurge', surge).f('uCoreEnergy', m.coreEnergy).f('uReveal', m.coreReveal)
+        .f('uCoreCold', m.coreCold).f('uCoreFlare', m.coreFlare).f('uCoreBands', m.coreBands)
+        .f('uCoreFracture', m.coreFracture).f('uCoreLaminar', m.coreLaminar)
+        .f('uLowCost', (this.quality === 'soft' && !this.dbg.includes('full')) ? 1.0 : 0.0)
         .m4('uView', this.view).m4('uProj', this.proj)
         .v3('uCamPos', this.eye).v3('uCoreA', m.coreA).v3('uCoreB', m.coreB).v3('uCoreC', m.coreC);
       this.coreMesh.draw();
@@ -1334,8 +1408,6 @@ class AetherionApp {
         .v3('uEmissive', m.emissive).v3('uAccent', m.accent)
         .f('uTime', time).f('uPulse', pulseForAct).f('uSurge', surge).f('uCoreDim', 0)
         .m4('uView', this.view).m4('uProj', this.proj);
-      const ringDbgNum = Number((this.dbg.match(/ringdbg=(\d+)/) || [])[1] || 0);
-      p.f('uRingDebug', ringDbgNum);
       const T = m4Translate(center[0], center[1], center[2]);
       for (let i = 0; i < this.rings.length; i++) {
         const r = this.rings[i];
@@ -1349,7 +1421,7 @@ class AetherionApp {
         const model = m4Mul(T, m4Mul(orient, m4Mul(spin, m4Scale(scale))));
         p.m4('uModel', model)
           .f('uArcCount', r.arcCount).f('uArcFraction', r.arcFrac).f('uArcOffset', r.arcOffset)
-          .f('uGlyphStrength', this.dbg.includes('noglyph') ? 0 : r.glyph * (0.78 + 0.22 * clamp(m.ringSpread, 0, 1.3)))
+          .f('uGlyphStrength', r.glyph * (0.78 + 0.22 * clamp(m.ringSpread, 0, 1.3)) * (act === 3 ? 0.72 : 1.0))
           .f('uStyle', r.style);
         r.mesh.draw();
       }
@@ -1482,7 +1554,7 @@ class AetherionApp {
       p.tex('uScene', this.rtScene.texture).tex('uBloom0', this.rtBb[0].texture)
         .tex('uBloom1', this.rtBb[1].texture).tex('uBloom2', this.rtBb[2].texture)
         .v2('uResolution', this.canvas.width, this.canvas.height).f('uTime', time)
-        .f('uExposure', m.exposure).f('uBloomStr', this.dbg.includes('nobloom') ? 0 : m.bloom).f('uStreakStr', this.dbg.includes('nobloom') ? 0 : 0.34 + 0.20 * surge + 0.10 * (m.haloIntensity - 1))
+        .f('uExposure', m.exposure).f('uBloomStr', m.bloom).f('uStreakStr', 0.34 + 0.20 * surge + 0.10 * (m.haloIntensity - 1))
         .f('uCA', m.ca).f('uWarp', 0.010 + (act === 3 ? 0.012 : 0) + 0.02 * surge)
         .f('uSurge', surge).f('uGrain', m.grain).f('uVignette', m.vignette).f('uFlash', this.flash)
         .v3('uShadowTint', m.shadowTint).v3('uHighTint', m.highTint);

@@ -2,6 +2,11 @@
 verify/shots/
 verify/audio/*.wav
 verify/audio/*.png
+verify/audio/*.transcript.md
+review/visual/shots/
+review/visual/crops/
+review/technical/screenshots/
+review/technical/data/*.wav
 review/*/*.png
 review/*/*.jpg
 review/*/*.webm
@@ -9,3 +14,4 @@ review/*/*.webm
 # OS noise
 .DS_Store
 node_modules/
+review/technical/logs/live-*

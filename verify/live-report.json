@@ -1,0 +1,197 @@
+{
+  "generated_at": "2026-12-17T00:27:33+00:00",
+  "origin": "https://aetherion.sohail-remote.top",
+  "elapsed_s": 42.0,
+  "passed": 29,
+  "total": 29,
+  "all_passed": true,
+  "checks": {
+    "http_and_hash:/": true,
+    "http_and_hash:/css/style.css": true,
+    "http_and_hash:/js/main.js": true,
+    "http_and_hash:/js/shaders.js": true,
+    "http_and_hash:/js/audio.js": true,
+    "http_and_hash:/js/acts.js": true,
+    "http_and_hash:/js/geometry.js": true,
+    "http_and_hash:/js/gl.js": true,
+    "http_and_hash:/js/math.js": true,
+    "http_and_hash:/favicon.svg": true,
+    "http_and_hash:/og-cover.jpg": true,
+    "security_header:x-content-type-options": true,
+    "security_header:referrer-policy": true,
+    "security_header:permissions-policy": true,
+    "security_header:cache-control": true,
+    "security_header:strict-transport-security": true,
+    "http2": true,
+    "server_header_stripped": true,
+    "gzip_enabled": true,
+    "tls_valid_public_cert": true,
+    "live_page_ready_intro": true,
+    "live_og_meta": true,
+    "live_enter_audio_running": true,
+    "live_orbit_after_key": true,
+    "live_all_requests_same_origin": true,
+    "live_no_failed_requests": true,
+    "live_no_console_errors": true,
+    "live_no_page_errors": true,
+    "third_party_fetcher_sees_brand": true
+  },
+  "notes": {
+    "headers_root": {
+      "cache-control": "public, max-age=300",
+      "content-type": "text/html; charset=utf-8",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "strict-transport-security": "max-age=31536000"
+    },
+    "tls": {
+      "subject": [
+        [
+          [
+            "commonName",
+            "aetherion.sohail-remote.top"
+          ]
+        ]
+      ],
+      "issuer": "countryName=US | organizationName=Let's Encrypt | commonName=YE2",
+      "notBefore": "Dec 16 20:42:37 2026 GMT",
+      "notAfter": "Mar 16 20:42:36 2027 GMT",
+      "tls_version": null
+    },
+    "live_state": {
+      "act": 0,
+      "title": "Genesis",
+      "audioState": "running",
+      "gl": true,
+      "hdr": true,
+      "level": 0.0691
+    },
+    "live_requests": [
+      "/?quality=low&adaptive=0",
+      "/css/style.css",
+      "/favicon.svg",
+      "/js/acts.js",
+      "/js/audio.js",
+      "/js/geometry.js",
+      "/js/gl.js",
+      "/js/main.js",
+      "/js/math.js",
+      "/js/shaders.js"
+    ],
+    "live_console": [],
+    "third_party_fetcher_sample": "Title: \u00c6THERION \u2014 The Impossible Engine  URL Source: https://aetherion.sohail-remote.top/  Markdown Content: [THE IMPOSSIBLE ENGINE](https://aetherion.sohail-remote.top/#)  ENGINE ACTIVE // LIVE SYNTHESIS  SOUND ON M AUTO ON A MANIFESTO I FULLSCREEN F ACT III \u2014 ORBIT  # Orbit  Ev"
+  },
+  "files": [
+    {
+      "path": "/",
+      "status": "HTTP/2 200",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 17221,
+      "sha256": "d7a0de0d6cb300c8",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "/css/style.css",
+      "status": "HTTP/2 200",
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 56139,
+      "sha256": "1e42b7243ff48382",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "/js/main.js",
+      "status": "HTTP/2 200",
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 63615,
+      "sha256": "00f8b406e7651a7a",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "/js/shaders.js",
+      "status": "HTTP/2 200",
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 44047,
+      "sha256": "ebd67a543faedb48",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "/js/audio.js",
+      "status": "HTTP/2 200",
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 124598,
+      "sha256": "d0c8461e1b2c2e88",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "/js/acts.js",
+      "status": "HTTP/2 200",
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 6866,
+      "sha256": "1dc4698727d330f8",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "/js/geometry.js",
+      "status": "HTTP/2 200",
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 7187,
+      "sha256": "065ca1eeb389db40",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "/js/gl.js",
+      "status": "HTTP/2 200",
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 7669,
+      "sha256": "26af200a0ca68b0f",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "/js/math.js",
+      "status": "HTTP/2 200",
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 4185,
+      "sha256": "3daa37bcccf0cb7e",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "/favicon.svg",
+      "status": "HTTP/2 200",
+      "content_type": "image/svg+xml",
+      "bytes": 855,
+      "sha256": "ab9bad4ac82a7bb8",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    },
+    {
+      "path": "/og-cover.jpg",
+      "status": "HTTP/2 200",
+      "content_type": "image/jpeg",
+      "bytes": 142693,
+      "sha256": "11988fd1fdfbfd3f",
+      "matches_repo": true,
+      "matches_deployed": true,
+      "cache_control": "public, max-age=300"
+    }
+  ]
+}

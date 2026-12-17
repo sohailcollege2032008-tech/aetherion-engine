@@ -1,0 +1,62 @@
+{
+  "artifact": "https://aetherion.sohail-remote.top/",
+  "repo": "/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac",
+  "branch": "feat/aetherion-engine",
+  "head": "113ea80de124e8f51614d2a54d400d2dc6724905",
+  "pr": "https://github.com/sohailcollege2032008-tech/aetherion-engine/pull/1",
+  "audited_at": "2026-12-17T06:22:00+08:00",
+  "passed": false,
+  "overall_score": 8.0,
+  "required_score": 10.0,
+  "verdict": "NOT PASSED — 8/10",
+  "category_scores": {
+    "purity_zero_dependencies_runtime_assets": 10,
+    "hosting_tls_headers_deployed_sync": 9,
+    "visual_3d_engine_art_direction": 9,
+    "procedural_audio_score_synth": 9,
+    "procedural_speech_oracle": 6,
+    "functional_correctness_responsiveness": 8,
+    "ux_accessibility": 6,
+    "robustness_performance_security": 7,
+    "self_verification_claims_docs": 7
+  },
+  "core_verified": [
+    "zero-dependency pure HTML/CSS/JS; 10 initial same-origin requests; zero external requests or attempts; no runtime images/fonts/samples/TTS; no libraries",
+    "live reachable HTTP/2 200, valid Let's Encrypt TLS 1.3, Caddy active+enabled, HSTS, HTTP->HTTPS 308, zstd/gzip, cache headers",
+    "14 linked GL programs, 150 shards, 6800 disk, 620 dust, 1900 stars, 300 streaks, 9320 points, 5 acts, 5 oracle lines match code",
+    "all desktop flows pass via UI: enter, all 5 acts, timeline, arrows, auto-tour, surge, drag/wheel/reset, mute/unmute, manifesto, hide/show, resize",
+    "offline audio: 5 acts 14s stereo 48k, -13.3..-15.0 LUFS, 0 clips, true peak -1.9..-2.8 dBFS; voice present in mix (+39 dB diff; +5.8 dB midband; r=0.982)",
+    "mobile/landscape fit without overflow; touch drag/pinch/surge/timeline/caption/manifesto work; no WebGL2 and shader failure fallbacks work"
+  ],
+  "blocking_defects": [
+    "Oracle speech unintelligible in two independent transcribe/Gemini listening passes on dry stems; 'pronouncing five original lines, word for word' claim not met (index.html:258; logs/transcribe_voice_act2_dry.log, logs/transcribe_dry_act4.log)",
+    "Skip CTA keyboard dead (main.js:719-727 preventDefault before skipBtn check) — Enter/Space on focused #skipBtn does nothing",
+    "Modal focus not trapped: intro Tab reaches BODY; manifesto Tab escapes to brand/sound/auto/about behind aria-modal dialog",
+    "Mobile/touch has no way to pause auto-tour (autoTour=true default, #autoBtn display:none <=760px / short landscape; manual act tap still auto-advances)",
+    "SwiftShader ~0.6-1.6 FPS; dt clamped to 0.1/frame desyncs actTime/captions from audio (actTime 0.5 vs audioTime 8.73 after 8.55s wall; caption missed voice window)",
+    "Mobile legibility/touch targets: intro note 6.8px, spec 6.5/8px, controls 7.5px; Sound 78.7x32px, Manifesto 66.1x32px, brand 131x23px",
+    "At snapshot repo css/style.css sha f89b... (52529 B) is not deployed; live/deployed is 2c1c... (52160 B); all edits uncommitted; functional-report (05:51) and README counts stale (28/28 vs 30/30)"
+  ],
+  "secondary_defects": [
+    "prefers-reduced-motion partial: intro/boot CSS animations still run; canvas/camera drift continues",
+    "Live small-text contrast 3.15-4.18:1; about-foot 3.66:1; un-deployed CSS fixes root colors but not about-foot/mobile overrides",
+    "Touch drag/pinch activates desktop custom cursor (ring/dot visible on mobile screenshot)",
+    "CSP production header includes script-src 'unsafe-eval' solely for Playwright wait_for_function; app needs no eval",
+    "No <main> landmark; ?dbg=snap debug hook remains; README docs/screenshots empty; functional-check boot_ready_fast hardcoded True"
+  ],
+  "evidence": {
+    "report": "review/technical/REPORT.md",
+    "final_snapshot": "review/technical/logs/final_snapshot.txt",
+    "live_audit": "review/technical/data/live_audit.json",
+    "a11y_audit": "review/technical/data/a11y_audit.json",
+    "multi_audit": "review/technical/data/multi_audit.json",
+    "audio_audit": "review/technical/data/audio_audit.json",
+    "misc_probe": "review/technical/data/misc_probe.json",
+    "mobile_auto_check": "review/technical/data/mobile_auto_check.json",
+    "adaptive_probe": "review/technical/data/adaptive_probe.json",
+    "csp_live_smoke": "review/technical/data/csp_live_smoke.json",
+    "transcribe_voice_act2_dry": "review/technical/logs/transcribe_voice_act2_dry.log",
+    "transcribe_dry_act4": "review/technical/logs/transcribe_dry_act4.log",
+    "screenshots_dir": "review/technical/screenshots/"
+  }
+}

@@ -9,6 +9,15 @@
   <meta property="og:title" content="ÆTHERION — The Impossible Engine">
   <meta property="og:description" content="A living instrument of light, gravity and sound. Pure WebGL2 + Web Audio. No libraries. No assets. No samples.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aetherion.sohail-remote.top/">
+  <meta property="og:image" content="https://aetherion.sohail-remote.top/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ÆTHERION — The Impossible Engine: a luminous plasma core ringed by engraved dark-metal armillary rings above a cosmic sea.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ÆTHERION — The Impossible Engine">
+  <meta name="twitter:description" content="A living instrument of light, gravity and sound. Pure WebGL2 + Web Audio. No libraries. No assets. No samples.">
+  <meta name="twitter:image" content="https://aetherion.sohail-remote.top/og-cover.jpg">
   <title>ÆTHERION — The Impossible Engine</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
@@ -29,7 +38,7 @@
       <circle cx="9.5" cy="55.5" r="1.5" fill="currentColor"/>
     </symbol>
     <symbol id="i-wordmark" viewBox="0 0 358 64">
-      <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="none" stroke="currentColor" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round">
         <!-- Æ -->
         <path d="M4 52L24 12V52M24 12H52M24 32H46M24 52H52M12 37H24"/>
         <!-- T -->
@@ -56,7 +65,7 @@
 <div class="edge-shade" aria-hidden="true"></div>
 
 <!-- ══════════════ HUD ══════════════ -->
-<div id="ui">
+<main id="ui" aria-label="Engine interface">
   <header id="topbar" class="topbar">
     <a class="brand" id="brandLink" href="#" aria-label="ÆTHERION — restart engine">
       <svg class="brand-sigil" aria-hidden="true"><use href="#i-sigil"/></svg>
@@ -177,7 +186,7 @@
     </div>
     <div id="timeline" class="timeline" role="group" aria-label="Acts of the engine"></div>
   </footer>
-</div>
+</main>
 
 <button id="uiReveal" class="ui-reveal" type="button" aria-label="Show interface">H · SHOW INTERFACE</button>
 
@@ -229,12 +238,14 @@
 </div>
 
 <!-- ══════════════ MANIFESTO ══════════════ -->
-<div id="about" class="about" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+<div id="about" class="about" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
   <div id="aboutBackdrop" class="about-backdrop"></div>
   <div class="about-panel">
-    <button id="aboutClose" class="about-close" type="button" aria-label="Close manifesto">CLOSE <kbd>ESC</kbd></button>
-    <span class="eyebrow"><i></i> THE MANIFESTO</span>
-    <h2 id="aboutTitle" class="about-title">Nothing here was<br><em>downloaded.</em></h2>
+    <div class="about-top">
+      <span class="eyebrow"><i></i> THE MANIFESTO</span>
+      <button id="aboutClose" class="about-close" type="button" aria-label="Close manifesto">CLOSE <kbd>ESC</kbd></button>
+    </div>
+    <h2 id="aboutTitle" class="about-title"><span class="line">Nothing here was</span><br><em>downloaded.</em></h2>
     <p class="about-lead">ÆTHERION is a single real-time instrument — five acts of light, gravity and sound — written by hand in plain HTML, CSS and JavaScript. No engine, no images, no models, no samples, no fonts, no network calls.</p>
 
     <div class="about-grid">
@@ -246,7 +257,7 @@
       <div class="about-block">
         <span class="about-num">02</span>
         <h3>THE SCORE &amp; THE ORACLE</h3>
-        <p>Every sound is computed live with the Web Audio API: detuned chord pads, sub-bass, synthesised drums, arpeggios, procedural convolution reverb and five distinct movements that respond to the act. The voice is a formant synthesiser — glottal pulse, three resonant filters and shaped noise — pronouncing five original lines, word for word, without a single recorded sample.</p>
+        <p>Every sound is computed live with the Web Audio API: detuned chord pads, sub-bass, synthesised drums, arpeggios, procedural convolution reverb and five distinct movements that respond to the act. The Oracle is our own formant vocal synthesiser — glottal pulse, resonant filters and shaped noise — a deep, otherworldly vocalise carrying five original transmissions; the exact words appear in the synced captions. No recorded samples, no speech engine, no TTS.</p>
       </div>
       <div class="about-block">
         <span class="about-num">03</span>
@@ -264,6 +275,10 @@
           <li><kbd>R</kbd><span>Reset view</span></li>
           <li><kbd>F</kbd><span>Fullscreen</span></li>
         </ul>
+        <div class="about-auto-row">
+          <span class="micro">CINEMATIC TOUR</span>
+          <button id="aboutAutoBtn" class="about-auto-btn" type="button" aria-pressed="true">AUTO TOUR · ON</button>
+        </div>
       </div>
     </div>
 
@@ -273,7 +288,7 @@
       <div><b>150</b><span>INSTANCED OBSIDIAN SHARDS</span></div>
       <div><b>0</b><span>EXTERNAL REQUESTS</span></div>
     </div>
-    <p class="about-foot">The rings, sphere, shards, ticks, sea, nebula, glyphs, drums, pads, reverb impulse and every phoneme of the Oracle are generated at runtime from the code in this folder. No Three.js. No libraries. No images. No textures. No 3D models. No audio samples. No web fonts. No network calls. Built with restraint, obsession and zero dependencies.</p>
+    <p class="about-foot">The rings, sphere, shards, ticks, sea, nebula, glyphs, drums, pads, reverb impulse and the Oracle vocalise are generated at runtime from the code in this folder. The vocalise is a stylised synthetic voice, not a speech engine; the transmissions are written out in the captions. No Three.js. No libraries. No images. No textures. No 3D models. No audio samples. No web fonts. No network calls.</p>
   </div>
 </div>
 

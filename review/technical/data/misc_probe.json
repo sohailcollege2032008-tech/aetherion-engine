@@ -1,0 +1,212 @@
+{
+  "checks": {
+    "no_duplicate_ids": true,
+    "has_main_landmark": false,
+    "single_visible_h1_per_state": true,
+    "aria_labelledby_references_exist": true,
+    "svg_use_hrefs_resolve": true,
+    "no_inline_scripts_or_handlers": true,
+    "css_parses_into_rules": true,
+    "all_buttons_type_button_no_forms": true,
+    "og_meta_points_to_same_origin_cover": true,
+    "noscript_fallback_present": true,
+    "desktop_page_clean_before_interaction": true,
+    "og_cover_live_1200x630_jpeg": true,
+    "mobile_auto_tour_has_visible_touch_control": false,
+    "mobile_two_finger_pinch_zooms": true,
+    "mobile_touch_does_not_activate_desktop_cursor": false,
+    "mobile_extra_console_clean": true
+  },
+  "raw": {
+    "dom": {
+      "dupIds": [],
+      "landmarks": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "footer": 1,
+        "section": 1,
+        "aside": 1
+      },
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Orbit",
+          "visible": false
+        },
+        {
+          "tag": "H1",
+          "text": "",
+          "visible": true
+        },
+        {
+          "tag": "H2",
+          "text": "Nothing here wasdownloaded.",
+          "visible": false
+        },
+        {
+          "tag": "H3",
+          "text": "THE RENDERER",
+          "visible": false
+        },
+        {
+          "tag": "H3",
+          "text": "THE SCORE & THE ORACLE",
+          "visible": false
+        },
+        {
+          "tag": "H3",
+          "text": "THE CONTROLS",
+          "visible": false
+        },
+        {
+          "tag": "H2",
+          "text": "THE ENGINE NEEDS WEBGL2",
+          "visible": false
+        }
+      ],
+      "ariaLabelledby": [
+        {
+          "el": "intro",
+          "refs": [
+            {
+              "id": "introTitle",
+              "exists": true
+            }
+          ]
+        },
+        {
+          "el": "about",
+          "refs": [
+            {
+              "id": "aboutTitle",
+              "exists": true
+            }
+          ]
+        }
+      ],
+      "svgUses": [
+        {
+          "href": "#i-sigil",
+          "exists": true
+        },
+        {
+          "href": "#i-wordmark",
+          "exists": true
+        },
+        {
+          "href": "#i-sigil",
+          "exists": true
+        },
+        {
+          "href": "#i-wordmark",
+          "exists": true
+        },
+        {
+          "href": "#i-sigil",
+          "exists": true
+        },
+        {
+          "href": "#i-wordmark",
+          "exists": true
+        }
+      ],
+      "inlineScripts": 0,
+      "inlineEventHandlers": 0,
+      "cssSheets": 1,
+      "cssRules": 261,
+      "meta": {
+        "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+        "theme-color": "#03050a",
+        "color-scheme": "dark",
+        "description": "ÆTHERION — The Impossible Engine. An original real-time 3D instrument of light, gravity and generative sound, forged from pure WebGL2, Web Audio and mathematics. No libraries, no textures, no models, no samples.",
+        "og:title": "ÆTHERION — The Impossible Engine",
+        "og:description": "A living instrument of light, gravity and sound. Pure WebGL2 + Web Audio. No libraries. No assets. No samples.",
+        "og:type": "website",
+        "og:url": "https://aetherion.sohail-remote.top/",
+        "og:image": "https://aetherion.sohail-remote.top/og-cover.jpg",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "ÆTHERION — The Impossible Engine: a luminous plasma core ringed by engraved dark-metal armillary rings above a cosmic sea.",
+        "twitter:card": "summary_large_image",
+        "twitter:title": "ÆTHERION — The Impossible Engine",
+        "twitter:description": "A living instrument of light, gravity and sound. Pure WebGL2 + Web Audio. No libraries. No assets. No samples.",
+        "twitter:image": "https://aetherion.sohail-remote.top/og-cover.jpg"
+      },
+      "links": [
+        {
+          "rel": "icon",
+          "href": "favicon.svg",
+          "as": null
+        },
+        {
+          "rel": "stylesheet",
+          "href": "css/style.css",
+          "as": null
+        }
+      ],
+      "noscript": "<div class=\"noscript\">ÆTHERION is a live instrument built from JavaScript. Please enable JavaScript to enter the engine.",
+      "title": "ÆTHERION — Orbit · The Impossible Engine",
+      "lang": "en",
+      "buttonsWithoutType": 0,
+      "inputs": 0,
+      "canvas": {
+        "role": "img",
+        "label": "ÆTHERION: a luminous cosmic engine — a plasma core encircled by five engraved armillary rings, obsidian shards and a spinning accretion disk above a dark reflecting sea."
+      },
+      "aboutAria": {
+        "role": "dialog",
+        "modal": "true",
+        "hidden": "true"
+      }
+    },
+    "og_cover": {
+      "status": 200,
+      "content_type": "image/jpeg",
+      "bytes": 163618,
+      "size": [
+        1200,
+        630
+      ],
+      "format": "JPEG"
+    },
+    "mobile_auto_tour": {
+      "autoTour": true,
+      "autoBtnDisplay": "none",
+      "autoBtnVisible": false,
+      "visibleButtons": [
+        {
+          "id": "enterBtn",
+          "label": "BEGIN THE RITUAL Enter the Engine"
+        },
+        {
+          "id": "skipBtn",
+          "label": "SKIP PROLOGUE Enter at Act III — Orbit"
+        }
+      ],
+      "aboutTourMentions": [],
+      "coarse": true,
+      "pointerFine": false
+    },
+    "mobile_pinch_and_cursor": {
+      "uZoom": 0.56,
+      "uYaw": 0,
+      "pointers": 0,
+      "cursorActive": true,
+      "cursorDot": true,
+      "dotCls": "cursor-dot is-active",
+      "ringCls": "cursor-ring is-active",
+      "dotOpacity": "1",
+      "ringOpacity": "1"
+    }
+  },
+  "summary": {
+    "passed": 13,
+    "total": 16,
+    "failed": [
+      "has_main_landmark",
+      "mobile_auto_tour_has_visible_touch_control",
+      "mobile_touch_does_not_activate_desktop_cursor"
+    ]
+  }
+}

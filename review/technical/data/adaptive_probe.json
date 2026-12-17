@@ -1,0 +1,269 @@
+{
+  "default_high_adaptive": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "ready_s": 7.98,
+    "samples": [
+      {
+        "t": 10.6,
+        "fps": 0.79,
+        "renderScale": 1,
+        "scene": [
+          1440,
+          900
+        ],
+        "appTime": 0.33
+      },
+      {
+        "t": 13.1,
+        "fps": 0.4,
+        "renderScale": 1,
+        "scene": [
+          1440,
+          900
+        ],
+        "appTime": 0.43
+      },
+      {
+        "t": 15.6,
+        "fps": 0.79,
+        "renderScale": 1,
+        "scene": [
+          1440,
+          900
+        ],
+        "appTime": 0.63
+      },
+      {
+        "t": 22.4,
+        "fps": 0.15,
+        "renderScale": 0.935,
+        "scene": [
+          1346,
+          842
+        ],
+        "appTime": 0.73
+      },
+      {
+        "t": 24.9,
+        "fps": 1.57,
+        "renderScale": 0.8700000000000001,
+        "scene": [
+          1253,
+          783
+        ],
+        "appTime": 1.02
+      },
+      {
+        "t": 28.0,
+        "fps": 0.33,
+        "renderScale": 0.8050000000000002,
+        "scene": [
+          1159,
+          725
+        ],
+        "appTime": 1.12
+      },
+      {
+        "t": 30.5,
+        "fps": 1.98,
+        "renderScale": 0.76,
+        "scene": [
+          1094,
+          684
+        ],
+        "appTime": 1.52
+      },
+      {
+        "t": 33.0,
+        "fps": 0.39,
+        "renderScale": 0.76,
+        "scene": [
+          1094,
+          684
+        ],
+        "appTime": 1.62
+      }
+    ]
+  },
+  "low_1440": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "ready_s": 7.12,
+    "samples": [
+      {
+        "t": 9.7,
+        "fps": 1.19,
+        "renderScale": 0.66,
+        "scene": [
+          950,
+          594
+        ],
+        "appTime": 0.43
+      },
+      {
+        "t": 12.2,
+        "fps": 0.79,
+        "renderScale": 0.66,
+        "scene": [
+          950,
+          594
+        ],
+        "appTime": 0.63
+      },
+      {
+        "t": 14.8,
+        "fps": 0.78,
+        "renderScale": 0.66,
+        "scene": [
+          950,
+          594
+        ],
+        "appTime": 0.83
+      },
+      {
+        "t": 17.3,
+        "fps": 1.19,
+        "renderScale": 0.66,
+        "scene": [
+          950,
+          594
+        ],
+        "appTime": 1.13
+      },
+      {
+        "t": 19.8,
+        "fps": 1.18,
+        "renderScale": 0.66,
+        "scene": [
+          950,
+          594
+        ],
+        "appTime": 1.43
+      },
+      {
+        "t": 22.3,
+        "fps": 1.19,
+        "renderScale": 0.66,
+        "scene": [
+          950,
+          594
+        ],
+        "appTime": 1.73
+      },
+      {
+        "t": 24.9,
+        "fps": 1.58,
+        "renderScale": 0.66,
+        "scene": [
+          950,
+          594
+        ],
+        "appTime": 2.13
+      },
+      {
+        "t": 27.4,
+        "fps": 0.78,
+        "renderScale": 0.66,
+        "scene": [
+          950,
+          594
+        ],
+        "appTime": 2.33
+      }
+    ]
+  },
+  "high_lowvp": {
+    "viewport": [
+      800,
+      500
+    ],
+    "ready_s": 3.91,
+    "samples": [
+      {
+        "t": 6.4,
+        "fps": 1.59,
+        "renderScale": 1,
+        "scene": [
+          800,
+          500
+        ],
+        "appTime": 0.53
+      },
+      {
+        "t": 10.0,
+        "fps": 1.11,
+        "renderScale": 0.935,
+        "scene": [
+          748,
+          468
+        ],
+        "appTime": 0.93
+      },
+      {
+        "t": 12.6,
+        "fps": 2.78,
+        "renderScale": 0.8700000000000001,
+        "scene": [
+          696,
+          435
+        ],
+        "appTime": 1.38
+      },
+      {
+        "t": 15.1,
+        "fps": 1.99,
+        "renderScale": 0.8050000000000002,
+        "scene": [
+          644,
+          403
+        ],
+        "appTime": 1.8
+      },
+      {
+        "t": 17.6,
+        "fps": 2.35,
+        "renderScale": 0.76,
+        "scene": [
+          608,
+          380
+        ],
+        "appTime": 2.25
+      },
+      {
+        "t": 20.1,
+        "fps": 3.18,
+        "renderScale": 0.76,
+        "scene": [
+          608,
+          380
+        ],
+        "appTime": 3.05
+      },
+      {
+        "t": 22.7,
+        "fps": 2.38,
+        "renderScale": 0.76,
+        "scene": [
+          608,
+          380
+        ],
+        "appTime": 3.57
+      },
+      {
+        "t": 25.2,
+        "fps": 2.38,
+        "renderScale": 0.76,
+        "scene": [
+          608,
+          380
+        ],
+        "appTime": 4.1
+      }
+    ]
+  }
+}

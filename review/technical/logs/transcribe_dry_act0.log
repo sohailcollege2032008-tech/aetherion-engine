@@ -1,0 +1,4 @@
+❌ فشل التفريغ (exit 5) — مفيش ملف محفوظ. السبب في /home/ubuntu/.hermes/state/transcripts/last.err:
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 76h46m27s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"04f60bb0-e47a-443f-b549-41f30b2e03cb-1"}
+Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 76h46m27s.
+TRANSCRIBE_FAILED: empty transcript after trying accounts

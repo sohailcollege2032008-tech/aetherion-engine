@@ -1,0 +1,17 @@
+PASS no_duplicate_ids | []
+FAIL has_main_landmark | {'header': 1, 'nav': 1, 'main': 0, 'footer': 1, 'section': 1, 'aside': 1}
+PASS single_visible_h1_per_state | [{'tag': 'H1', 'text': 'Orbit', 'visible': False}, {'tag': 'H1', 'text': '', 'visible': True}, {'tag': 'H2', 'text': 'Nothing here wasdownloaded.', 'visible': False}, {'tag': 'H3', 'text': 'THE RENDERER', 'visible': False}, {'tag': 'H3', 'text': 'THE SCORE & THE ORACLE', 'visible': False}, {'tag': 'H3', 'text': 'THE CONTROLS', 'visible': False}, {'tag': 'H2', 'text': 'THE ENGINE NEEDS WEBGL2', 'visible': False}]
+PASS aria_labelledby_references_exist | [{'el': 'intro', 'refs': [{'id': 'introTitle', 'exists': True}]}, {'el': 'about', 'refs': [{'id': 'aboutTitle', 'exists': True}]}]
+PASS svg_use_hrefs_resolve | [{'href': '#i-sigil', 'exists': True}, {'href': '#i-wordmark', 'exists': True}, {'href': '#i-sigil', 'exists': True}, {'href': '#i-wordmark', 'exists': True}, {'href': '#i-sigil', 'exists': True}, {'href': '#i-wordmark', 'exists': True}]
+PASS no_inline_scripts_or_handlers | {'inlineScripts': 0, 'handlers': 0}
+PASS css_parses_into_rules | {'sheets': 1, 'rules': 261}
+PASS all_buttons_type_button_no_forms | {'badButtons': 0, 'inputs': 0}
+PASS og_meta_points_to_same_origin_cover | {'og:url': 'https://aetherion.sohail-remote.top/', 'og:image': 'https://aetherion.sohail-remote.top/og-cover.jpg', 'og:image:width': '1200', 'og:image:height': '630', 'twitter:card': 'summary_large_image'}
+PASS noscript_fallback_present | <div class="noscript">ÆTHERION is a live instrument built from JavaScript. Please enable JavaScript to enter the engine.
+PASS desktop_page_clean_before_interaction | []
+PASS og_cover_live_1200x630_jpeg | {'status': 200, 'content_type': 'image/jpeg', 'bytes': 163618, 'size': [1200, 630], 'format': 'JPEG'}
+FAIL mobile_auto_tour_has_visible_touch_control | {'autoTour': True, 'autoBtnDisplay': 'none', 'autoBtnVisible': False, 'visibleButtons': [{'id': 'enterBtn', 'label': 'BEGIN THE RITUAL Enter the Engine'}, {'id': 'skipBtn', 'label': 'SKIP PROLOGUE Enter at Act III — Orbit'}], 'aboutTourMentions': [], 'coarse': True, 'pointerFine': False}
+PASS mobile_two_finger_pinch_zooms | {'uZoom': 0.56, 'uYaw': 0, 'pointers': 0, 'cursorActive': True, 'cursorDot': True, 'dotCls': 'cursor-dot is-active', 'ringCls': 'cursor-ring is-active', 'dotOpacity': '1', 'ringOpacity': '1'}
+FAIL mobile_touch_does_not_activate_desktop_cursor | {'uZoom': 0.56, 'uYaw': 0, 'pointers': 0, 'cursorActive': True, 'cursorDot': True, 'dotCls': 'cursor-dot is-active', 'ringCls': 'cursor-ring is-active', 'dotOpacity': '1', 'ringOpacity': '1'}
+PASS mobile_extra_console_clean | []
+SUMMARY {'passed': 13, 'total': 16, 'failed': ['has_main_landmark', 'mobile_auto_tour_has_visible_touch_control', 'mobile_touch_does_not_activate_desktop_cursor']}

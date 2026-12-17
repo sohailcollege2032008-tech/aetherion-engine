@@ -1,0 +1,743 @@
+{
+  "states": [
+    {
+      "tag": "live-default-intro",
+      "act": 2,
+      "actTime": 4.27,
+      "frameCount": 14,
+      "renderScale": 0.8700000000000001,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "0",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-intro is-muted is-ready"
+    },
+    {
+      "tag": "desktop-intro",
+      "act": 2,
+      "actTime": 4.3,
+      "frameCount": 12,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "0",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-intro is-muted is-ready"
+    },
+    {
+      "tag": "desktop-act1-genesis",
+      "act": 0,
+      "actTime": 2.2,
+      "frameCount": 32,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Genesis",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Genesis",
+      "bodyClass": "is-ready is-entered"
+    },
+    {
+      "tag": "desktop-act2-awakening",
+      "act": 1,
+      "actTime": 2.2,
+      "frameCount": 45,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Awakening",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Awakening",
+      "bodyClass": "is-ready is-entered"
+    },
+    {
+      "tag": "desktop-act3-orbit",
+      "act": 2,
+      "actTime": 2.2,
+      "frameCount": 59,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-ready is-entered ui-dim"
+    },
+    {
+      "tag": "desktop-act4-rift",
+      "act": 3,
+      "actTime": 2.2,
+      "frameCount": 73,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Rift",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Rift",
+      "bodyClass": "is-ready is-entered ui-dim"
+    },
+    {
+      "tag": "desktop-act5-eternity",
+      "act": 4,
+      "actTime": 2.2,
+      "frameCount": 87,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Eternity",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Eternity",
+      "bodyClass": "is-ready is-entered"
+    },
+    {
+      "tag": "desktop-caption-orbit",
+      "act": 2,
+      "actTime": 4.3,
+      "frameCount": 101,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": true,
+      "captionOpacity": "1",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-ready is-entered"
+    },
+    {
+      "tag": "desktop-manifesto-top",
+      "act": 2,
+      "actTime": 4.3,
+      "frameCount": 108,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-ready is-entered about-open"
+    },
+    {
+      "tag": "desktop-manifesto-bottom",
+      "act": 2,
+      "actTime": 4.3,
+      "frameCount": 114,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-ready is-entered about-open"
+    },
+    {
+      "tag": "desktop-boxes",
+      "boxes": {
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 77.9,
+          "right": 1440,
+          "bottom": 77.9,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "brandLink": {
+          "x": 60.5,
+          "y": 30.9,
+          "w": 331.5,
+          "h": 28,
+          "right": 391.9,
+          "bottom": 58.9,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "hero": {
+          "x": 60.5,
+          "y": 310,
+          "w": 633.6,
+          "h": 249.9,
+          "right": 694.1,
+          "bottom": 560,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "heroTitle": {
+          "x": 56.4,
+          "y": 345,
+          "w": 637.6,
+          "h": 109.4,
+          "right": 694.1,
+          "bottom": 454.5,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "heroQuote": {
+          "x": 67.5,
+          "y": 479.5,
+          "w": 410,
+          "h": 45.7,
+          "right": 477.5,
+          "bottom": 525.2,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "coreMarker": {
+          "x": 488.6,
+          "y": 97.4,
+          "w": 633.6,
+          "h": 633.6,
+          "right": 1122.2,
+          "bottom": 731,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "0"
+        },
+        "caption": {
+          "x": 467,
+          "y": 686.5,
+          "w": 506,
+          "h": 79,
+          "right": 973,
+          "bottom": 765.5,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0"
+        },
+        "timeline": {
+          "x": 60.5,
+          "y": 829.1,
+          "w": 1319.1,
+          "h": 43,
+          "right": 1379.5,
+          "bottom": 872.1,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "_viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "_scroll": {
+          "sw": 1440,
+          "sh": 900
+        },
+        "style_heroKicker": {
+          "fontSize": "10px",
+          "lineHeight": "15px",
+          "color": "rgb(255, 209, 119)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_heroTitle": {
+          "fontSize": "115.2px",
+          "lineHeight": "101.376px",
+          "color": "rgba(0, 0, 0, 0)",
+          "fontFamily": "\"Bodoni 72\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Nimbus"
+        },
+        "style_heroQuote": {
+          "fontSize": "17.568px",
+          "lineHeight": "27.7574px",
+          "color": "rgba(245, 240, 230, 0.9)",
+          "fontFamily": "\"Helvetica Neue\", \"Avenir Next\", Lato, \"Segoe UI\", Arial, sa"
+        },
+        "style_heroTag": {
+          "fontSize": "8.5px",
+          "lineHeight": "12.75px",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_heroActIndex": {
+          "fontSize": "8.5px",
+          "lineHeight": "12.75px",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_tempValue": {
+          "fontSize": "46px",
+          "lineHeight": "46px",
+          "color": "rgb(255, 253, 248)",
+          "fontFamily": "\"Bodoni 72\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Nimbus"
+        },
+        "style_captionLabel": {
+          "fontSize": "8px",
+          "lineHeight": "12px",
+          "color": "rgb(255, 209, 119)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_captionText": {
+          "fontSize": "28.8px",
+          "lineHeight": "36px",
+          "color": "rgb(255, 253, 248)",
+          "fontFamily": "\"Bodoni 72\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Nimbus"
+        },
+        "style_deck": {
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(245, 240, 230)",
+          "fontFamily": "\"Helvetica Neue\", \"Avenir Next\", Lato, \"Segoe UI\", Arial, sa"
+        }
+      }
+    },
+    {
+      "tag": "mobile-intro",
+      "act": 2,
+      "actTime": 4.35,
+      "frameCount": 13,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "0",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-intro is-muted is-ready"
+    },
+    {
+      "tag": "mobile-orbit",
+      "act": 2,
+      "actTime": 2.17,
+      "frameCount": 35,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-ready is-entered"
+    },
+    {
+      "tag": "mobile-caption-orbit",
+      "act": 2,
+      "actTime": 4.32,
+      "frameCount": 55,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": true,
+      "captionOpacity": "1",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-ready is-entered"
+    },
+    {
+      "tag": "mobile-boxes",
+      "boxes": {
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 59,
+          "right": 390,
+          "bottom": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "brandLink": {
+          "x": 18,
+          "y": 19.5,
+          "w": 131,
+          "h": 23,
+          "right": 149,
+          "bottom": 42.5,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "hero": {
+          "x": 20,
+          "y": 86,
+          "w": 350,
+          "h": 159.6,
+          "right": 370,
+          "bottom": 245.6,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "heroTitle": {
+          "x": 17.8,
+          "y": 110.8,
+          "w": 352.3,
+          "h": 62.4,
+          "right": 370,
+          "bottom": 173.1,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "heroQuote": {
+          "x": 23,
+          "y": 188.1,
+          "w": 310,
+          "h": 34,
+          "right": 333,
+          "bottom": 222.1,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "coreMarker": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "visibility": "visible",
+          "opacity": "0.72"
+        },
+        "caption": {
+          "x": 16,
+          "y": 678.2,
+          "w": 358,
+          "h": 91.8,
+          "right": 374,
+          "bottom": 770,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "timeline": {
+          "x": 16,
+          "y": 784,
+          "w": 358,
+          "h": 46,
+          "right": 374,
+          "bottom": 830,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "_viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "_scroll": {
+          "sw": 390,
+          "sh": 844
+        },
+        "style_heroKicker": {
+          "fontSize": "8.5px",
+          "lineHeight": "12.75px",
+          "color": "rgb(255, 209, 119)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_heroTitle": {
+          "fontSize": "64.35px",
+          "lineHeight": "56.628px",
+          "color": "rgba(0, 0, 0, 0)",
+          "fontFamily": "\"Bodoni 72\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Nimbus"
+        },
+        "style_heroQuote": {
+          "fontSize": "14px",
+          "lineHeight": "21px",
+          "color": "rgba(245, 240, 230, 0.9)",
+          "fontFamily": "\"Helvetica Neue\", \"Avenir Next\", Lato, \"Segoe UI\", Arial, sa"
+        },
+        "style_heroTag": {
+          "fontSize": "7px",
+          "lineHeight": "10.5px",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_heroActIndex": {
+          "fontSize": "7px",
+          "lineHeight": "10.5px",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_tempValue": {
+          "fontSize": "42px",
+          "lineHeight": "42px",
+          "color": "rgb(255, 253, 248)",
+          "fontFamily": "\"Bodoni 72\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Nimbus"
+        },
+        "style_captionLabel": {
+          "fontSize": "7px",
+          "lineHeight": "10.5px",
+          "color": "rgb(255, 209, 119)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_captionText": {
+          "fontSize": "21px",
+          "lineHeight": "26.67px",
+          "color": "rgb(255, 253, 248)",
+          "fontFamily": "\"Bodoni 72\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Nimbus"
+        },
+        "style_deck": {
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(245, 240, 230)",
+          "fontFamily": "\"Helvetica Neue\", \"Avenir Next\", Lato, \"Segoe UI\", Arial, sa"
+        }
+      }
+    },
+    {
+      "tag": "landscape-intro",
+      "act": 2,
+      "actTime": 4.62,
+      "frameCount": 16,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "0",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-intro is-muted is-ready"
+    },
+    {
+      "tag": "landscape-orbit",
+      "act": 2,
+      "actTime": 2,
+      "frameCount": 34,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": false,
+      "captionOpacity": "0",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-ready is-entered"
+    },
+    {
+      "tag": "landscape-boxes",
+      "boxes": {
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 844,
+          "h": 57,
+          "right": 844,
+          "bottom": 57,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "brandLink": {
+          "x": 35.4,
+          "y": 17.5,
+          "w": 144,
+          "h": 25,
+          "right": 179.4,
+          "bottom": 42.5,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "hero": {
+          "x": 35.4,
+          "y": 158.3,
+          "w": 388.2,
+          "h": 68.3,
+          "right": 423.7,
+          "bottom": 226.6,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "heroTitle": {
+          "x": 33.8,
+          "y": 181,
+          "w": 389.9,
+          "h": 45.6,
+          "right": 423.7,
+          "bottom": 226.6,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "heroQuote": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "coreMarker": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "visibility": "visible",
+          "opacity": "0.72"
+        },
+        "caption": {
+          "x": 273.5,
+          "y": 283,
+          "w": 297,
+          "h": 55,
+          "right": 570.5,
+          "bottom": 338,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0"
+        },
+        "timeline": {
+          "x": 35.4,
+          "y": 350.5,
+          "w": 773.1,
+          "h": 28.5,
+          "right": 808.6,
+          "bottom": 379,
+          "display": "grid",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "_viewport": {
+          "w": 844,
+          "h": 390
+        },
+        "_scroll": {
+          "sw": 844,
+          "sh": 390
+        },
+        "style_heroKicker": {
+          "fontSize": "8.5px",
+          "lineHeight": "12.75px",
+          "color": "rgb(255, 209, 119)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_heroTitle": {
+          "fontSize": "48px",
+          "lineHeight": "42.24px",
+          "color": "rgba(0, 0, 0, 0)",
+          "fontFamily": "\"Bodoni 72\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Nimbus"
+        },
+        "style_heroQuote": {
+          "fontSize": "13px",
+          "lineHeight": "20.54px",
+          "color": "rgba(245, 240, 230, 0.9)",
+          "fontFamily": "\"Helvetica Neue\", \"Avenir Next\", Lato, \"Segoe UI\", Arial, sa"
+        },
+        "style_heroTag": {
+          "fontSize": "7.5px",
+          "lineHeight": "11.25px",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_heroActIndex": {
+          "fontSize": "7.5px",
+          "lineHeight": "11.25px",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_tempValue": {
+          "fontSize": "42px",
+          "lineHeight": "42px",
+          "color": "rgb(255, 253, 248)",
+          "fontFamily": "\"Bodoni 72\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Nimbus"
+        },
+        "style_captionLabel": {
+          "fontSize": "8px",
+          "lineHeight": "12px",
+          "color": "rgb(255, 209, 119)",
+          "fontFamily": "\"SF Mono\", \"JetBrains Mono\", \"IBM Plex Mono\", \"DejaVu Sans M"
+        },
+        "style_captionText": {
+          "fontSize": "16px",
+          "lineHeight": "20px",
+          "color": "rgb(255, 253, 248)",
+          "fontFamily": "\"Bodoni 72\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Nimbus"
+        },
+        "style_deck": {
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(245, 240, 230)",
+          "fontFamily": "\"Helvetica Neue\", \"Avenir Next\", Lato, \"Segoe UI\", Arial, sa"
+        }
+      }
+    },
+    {
+      "tag": "landscape-caption-orbit",
+      "act": 2,
+      "actTime": 4.15,
+      "frameCount": 50,
+      "renderScale": 1,
+      "quality": "high",
+      "heroOpacity": "1",
+      "titleOpacity": "1",
+      "uiOpacity": "1",
+      "caption": true,
+      "captionOpacity": "1",
+      "heroTitle": "Orbit",
+      "captionText": "\u201cEvery orbit bends the shape of time.\u201d",
+      "activeChapter": "Orbit",
+      "bodyClass": "is-ready is-entered"
+    }
+  ],
+  "console": [],
+  "note": "live-default-orbit.png was superseded by live-default-act1.png (clean, non-dim capture) in probe.json; all other listed tags match files in shots/."
+}

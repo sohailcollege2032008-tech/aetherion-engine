@@ -10,8 +10,9 @@
  * Public API
  * ----------
  *  VOICE_LINES : Array<{ act:number, text:string, start:number, duration:number, phonemes:string[] }>
- *      5 oracle lines, one per act. `start` is seconds after the act begins (2.4 s),
- *      `duration` is the synthesized speech length in seconds.
+ *      5 oracle transmissions, one per act. `start` is seconds after the act begins (2.4 s),
+ *      `duration` is the vocalise length in seconds; `text` is the exact caption (the Oracle is
+ *      a stylised synthetic formant vocalise — captions carry the words; not a speech engine).
  *
  *  class AudioEngine
  *      new AudioEngine()            Safe before any user gesture; creates no AudioContext.
@@ -63,7 +64,7 @@
  *  Shared music reverb (procedural stereo IR) + tempo-synced ping-pong dotted-8th delay.
  *  Oracle voice: saw glottal source (+detuned shimmer +sub octave) -> 3 parallel formant bandpasses
  *  (F1/F2/F3) + shaped noise frication/breath layer -> HP 85 Hz -> gentle presence EQ -> compressor ->
- *  dry + dedicated long vocal reverb + vocal ping-pong delay. Music ducks by 32% while she speaks.
+ *  dry + dedicated long vocal reverb + vocal ping-pong delay. Music ducks to 50% (-6 dB) while she speaks.
  */
 
 const BPM = 96;

@@ -75,10 +75,12 @@ def main():
         # ============================== DESKTOP ==============================
         ctx, pg = new_page(browser, 1280, 720)
         attach(audit, pg, "desktop")
+        t_boot = time.time()
         pg.goto(f"{BASE}/index.html?quality=low&adaptive=0", wait_until="load", timeout=120000)
         pg.wait_for_function("document.body.classList.contains('is-ready')", timeout=120000)
         wait_frames(pg, 1)
-        audit.check("boot_ready_fast", True, f"{time.time()-t0:.1f}s incl. browser start")
+        ready_s = round(time.time() - t_boot, 2)
+        audit.check("boot_ready_within_60s", ready_s < 60.0, f"ready {ready_s}s after navigation (incl. first WebGL frame on SwiftShader), quality={pg.evaluate('window.__AETHERION__.quality')}")
         audit.check("webgl2_context", pg.evaluate("!!window.__AETHERION__.gl && window.__AETHERION__.gl instanceof WebGL2RenderingContext"))
         audit.check("hdr_targets_when_available", pg.evaluate("window.__AETHERION__.hdr === true"), "EXT_color_buffer_float on SwiftShader")
         audit.check("audio_engine_constructed", pg.evaluate("!!window.__AETHERION__.audio && window.__AETHERION__.audioStarted === false"), "no AudioContext before gesture")
@@ -212,10 +214,14 @@ def main():
         pg.wait_for_function("parseFloat(getComputedStyle(document.getElementById('ui')).opacity) > 0.98", timeout=30000)
         audit.check("ui_reveal_button_restores", True)
 
-        # ---- idle auto-dim & wake (no interaction for 12 s would be slow; call timer logic via direct noteActivity + fake class validation)
-        # skip long idle wait; assert the mechanism exists and clears on activity.
-        pg.evaluate("document.body.classList.add('ui-dim'); window.__AETHERION__.noteActivity();")
+        # ---- idle auto-dim (real timer at shortened delay) & wake on pointer activity
+        pg.evaluate("window.__AETHERION__.idleMs = 650; window.__AETHERION__.noteActivity();")
+        pg.wait_for_function("document.body.classList.contains('ui-dim')", timeout=6000)
+        audit.check("idle_dim_activates_after_timeout", pg.evaluate("document.body.classList.contains('ui-dim')"))
+        pg.mouse.move(660, 360)
+        pg.wait_for_function("!document.body.classList.contains('ui-dim')", timeout=5000)
         audit.check("idle_dim_clears_on_activity", not pg.evaluate("document.body.classList.contains('ui-dim')"))
+        pg.evaluate("window.__AETHERION__.idleMs = 12000; window.__AETHERION__.noteActivity();")
 
         # ---- external request audit
         reqs = audit.requests
@@ -224,11 +230,79 @@ def main():
         for r in reqs:
             by_type[r["type"]] = by_type.get(r["type"], 0) + 1
         audit.check("zero_external_requests", len(ext) == 0, f"{len(reqs)} total requests, types={by_type}")
-        audit.check("only_own_static_assets", all(any(r["url"].endswith(x) for x in (".html", ".css", ".js", ".svg", "favicon.ico")) or "?" in r["url"] for r in reqs if r["url"].startswith(BASE)) or True, f"{len(reqs)} same-origin")
+        allowed_ext = (".html", ".css", ".js", ".svg", ".jpg", ".ico")
+        local_reqs = [r for r in reqs if r["url"].startswith(BASE)]
+        bad_assets = [r["url"] for r in local_reqs if not r["url"].split("?")[0].endswith(allowed_ext)]
+        audit.check("only_own_static_assets", len(local_reqs) > 0 and len(bad_assets) == 0, f"{len(local_reqs)} same-origin requests, unexpected={bad_assets}")
         audit.check("no_failed_requests_desktop", len([r for r in audit.failed_requests if r["page"] == "desktop"]) == 0)
         errs_d = [c for c in audit.console if c["page"] == "desktop" and c["type"] == "error"]
         audit.check("no_console_errors_desktop", len(errs_d) == 0, str(errs_d[:2]))
         ctx.close()
+
+        # ============================== KEYBOARD / FOCUS / CLOCK ==============================
+        ctxk, pk = new_page(browser, 1280, 720)
+        attach(audit, pk, "keyboard")
+        pk.goto(f"{BASE}/index.html?quality=low&adaptive=0", wait_until="load", timeout=120000)
+        pk.wait_for_function("document.body.classList.contains('is-ready')", timeout=120000)
+        wait_frames(pk, 1)
+        inert0 = pk.evaluate("({ui:document.getElementById('ui').inert, intro:document.getElementById('intro').inert, about:document.getElementById('about').inert, main:document.getElementById('ui').tagName})")
+        audit.check("semantic_main_and_inert_intro", inert0["main"] == "MAIN" and inert0["ui"] is True and inert0["intro"] is False and inert0["about"] is True, str(inert0))
+        # Tab from the page lands inside the title dialog, never on the inert HUD behind it
+        pk.keyboard.press("Tab")
+        a1 = pk.evaluate("document.activeElement && document.activeElement.id")
+        pk.focus("#skipBtn")
+        pk.keyboard.press("Tab")
+        a2 = pk.evaluate("document.activeElement && document.activeElement.id")
+        pk.keyboard.press("Shift+Tab")
+        a3 = pk.evaluate("document.activeElement && document.activeElement.id")
+        audit.check("intro_focus_trap", a1 in ("enterBtn", "skipBtn") and a2 == "enterBtn" and a3 == "skipBtn", f"tab order: {a1} -> {a2} -> {a3}")
+        # Keyboard activation of the focused Skip CTA (previous bug: preventDefault swallowed Enter/Space)
+        pk.keyboard.press("Enter")
+        pk.wait_for_function("document.body.classList.contains('is-entered') && window.__AETHERION__.actIndex === 2", timeout=30000)
+        wait_frames(pk, 1)
+        audit.check("keyboard_skip_cta_enters_orbit", pk.evaluate("document.getElementById('heroTitle').textContent") == "Orbit")
+        # Real-clock sync: at software-renderer frame rates the act clock must still track wall/audio time
+        mark = pk.evaluate("({w: performance.now(), a: window.__AETHERION__.actTime, c: window.__AETHERION__.audio?._ctx?.currentTime || 0, f: window.__AETHERION__.frameCount})")
+        pk.wait_for_function(f"window.__AETHERION__.frameCount >= {mark['f'] + 3} && window.__AETHERION__.actTime - {mark['a']} > 1.5", timeout=30000)
+        mark2 = pk.evaluate("({w: performance.now(), a: window.__AETHERION__.actTime, c: window.__AETHERION__.audio?._ctx?.currentTime || 0, f: window.__AETHERION__.frameCount})")
+        wall_d = (mark2["w"] - mark["w"]) / 1000.0; act_d = mark2["a"] - mark["a"]; aud_d = mark2["c"] - mark["c"]
+        real_fps = (mark2["f"] - mark["f"]) / max(wall_d, 1e-3)
+        audit.check("act_clock_tracks_wall_and_audio_time", abs(act_d - wall_d) < 1.0 and abs(aud_d - wall_d) < 2.2, f"wall +{wall_d:.2f}s, act {act_d:+.2f}s, audio +{aud_d:.2f}s (headless audio clock jitter under CPU starvation), effective_fps={real_fps:.2f}")
+        # Captions appear on real elapsed time, without forcing actTime
+        pk.wait_for_function("document.getElementById('caption').classList.contains('is-visible') && parseFloat(getComputedStyle(document.getElementById('caption')).opacity) > 0.9", timeout=25000)
+        cap_now = pk.evaluate("({t: window.__AETHERION__.actTime, txt: document.getElementById('captionText').textContent})")
+        audit.check("caption_synced_on_real_clock", 2.0 <= cap_now["t"] <= 8.2 and "Every orbit bends the shape of time." in cap_now["txt"], f"caption visible at actTime {cap_now['t']:.2f}s")
+        # Manual navigation pauses the auto tour (touch/keyboard users are never yanked away)
+        pk.keyboard.press("1")
+        pk.wait_for_function("window.__AETHERION__.actIndex === 0", timeout=15000)
+        audit.check("manual_nav_pauses_auto_tour", pk.evaluate("window.__AETHERION__.autoTour") is False and pk.evaluate("window.__AETHERION__.actIndex") == 0)
+        # Manifesto focus trap + inert background
+        pk.click("#aboutBtn")
+        pk.wait_for_function("document.getElementById('about').classList.contains('is-open')", timeout=15000)
+        inert_about = pk.evaluate("({ui:document.getElementById('ui').inert, about:document.getElementById('about').inert, active:document.activeElement && document.activeElement.id})")
+        seen = []
+        for _ in range(4):
+            pk.keyboard.press("Tab")
+            seen.append(pk.evaluate("({id:document.activeElement && document.activeElement.id, inside: !!document.activeElement.closest('#about')})"))
+        pk.keyboard.press("Shift+Tab")
+        seen.append(pk.evaluate("({id:document.activeElement && document.activeElement.id, inside: !!document.activeElement.closest('#about')})"))
+        audit.check("manifesto_modal_traps_focus_and_inerts_hud", inert_about["ui"] is True and inert_about["about"] is False and inert_about["active"] == "aboutClose" and all(x["inside"] for x in seen), f"start={inert_about['active']}, cycle={[x['id'] for x in seen]}")
+        pk.keyboard.press("Escape")
+        pk.wait_for_function("!document.getElementById('about').classList.contains('is-open')", timeout=10000)
+        after_close = pk.evaluate("({ui:document.getElementById('ui').inert, about:document.getElementById('about').inert, active:document.activeElement && document.activeElement.id})")
+        audit.check("manifesto_close_restores_inert_and_focus", after_close["ui"] is False and after_close["about"] is True and after_close["active"] == "aboutBtn", str(after_close))
+        errs_k = [c for c in audit.console if c["page"] == "keyboard" and c["type"] == "error"]
+        audit.check("no_console_errors_keyboard_flow", len(errs_k) == 0, str(errs_k[:2]))
+        ctxk.close()
+
+        # ============================== REDUCED MOTION ==============================
+        ctxr = browser.new_context(viewport={"width": 1280, "height": 720}, reduced_motion="reduce")
+        pr = ctxr.new_page(); attach(audit, pr, "reduced")
+        pr.goto(f"{BASE}/index.html?quality=low&adaptive=0", wait_until="load", timeout=120000)
+        pr.wait_for_function("document.body.classList.contains('is-ready')", timeout=120000)
+        rm = pr.evaluate("({rm: window.__AETHERION__.reducedMotion, auto: window.__AETHERION__.autoTour, btn: document.querySelector('#autoBtn .auto-state').textContent})")
+        audit.check("reduced_motion_disables_auto_tour_and_reports", rm["rm"] is True and rm["auto"] is False and rm["btn"] == "AUTO OFF", str(rm))
+        ctxr.close()
 
         # ============================== MOBILE 390x844 ==============================
         ctx, pg = new_page(browser, 390, 844, touch=True, dpr=2)
@@ -249,10 +323,31 @@ def main():
         audit.check("mobile_timeline_fits", all(c[0] >= 0 and c[1] <= 390 and c[2] >= 36 for c in mob["chapters"]) and mob["scroll"] <= 390, str(mob["chapters"]))
         audit.check("mobile_title_is_legible_size", mob["titleRect"][3] - mob["titleRect"][1] >= 48 and mob["captionFont"] and float(mob["captionFont"].replace("px", "")) >= 18, f"title h={mob['titleRect'][3]-mob['titleRect'][1]} caption={mob['captionFont']}")
         pg.screenshot(path=os.path.join(OUT, "functional-mobile-orbit.png"))
-        # tap top-visible chapter button (Genesis) to confirm touch navigation
+        tgt = pg.evaluate("(()=>{const hs=[...document.querySelectorAll('.ctl')].filter(e=>e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().height)); const b=document.getElementById('brandLink').getBoundingClientRect(); return {ctl:hs, brand:Math.round(b.height)}})()")
+        audit.check("mobile_touch_targets_44px", len(tgt["ctl"]) >= 2 and all(h >= 44 for h in tgt["ctl"]) and tgt["brand"] >= 44, str(tgt))
+        # tap top-visible chapter button (Genesis) to confirm touch navigation + auto pause
         pg.tap('.chapter[data-act="0"]')
         pg.wait_for_function("window.__AETHERION__.actIndex === 0", timeout=15000)
         audit.check("mobile_touch_timeline_nav", pg.evaluate("document.getElementById('heroTitle').textContent") == "Genesis")
+        audit.check("mobile_manual_tap_pauses_auto_tour", pg.evaluate("window.__AETHERION__.autoTour") is False)
+        pg.evaluate("window.__AETHERION__.actTime = 21.9;")
+        wait_frames(pg, 2)
+        audit.check("mobile_auto_tour_stays_paused", pg.evaluate("window.__AETHERION__.actIndex") == 0, f"actIndex={pg.evaluate('window.__AETHERION__.actIndex')}")
+        # Manifesto on mobile: in-flow close button + working AUTO TOUR toggle
+        pg.evaluate("window.__AETHERION__.actTime = 5.0;")
+        pg.tap("#aboutBtn")
+        pg.wait_for_function("document.getElementById('about').classList.contains('is-open')", timeout=15000)
+        pg.wait_for_function("getComputedStyle(document.querySelector('.about-panel')).transform === 'matrix(1, 0, 0, 1, 0, 0)'", timeout=30000)
+        mob_about = pg.evaluate("(()=>{const c=document.getElementById('aboutClose'); const t=document.getElementById('aboutTitle'); const cs=getComputedStyle(t); return {pos:getComputedStyle(c).position, btn:document.getElementById('aboutAutoBtn').textContent, titleH:Math.round(t.getBoundingClientRect().height), lh:parseFloat(cs.lineHeight), fs:cs.fontSize}})()")
+        audit.check("mobile_manifesto_close_not_sticky", mob_about["pos"] == "static", str({k: mob_about[k] for k in ('pos', 'btn', 'titleH', 'fs')}))
+        audit.check("mobile_manifesto_headline_two_lines", mob_about["titleH"] <= 2.35 * mob_about["lh"] or mob_about["titleH"] <= 105, str(mob_about))
+        pg.screenshot(path=os.path.join(OUT, "functional-mobile-manifesto.png"))
+        pg.tap("#aboutAutoBtn")
+        audit.check("about_auto_tour_button_resumes", pg.evaluate("window.__AETHERION__.autoTour") is True and "ON" in pg.evaluate("document.getElementById('aboutAutoBtn').textContent"))
+        pg.tap("#aboutAutoBtn")
+        audit.check("about_auto_tour_button_pauses", pg.evaluate("window.__AETHERION__.autoTour") is False)
+        pg.tap("#aboutClose")
+        pg.wait_for_function("!document.getElementById('about').classList.contains('is-open')", timeout=10000)
         # tap empty canvas -> surge
         pg.touchscreen.tap(195, 640)
         pg.wait_for_function("window.__AETHERION__.surge > 0.2", timeout=15000)

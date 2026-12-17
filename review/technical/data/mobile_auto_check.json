@@ -1,0 +1,69 @@
+{
+  "mobile_controls": {
+    "autoTour": true,
+    "autoBtnDisplay": "none",
+    "visibleInteractive": [
+      {
+        "id": "brandLink",
+        "cls": "brand",
+        "label": "ÆTHERION — restart engine"
+      },
+      {
+        "id": "soundBtn",
+        "cls": "ctl",
+        "label": "Mute sound (M)"
+      },
+      {
+        "id": "aboutBtn",
+        "cls": "ctl",
+        "label": "Open manifesto and controls (I)"
+      },
+      {
+        "id": null,
+        "cls": "chapter is-past",
+        "label": "Act I: Genesis"
+      },
+      {
+        "id": null,
+        "cls": "chapter is-past",
+        "label": "Act II: Awakening"
+      },
+      {
+        "id": null,
+        "cls": "chapter is-active",
+        "label": "Act III: Orbit"
+      },
+      {
+        "id": null,
+        "cls": "chapter",
+        "label": "Act IV: Rift"
+      },
+      {
+        "id": null,
+        "cls": "chapter",
+        "label": "Act V: Eternity"
+      }
+    ],
+    "aboutKeyList": [
+      "DRAGOrbit the camera",
+      "SCROLLMove closer / further",
+      "CLICKRelease a gravity surge",
+      "1–5Jump between acts",
+      "← →Previous / next act",
+      "SPACESurge",
+      "ACinematic tour on / off",
+      "MSound on / off",
+      "HHide / show interface",
+      "RReset view",
+      "FFullscreen"
+    ],
+    "aboutButtons": [
+      "CLOSE ESC"
+    ]
+  },
+  "auto_advances_after_manual_touch": {
+    "auto": true,
+    "act": 0,
+    "title": "Genesis"
+  }
+}

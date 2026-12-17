@@ -50,6 +50,11 @@ float fbm2(vec2 p){
   }
   return s / 0.9375;
 }
+
+// Two-octave variants used by the software-GPU tier: same shapes, roughly half the ALU cost.
+float fbm3Low(vec3 p){
+  return (0.5 * vnoise3(p) + 0.25 * vnoise3(p * 2.03 + vec3(13.7, 7.1, 5.3))) / 0.75;
+}
 `;
 
 export const FS_VS = /* glsl */ `#version 300 es
@@ -87,6 +92,7 @@ uniform float uHalo;
 uniform float uSurge;
 uniform float uSeaY;
 uniform float uSeaStrength;
+uniform float uLowCost;
 
 ${NOISE}
 
@@ -98,8 +104,14 @@ vec3 skyColor(vec3 rd){
   float bd = dot(rd, bn);
   vec3 q = rd * 2.15 + vec3(0.0, t * 0.006, 0.0);
   vec3 q2 = vec3(q.x * 1.2 + q.z * 0.35, q.y, q.z * 0.8 - q.x * 0.2);
-  float w = fbm3(q2 * 1.15 + vec3(1.7, 3.1, 0.4));
-  float cloud = fbm3(q2 * 1.85 + w * 1.55 + vec3(w * 0.7, -t * 0.01, 0.0));
+  float w, cloud;
+  if(uLowCost > 0.5){
+    w = vnoise3(q2 * 1.15 + vec3(1.7, 3.1, 0.4));
+    cloud = fbm3Low(q2 * 1.85 + w * 1.35 + vec3(w * 0.7, -t * 0.01, 0.0));
+  } else {
+    w = fbm3(q2 * 1.15 + vec3(1.7, 3.1, 0.4));
+    cloud = fbm3(q2 * 1.85 + w * 1.55 + vec3(w * 0.7, -t * 0.01, 0.0));
+  }
   float band = exp(-bd * bd * 6.0);
   float dust = smoothstep(0.43, 0.74, cloud);
   c += uNebB * band * (0.024 + dust * 0.56) * 0.96;
@@ -134,8 +146,14 @@ vec3 seaSurface(vec3 rd){
   vec3 hit = uCamPos + rd * tt;
   vec2 hp = hit.xz;
 
-  float w1 = fbm2(hp * 0.78 + vec2(t * 0.065, -t * 0.042));
-  float w2 = vnoise2(hp * 2.45 + vec2(-t * 0.16, t * 0.085));
+  float w1, w2;
+  if(uLowCost > 0.5){
+    w1 = 0.55 * vnoise2(hp * 0.78 + vec2(t * 0.065, -t * 0.042)) + 0.45 * vnoise2(hp * 1.62 + vec2(3.1, 7.2));
+    w2 = vnoise2(hp * 2.45 + vec2(-t * 0.16, t * 0.085));
+  } else {
+    w1 = fbm2(hp * 0.78 + vec2(t * 0.065, -t * 0.042));
+    w2 = vnoise2(hp * 2.45 + vec2(-t * 0.16, t * 0.085));
+  }
   float nearFade = exp(-max(tt - 15.0, 0.0) * 0.020);
   vec3 N = normalize(vec3((w1 - 0.5) * 1.25 + (w2 - 0.5) * 0.42, 1.0, (w2 - 0.5) * 1.0 + (w1 - 0.5) * 0.30));
   N.xz *= 0.20 + 0.80 * nearFade;
@@ -211,20 +229,59 @@ uniform float uPulse;
 uniform float uSurge;
 uniform float uCoreEnergy;
 uniform float uReveal;
+uniform float uCoreCold;
+uniform float uCoreFlare;
+uniform float uCoreBands;
+uniform float uCoreFracture;
+uniform float uCoreLaminar;
 uniform mat4 uView;
 uniform mat4 uProj;
 out vec3 vWorld;
 out vec3 vNormal;
 out vec3 vLocal;
+
 void main(){
   vec3 n = normalize(aPos);
   float t = uTime;
-  float d = 0.042 * sin(n.x * 4.8 + t * 0.82) * sin(n.y * 4.1 - t * 0.68)
-          + 0.028 * sin(n.z * 6.4 + n.x * 2.1 + t * 0.55);
-  d += 0.030 * uPulse * sin(n.y * 7.4 - t * 2.5 + n.z * 2.0);
-  d += 0.075 * uSurge * sin(n.x * 5.0 + n.y * 6.0 - t * 5.0);
-  float rad = uRadius * uReveal * (1.0 + d * (0.55 + 0.45 * clamp(uCoreEnergy, 0.0, 1.6)));
-  vec3 wp = uCenter + n * rad;
+  float state = clamp(uCoreEnergy, 0.0, 1.6);
+
+  // slow breathing body
+  float d = 0.034 * sin(n.x * 4.2 + t * 0.82) * sin(n.y * 3.8 - t * 0.68)
+          + 0.022 * sin(n.z * 5.6 + n.x * 2.0 + t * 0.55);
+  d += 0.026 * uPulse * sin(n.y * 7.2 - t * 2.4 + n.z * 1.8);
+  d += 0.060 * uSurge * sin(n.x * 5.0 + n.y * 6.0 - t * 5.0);
+
+  // II · Awakening: central ignition swell
+  d += 0.042 * uCoreFlare * (0.62 + 0.38 * sin(t * 2.1 + n.y * 4.0));
+
+  // III · Orbit: orbital plasma belts bulging around the tilted axis
+  vec3 bandAxis = normalize(vec3(0.36, 0.86, 0.24));
+  float lat = dot(n, bandAxis);
+  d += 0.030 * uCoreBands * sin(lat * 15.0 + 1.6 * sin(t * 1.1 + atan(n.x, n.z) * 2.0));
+
+  // V · Eternity: laminar, quieter surface; I · Genesis: restrained cold ripple
+  d *= mix(1.0, 0.52, uCoreLaminar);
+  d *= mix(1.0, 0.70, uCoreCold);
+
+  float rad = uRadius * uReveal * (1.0 + d * (0.60 + 0.35 * state));
+  vec3 pos = n * rad;
+
+  // IV · Rift: tear the pearl into two lobes along a vertical plane aligned with the ring
+  vec3 planeN = normalize(vec3(0.94, 0.12, 0.32));
+  float sd = dot(n, planeN);
+  float tear = exp(-pow(sd * 6.0, 2.0)) * uCoreFracture;
+  float tearWave = 0.72 + 0.28 * sin(t * 2.1 + n.y * 5.0);
+  vec3 tang = planeN - n * dot(n, planeN);
+  float tl = length(tang);
+  tang = tl > 1e-4 ? tang / tl : vec3(0.0);
+  pos += tang * sign(sd) * (0.080 + 0.020 * sin(t * 1.8)) * tear * tearWave;
+  pos -= n * 0.090 * tear;
+
+  // II · Awakening: hot bulge toward the key light
+  vec3 bulgeDir = normalize(vec3(-0.10, 0.35, 0.93));
+  pos += bulgeDir * 0.050 * uCoreFlare * exp(-pow(length(n - bulgeDir) * 2.1, 2.0));
+
+  vec3 wp = uCenter + pos;
   vWorld = wp;
   vNormal = n;
   vLocal = n;
@@ -246,72 +303,132 @@ uniform float uTime;
 uniform float uPulse;
 uniform float uSurge;
 uniform float uCoreEnergy;
+uniform float uCoreCold;
+uniform float uCoreFlare;
+uniform float uCoreBands;
+uniform float uCoreFracture;
+uniform float uCoreLaminar;
+uniform float uLowCost;
 
 ${NOISE}
 
 void main(){
   vec3 p = normalize(vLocal);
   float t = uTime * 0.115;
-
-  // slow differential rotation of the plasma around its tilted axis
-  float ang = t * 1.10 + p.y * 1.20;
-  float ca = cos(ang), sa = sin(ang);
-  vec3 pw = vec3(p.x * ca - p.z * sa, p.y, p.x * sa + p.z * ca);
-  vec3 q = pw * 1.86;
-
-  float w1 = fbm3(q * 1.02 + vec3(0.0, t * 1.55, 0.0));
-  float w2 = fbm3(q * 1.02 + vec3(4.7, -t * 1.25, 1.9));
-  vec3 warp = vec3(w1, w2, (w1 + w2) * 0.5 - 0.25);
-
-  float n1 = fbm3(q + warp * 1.72 + vec3(0.0, -t * 1.9, 0.0));
-  float n2 = fbm3(q * 1.90 - warp * 1.12 + vec3(t * 1.25, 0.0, 2.3));
-  float n3 = vnoise3(q * 4.6 + warp * 2.0 + vec3(t * 2.0));
-
-  float heat = clamp(n1 * 0.72 + n2 * 0.36 + (n3 - 0.5) * 0.12, 0.0, 1.0);
-
-  // flowing jewel-like swirls and incandescent filaments
-  float bandWave = (n1 * 3.6 + n2 * 2.2 + pw.y * 1.7) * 6.28318 + t * 1.30;
-  float swirl = 0.5 + 0.5 * sin(bandWave);
-  float bandA = smoothstep(0.60, 0.92, swirl);
-  float filament = smoothstep(0.94, 0.997, swirl);
-  float fineWave = (n1 * 5.1 - n2 * 3.4 + pw.x * 2.2) * 6.28318 - t * 1.7;
-  float fine = smoothstep(0.955, 0.999, 0.5 + 0.5 * sin(fineWave));
-
-  float ridge = clamp(1.0 - abs(2.0 * n1 - 1.0), 0.0, 1.0);
-  float vein = pow(ridge, 11.0);
-  float vein2 = pow(clamp(1.0 - abs(2.0 * n2 - 1.0), 0.0, 1.0), 16.0);
-  float contour = abs(n1 * 0.66 + n2 * 0.34 - 0.5);
-  float crack = 1.0 - smoothstep(0.0, 0.055, contour);
-
-  vec3 darkGlass = uCoreA * 1.05 + vec3(0.004, 0.006, 0.016);
-  vec3 col = mix(darkGlass, uCoreB, smoothstep(0.52, 0.82, heat) * 0.72);
-  col = mix(col, uCoreC, bandA * 0.34);
-  col = mix(col, uCoreC * 0.50 + uCoreB * 0.30, filament * 0.16);
-  col *= 0.80 + 0.24 * clamp(uCoreEnergy, 0.0, 1.6);
-
-  vec3 hotVein = mix(uCoreB, vec3(1.0, 0.34, 0.05), 0.46);
-  col += hotVein * (filament * 1.10 + fine * 0.54 + vein * 0.18) * (1.0 + 0.38 * uPulse + 0.50 * uSurge);
-  col += uCoreC * (filament * 0.22 + fine * 0.11);
-  col += vec3(1.0, 0.92, 0.80) * (filament * filament * 0.20 + vein2 * 0.19) * (0.85 + 0.30 * uPulse);
-  col *= 1.0 - crack * 0.64;
-
   vec3 N = normalize(vNormal);
   vec3 V = normalize(uCamPos - vWorld);
-  vec3 L = normalize(vec3(-0.42, 0.80, 0.44));
-  float ndv = max(dot(N, V), 0.0);
-  float wrap = 0.5 + 0.5 * dot(N, L);
-  col *= 0.54 + 0.60 * wrap;
+  float ndv = clamp(dot(N, V), 0.0, 1.0);
+  float facing = pow(ndv, 1.15);
 
-  // thin-film fresnel: pearl-like iridescence at the limb
-  float fres = pow(1.0 - ndv, 3.1);
+  // Lower-frequency convection field (the old version was too high-frequency & marbled):
+  // two octave-stacked warped FBMs give broad plasma cells instead of fine squiggles.
+  float ang = t * 1.0 + p.y * 1.1;
+  float ca = cos(ang), sa = sin(ang);
+  vec3 pw = vec3(p.x * ca - p.z * sa, p.y, p.x * sa + p.z * ca);
+  vec3 q = pw * 1.55;
+  float w1, w2, n1, n2;
+  vec3 warp;
+  if(uLowCost > 0.5){
+    w1 = fbm3Low(q * 1.02 + vec3(0.0, t * 1.35, 0.0));
+    w2 = fbm3Low(q * 1.02 + vec3(4.7, -t * 1.1, 1.9));
+    warp = vec3(w1, w2, (w1 + w2) * 0.5 - 0.25);
+    n1 = fbm3Low(q + warp * 1.22 + vec3(0.0, -t * 1.65, 0.0));
+    n2 = fbm3Low(q * 1.82 - warp * 0.95 + vec3(t * 1.05, 0.0, 2.3));
+  } else {
+    w1 = fbm3(q * 1.02 + vec3(0.0, t * 1.35, 0.0));
+    w2 = fbm3(q * 1.02 + vec3(4.7, -t * 1.1, 1.9));
+    warp = vec3(w1, w2, (w1 + w2) * 0.5 - 0.25);
+    n1 = fbm3(q + warp * 1.22 + vec3(0.0, -t * 1.65, 0.0));
+    n2 = fbm3(q * 1.82 - warp * 0.95 + vec3(t * 1.05, 0.0, 2.3));
+  }
+  float heat = clamp(n1 * 0.72 + n2 * 0.36 + 0.12, 0.0, 1.0);
+
+  // broad, slow swirls; thin bright filaments; almost no fine static
+  float bandWave = (n1 * 2.8 + n2 * 1.8 + pw.y * 1.35) * 6.28318 + t * 1.05;
+  float swirl = 0.5 + 0.5 * sin(bandWave);
+  float bandA = smoothstep(0.54, 0.92, swirl);
+  float filament = smoothstep(0.925, 0.995, swirl);
+  float fineWave = (n1 * 3.4 - n2 * 2.3 + pw.x * 1.7) * 6.28318 - t * 1.45;
+  float fine = smoothstep(0.935, 0.997, 0.5 + 0.5 * sin(fineWave));
+
+  // IV · Rift fracture fissure (aligned with the vertex split)
+  float planeSd = dot(p, normalize(vec3(0.94, 0.12, 0.32)));
+  float wob = 0.045 * sin(p.y * 9.0 + t * 2.0) + 0.028 * sin(p.x * 11.0 - t * 1.3);
+  float fiss = exp(-pow((planeSd + wob * 0.5) * 10.5, 2.0)) * uCoreFracture;
+  float fissCore = exp(-pow((planeSd + wob * 0.5) * 24.0, 2.0)) * uCoreFracture;
+  float fiss2 = exp(-pow((planeSd - 0.26 + wob * 0.8) * 15.0, 2.0)) * uCoreFracture;
+  float fissEdge = exp(-pow((planeSd + wob * 0.5) * 5.0, 2.0)) * uCoreFracture;
+
+  // III · Orbit orbital bands (latitudinal belts, slowly moving)
+  vec3 bandAxis = normalize(vec3(0.36, 0.86, 0.24));
+  float lat = dot(p, bandAxis);
+  float beltWave = 0.5 + 0.5 * sin(lat * 15.0 + 1.5 * sin(t * 1.25 + atan(p.x, p.z) * 2.0));
+  float belt = smoothstep(0.54, 0.95, beltWave) * uCoreBands;
+
+  // V · Eternity laminar flow ribbons + jet quadrant
+  float lamWave = sin(dot(p, vec3(5.4, 1.7, 2.6)) - uTime * 0.9 + n1 * 2.4);
+  float lam = smoothstep(0.35, 0.95, 0.5 + 0.5 * lamWave) * uCoreLaminar;
+  vec3 jetDir = normalize(vec3(-0.78, 0.10, -0.62));
+  float jet = pow(max(dot(p, jetDir), 0.0), 3.2) * uCoreLaminar;
+
+  // --- saturated plasma body over deep glass ---------------------------------------
+  vec3 deepGlass = uCoreA * 0.78 + vec3(0.003, 0.004, 0.012);
+  float coldMix = uCoreCold * 0.86;
+  vec3 plasma = mix(uCoreB, vec3(1.0, 0.33, 0.05), 0.46 * (1.0 - coldMix) * (1.0 - 0.45 * uCoreBands));
+  float bodyHeat = smoothstep(0.53, 0.82, heat);
+  vec3 col = mix(deepGlass, plasma, bodyHeat * (0.62 + 0.16 * clamp(uCoreEnergy, 0.0, 1.6)));
+  // slow cool swirl layer for contrast against the warm plasma
+  col = mix(col, mix(plasma, uCoreC, 0.52), bandA * 0.30 * (1.0 - 0.45 * uCoreLaminar));
+  // V · Eternity laminar pour replaces turbulence with smooth flowing light
+  col = mix(col, mix(plasma, uCoreC, 0.24) * (0.70 + 0.30 * lam), uCoreLaminar * 0.46);
+  // III · Orbit orbital belts
+  col += belt * mix(uCoreB, uCoreC, 0.24) * (0.64 + 0.16 * heat);
+  // I · Genesis cold pearl tint
+  col = mix(col, col * vec3(0.72, 0.90, 1.15), uCoreCold * 0.55);
+  // IV · Rift dark canyon around the split
+  col *= 1.0 - clamp(fissEdge * 0.88, 0.0, 0.88);
+
+  // incandescent filaments: saturated light, not white noise
+  vec3 hotVein = mix(uCoreB, vec3(1.0, 0.33, 0.05), 0.45 * (1.0 - coldMix));
+  float filAmt = 0.74 * (1.0 - 0.50 * uCoreLaminar) * (1.0 - 0.30 * uCoreCold);
+  col += hotVein * (filament * 1.25 + fine * 0.50) * filAmt * (0.95 + 0.30 * uPulse + 0.42 * uSurge);
+  col += uCoreC * (filament * 0.30 + fine * 0.10) * (0.65 + 0.25 * uCoreBands);
+  // V · Eternity laminar light lines + jet quadrant
+  col += mix(uCoreB, vec3(1.0, 0.86, 0.58), 0.42) * lam * uCoreLaminar * (0.60 + 0.20 * uPulse);
+  float lamCyan = smoothstep(0.84, 0.995, 0.5 + 0.5 * sin(dot(p, vec3(7.2, 1.6, 3.3)) - uTime * 1.05 + n1 * 2.8));
+  col += uCoreC * lamCyan * uCoreLaminar * (0.42 + 0.14 * uPulse);
+  col += mix(uCoreB, vec3(1.0, 0.88, 0.62), 0.35) * jet * (0.62 + 0.18 * uPulse);
+  // IV · Rift glowing fissures
+  vec3 fissureCol = mix(uCoreC, vec3(1.0, 0.92, 0.86), 0.38);
+  col += mix(uCoreB, fissureCol, 0.55) * fiss * 1.15 * (0.8 + 0.3 * uPulse + 0.35 * uSurge);
+  col += fissureCol * fissCore * 1.45;
+  col += mix(uCoreB, uCoreC, 0.5) * fiss2 * 0.34;
+
+  // --- radial thermal ramp: compact white-hot heart → saturated body → dark rim ------
+  float radialPos = sqrt(max(0.0, 1.0 - ndv * ndv));
+  float hotEdge = 0.30 + 0.15 * uCoreFlare + 0.04 * uCoreLaminar - 0.08 * uCoreCold;
+  float wobHeat = (heat - 0.5) * 0.14 + 0.035 * sin(t * 2.0 + n1 * 4.5);
+  float hotCenter = 1.0 - smoothstep(0.01, max(0.17, hotEdge), radialPos + wobHeat);
+  // broad warm thermal gradient around the heart (saturated amber, not white)
+  float thermal = exp(-radialPos * radialPos * 3.6);
+  col += plasma * thermal * (0.20 + 0.10 * uCoreFlare + 0.06 * uCoreLaminar);
+  float coreMask = pow(hotCenter, 1.35) * (0.40 + 0.26 * uCoreFlare + 0.04 * uCoreLaminar - 0.12 * uCoreCold);
+  vec3 coreCol = mix(uCoreB, vec3(1.0, 0.94, 0.82), 0.52);
+  col += coreCol * coreMask * (1.05 + 0.26 * uPulse + 0.32 * uSurge);
+  float heart = pow(hotCenter, 2.6) * (0.26 + 0.28 * uCoreFlare + 0.05 * uCoreLaminar - 0.10 * uCoreCold);
+  col += vec3(1.0, 0.96, 0.90) * heart * (1.0 + 0.20 * uPulse);
+  col += uCoreB * pow(hotCenter, 1.5) * uCoreFlare * 0.20;
+
+  // limb darkening + thin-film iridescent rim
+  col *= 0.44 + 0.60 * pow(ndv, 0.78);
+  float fres = pow(1.0 - ndv, 3.2);
   vec3 film = 0.5 + 0.5 * cos(6.28318 * (fres * 1.55 + vec3(0.0, 0.33, 0.67) + t * 0.85));
-  col += mix(uCoreC, film, 0.32) * fres * (0.86 + 0.54 * uPulse + 0.40 * uSurge);
-  col += mix(uCoreB, uCoreC, 0.64) * pow(fres, 0.84) * 0.28;
+  col += mix(uCoreC, film, 0.38) * fres * (0.72 + 0.40 * uPulse + 0.30 * uSurge) * (1.15 - 0.25 * uCoreCold);
+  col += mix(uCoreB, uCoreC, 0.70) * pow(fres, 0.9) * 0.22;
+  col += mix(uCoreC, vec3(0.70, 0.88, 1.0), 0.5) * fres * uCoreCold * 0.34;
 
-  // breathing pulse
-  col *= 1.0 + 0.050 * sin(uTime * 1.15) + 0.09 * uPulse;
-
-  fragColor = vec4(col * 0.96, 1.0);
+  col *= 1.0 + (0.030 + 0.03 * uCoreCold) * sin(uTime * (0.78 + 0.26 * uCoreCold)) + 0.065 * uPulse * (0.92 - 0.36 * uCoreCold);
+  fragColor = vec4(col * 0.98, 1.0);
 }`;
 
 /* ------------------------------------------------------------------ */
@@ -357,7 +474,6 @@ uniform float uArcOffset;
 uniform float uGlyphStrength;
 uniform float uStyle;
 uniform float uCoreDim;
-uniform float uRingDebug;
 
 ${NOISE}
 
@@ -442,18 +558,7 @@ void main(){
 
   float wave = 0.72 + 0.28 * sin(u * 6.28318 * 5.0 - uTime * 1.65 + uStyle * 2.1);
   float dim = mix(1.0, 0.32, clamp(uCoreDim, 0.0, 1.0));
-  if(uRingDebug > 0.5){
-    vec3 dbg = col;
-    if(uRingDebug < 1.5) dbg = uBaseCol;
-    else if(uRingDebug < 2.5) dbg = uHiCol * 0.25;
-    else if(uRingDebug < 3.5) dbg = vec3(fres);
-    else if(uRingDebug < 4.5) dbg = vec3(glyph);
-    else if(uRingDebug < 5.5) dbg = vec3(pow(key, 84.0));
-    else if(uRingDebug < 6.5) dbg = col * 0.25;
-    fragColor = vec4(dbg, 1.0);
-    return;
-  }
-  col += uEmissive * glyph * (0.86 + 1.15 * uPulse + 0.90 * uSurge) * wave * uGlyphStrength * dim;
+  col += uEmissive * glyph * (0.82 + 0.72 * uPulse + 0.55 * uSurge) * wave * uGlyphStrength * dim;
   col += uEmissive * edge * 0.95 * (1.0 + 0.5 * uPulse);
 
   fragColor = vec4(col * 0.98, 1.0);

@@ -1,0 +1,726 @@
+{
+  "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+  "started_at": "2026-12-17 06:04:17",
+  "checks": {
+    "intro_tab_order_stays_within_dialog": false,
+    "skip_cta_keyboard_enter_works": false,
+    "skip_cta_keyboard_space_works": false,
+    "enter_cta_keyboard_enter_works": true,
+    "keyboard_focus_has_visible_outline": true,
+    "manifesto_panel_fully_on_screen": true,
+    "manifesto_modal_traps_keyboard_focus": false,
+    "manifesto_escape_returns_focus_to_trigger": true,
+    "H_hides_ui_after_transition": true,
+    "ui_reveal_reachable_by_keyboard_when_hidden": true,
+    "reveal_button_restores_ui_after_transition": true,
+    "H_key_restores_ui_after_transition": true,
+    "all_buttons_and_links_have_accessible_names": true,
+    "a11y_session_console_clean": true,
+    "reduced_motion_preference_detected": true,
+    "reduced_motion_stops_intro_and_boot_css_animations": false,
+    "reduced_motion_stops_canvas_animation_and_camera_drift": false
+  },
+  "notes": {
+    "intro_tab_order_stays_within_dialog": [
+      {
+        "tag": "BUTTON",
+        "id": "enterBtn",
+        "cls": "btn-primary",
+        "text": "BEGIN THE RITUAL Enter the Engine",
+        "inAbout": false,
+        "inIntro": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "skipBtn",
+        "cls": "btn-ghost",
+        "text": "SKIP PROLOGUE Enter at Act III — Orbit",
+        "inAbout": false,
+        "inIntro": true
+      },
+      {
+        "tag": "BODY",
+        "id": null,
+        "cls": "is-intro is-muted is-ready",
+        "text": "VOL. 01 — A REAL-TIME ARTIFACT NO LIBRARIES · NO ASSETS · NO",
+        "inAbout": false,
+        "inIntro": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "enterBtn",
+        "cls": "btn-primary",
+        "text": "BEGIN THE RITUAL Enter the Engine",
+        "inAbout": false,
+        "inIntro": true
+      }
+    ],
+    "skip_cta_keyboard_enter_works": {
+      "focused_before": {
+        "tag": "BUTTON",
+        "id": "skipBtn",
+        "cls": "btn-ghost",
+        "text": "SKIP PROLOGUE Enter at Act III — Orbit",
+        "inAbout": false,
+        "inIntro": true
+      },
+      "after": {
+        "active": {
+          "tag": "BUTTON",
+          "id": "skipBtn",
+          "cls": "btn-ghost",
+          "text": "SKIP PROLOGUE Enter at Act III — Orbit",
+          "inAbout": false,
+          "inIntro": true
+        },
+        "body": "is-intro is-muted is-ready",
+        "introVis": "visible",
+        "attract": true
+      }
+    },
+    "skip_cta_keyboard_space_works": {
+      "after": {
+        "active": {
+          "tag": "BUTTON",
+          "id": "skipBtn",
+          "cls": "btn-ghost",
+          "text": "SKIP PROLOGUE Enter at Act III — Orbit",
+          "inAbout": false,
+          "inIntro": true
+        },
+        "body": "is-intro is-muted is-ready",
+        "attract": true
+      }
+    },
+    "enter_cta_keyboard_enter_works": {
+      "cls": "is-ready is-entered is-surging",
+      "attract": false,
+      "act": 0,
+      "audio": true
+    },
+    "keyboard_focus_has_visible_outline": {
+      "tag": "BUTTON",
+      "id": "aboutBtn",
+      "cls": "ctl",
+      "focusVisible": true,
+      "outlineStyle": "solid",
+      "outlineWidth": "1px",
+      "outlineColor": "rgb(155, 220, 255)",
+      "outlineOffset": "4px"
+    },
+    "manifesto_panel_fully_on_screen": {
+      "panelRect": [
+        510,
+        0,
+        1280,
+        720
+      ],
+      "scroll": [
+        0,
+        970,
+        720
+      ],
+      "active": "aboutClose",
+      "uiAriaHidden": null,
+      "uiInert": false,
+      "aboutOpen": true
+    },
+    "manifesto_modal_traps_keyboard_focus": {
+      "trail": [
+        {
+          "tag": "BUTTON",
+          "id": "aboutClose",
+          "cls": "about-close",
+          "text": "Close manifesto",
+          "inAbout": true,
+          "inIntro": false
+        },
+        {
+          "tag": "BODY",
+          "id": null,
+          "cls": "is-ready is-entered about-open",
+          "text": "SOUND ON M AUTO OFF A MANIFESTO I FULLSCREEN F ACT I — THE V",
+          "inAbout": false,
+          "inIntro": false
+        },
+        {
+          "tag": "A",
+          "id": "brandLink",
+          "cls": "brand",
+          "text": "ÆTHERION — restart engine",
+          "inAbout": false,
+          "inIntro": false
+        },
+        {
+          "tag": "BUTTON",
+          "id": "soundBtn",
+          "cls": "ctl",
+          "text": "Mute sound (M)",
+          "inAbout": false,
+          "inIntro": false
+        },
+        {
+          "tag": "BUTTON",
+          "id": "autoBtn",
+          "cls": "ctl",
+          "text": "Toggle cinematic auto tour (A)",
+          "inAbout": false,
+          "inIntro": false
+        },
+        {
+          "tag": "BUTTON",
+          "id": "aboutBtn",
+          "cls": "ctl",
+          "text": "Open manifesto and controls (I)",
+          "inAbout": false,
+          "inIntro": false
+        }
+      ],
+      "escaped": [
+        {
+          "tag": "BODY",
+          "id": null,
+          "cls": "is-ready is-entered about-open",
+          "text": "SOUND ON M AUTO OFF A MANIFESTO I FULLSCREEN F ACT I — THE V",
+          "inAbout": false,
+          "inIntro": false
+        },
+        {
+          "tag": "A",
+          "id": "brandLink",
+          "cls": "brand",
+          "text": "ÆTHERION — restart engine",
+          "inAbout": false,
+          "inIntro": false
+        },
+        {
+          "tag": "BUTTON",
+          "id": "soundBtn",
+          "cls": "ctl",
+          "text": "Mute sound (M)",
+          "inAbout": false,
+          "inIntro": false
+        },
+        {
+          "tag": "BUTTON",
+          "id": "autoBtn",
+          "cls": "ctl",
+          "text": "Toggle cinematic auto tour (A)",
+          "inAbout": false,
+          "inIntro": false
+        },
+        {
+          "tag": "BUTTON",
+          "id": "aboutBtn",
+          "cls": "ctl",
+          "text": "Open manifesto and controls (I)",
+          "inAbout": false,
+          "inIntro": false
+        }
+      ],
+      "uiAriaHidden": null,
+      "uiInert": false
+    },
+    "manifesto_escape_returns_focus_to_trigger": {
+      "tag": "BUTTON",
+      "id": "aboutBtn",
+      "cls": "ctl",
+      "text": "Open manifesto and controls (I)",
+      "inAbout": false,
+      "inIntro": false
+    },
+    "H_hides_ui_after_transition": {
+      "hidden": true,
+      "uiVis": "hidden",
+      "uiOp": "0",
+      "uiPE": "none",
+      "revealVis": "visible",
+      "revealOp": "1"
+    },
+    "ui_reveal_reachable_by_keyboard_when_hidden": {
+      "tag": "BUTTON",
+      "id": "uiReveal",
+      "cls": "ui-reveal",
+      "text": "Show interface",
+      "inAbout": false,
+      "inIntro": false
+    },
+    "reveal_button_restores_ui_after_transition": {
+      "hidden": false,
+      "uiVis": "visible",
+      "uiOp": "1",
+      "revealVis": "hidden",
+      "active": "BODY#"
+    },
+    "H_key_restores_ui_after_transition": "opacity > .98",
+    "all_buttons_and_links_have_accessible_names": {
+      "buttons": [
+        {
+          "id": "soundBtn",
+          "name": "Mute sound (M)",
+          "type": "button"
+        },
+        {
+          "id": "autoBtn",
+          "name": "Toggle cinematic auto tour (A)",
+          "type": "button"
+        },
+        {
+          "id": "aboutBtn",
+          "name": "Open manifesto and controls (I)",
+          "type": "button"
+        },
+        {
+          "id": "fullscreenBtn",
+          "name": "Toggle fullscreen (F)",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "name": "Act I: Genesis",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "name": "Act II: Awakening",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "name": "Act III: Orbit",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "name": "Act IV: Rift",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "name": "Act V: Eternity",
+          "type": "button"
+        },
+        {
+          "id": "uiReveal",
+          "name": "Show interface",
+          "type": "button"
+        },
+        {
+          "id": "enterBtn",
+          "name": "BEGIN THE RITUAL Enter the Engine",
+          "type": "button"
+        },
+        {
+          "id": "skipBtn",
+          "name": "SKIP PROLOGUE Enter at Act III — Orbit",
+          "type": "button"
+        },
+        {
+          "id": "aboutClose",
+          "name": "Close manifesto",
+          "type": "button"
+        }
+      ],
+      "links": [
+        {
+          "id": "brandLink",
+          "name": "ÆTHERION — restart engine",
+          "href": "#"
+        }
+      ]
+    },
+    "a11y_session_console_clean": {
+      "errors": [],
+      "pageerrors": []
+    },
+    "reduced_motion_preference_detected": true,
+    "reduced_motion_stops_intro_and_boot_css_animations": {
+      ".intro-top": {
+        "name": "riseIn",
+        "duration": "0.9s",
+        "play": "running"
+      },
+      ".intro-sigil": {
+        "name": "riseIn",
+        "duration": "0.95s",
+        "play": "running"
+      },
+      ".intro-title": {
+        "name": "titleIn",
+        "duration": "1.15s",
+        "play": "running"
+      },
+      ".intro-sub": {
+        "name": "riseIn",
+        "duration": "0.95s",
+        "play": "running"
+      },
+      ".intro-desc": {
+        "name": "riseIn",
+        "duration": "0.95s",
+        "play": "running"
+      },
+      ".intro-actions": {
+        "name": "riseIn",
+        "duration": "0.95s",
+        "play": "running"
+      },
+      ".intro-note": {
+        "name": "riseIn",
+        "duration": "0.95s",
+        "play": "running"
+      },
+      ".intro-foot": {
+        "name": "riseIn",
+        "duration": "1s",
+        "play": "running"
+      },
+      ".boot-bar i": {
+        "name": "bootSlide",
+        "duration": "1.15s",
+        "play": "running"
+      },
+      ".hero-title": {
+        "name": "heroTitleIn",
+        "duration": "0.01s",
+        "play": "running"
+      }
+    },
+    "reduced_motion_stops_canvas_animation_and_camera_drift": {
+      "frame_delta": 9,
+      "time_delta": 0.9,
+      "camYaw_delta": 0.07521
+    }
+  },
+  "raw": {
+    "intro_tab_sequence_4": [
+      {
+        "tag": "BUTTON",
+        "id": "enterBtn",
+        "cls": "btn-primary",
+        "text": "BEGIN THE RITUAL Enter the Engine",
+        "inAbout": false,
+        "inIntro": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "skipBtn",
+        "cls": "btn-ghost",
+        "text": "SKIP PROLOGUE Enter at Act III — Orbit",
+        "inAbout": false,
+        "inIntro": true
+      },
+      {
+        "tag": "BODY",
+        "id": null,
+        "cls": "is-intro is-muted is-ready",
+        "text": "VOL. 01 — A REAL-TIME ARTIFACT NO LIBRARIES · NO ASSETS · NO",
+        "inAbout": false,
+        "inIntro": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "enterBtn",
+        "cls": "btn-primary",
+        "text": "BEGIN THE RITUAL Enter the Engine",
+        "inAbout": false,
+        "inIntro": true
+      }
+    ],
+    "enter_on_skip": {
+      "active": {
+        "tag": "BUTTON",
+        "id": "skipBtn",
+        "cls": "btn-ghost",
+        "text": "SKIP PROLOGUE Enter at Act III — Orbit",
+        "inAbout": false,
+        "inIntro": true
+      },
+      "body": "is-intro is-muted is-ready",
+      "introVis": "visible",
+      "attract": true
+    },
+    "space_on_skip": {
+      "active": {
+        "tag": "BUTTON",
+        "id": "skipBtn",
+        "cls": "btn-ghost",
+        "text": "SKIP PROLOGUE Enter at Act III — Orbit",
+        "inAbout": false,
+        "inIntro": true
+      },
+      "body": "is-intro is-muted is-ready",
+      "attract": true
+    },
+    "enter_on_enter_btn": {
+      "cls": "is-ready is-entered is-surging",
+      "attract": false,
+      "act": 0,
+      "audio": true
+    },
+    "focus_visible_sample": {
+      "tag": "BUTTON",
+      "id": "aboutBtn",
+      "cls": "ctl",
+      "focusVisible": true,
+      "outlineStyle": "solid",
+      "outlineWidth": "1px",
+      "outlineColor": "rgb(155, 220, 255)",
+      "outlineOffset": "4px"
+    },
+    "manifesto_transition_complete": {
+      "panelRect": [
+        510,
+        0,
+        1280,
+        720
+      ],
+      "scroll": [
+        0,
+        970,
+        720
+      ],
+      "active": "aboutClose",
+      "uiAriaHidden": null,
+      "uiInert": false,
+      "aboutOpen": true
+    },
+    "manifesto_tab_sequence_from_close": [
+      {
+        "tag": "BUTTON",
+        "id": "aboutClose",
+        "cls": "about-close",
+        "text": "Close manifesto",
+        "inAbout": true,
+        "inIntro": false
+      },
+      {
+        "tag": "BODY",
+        "id": null,
+        "cls": "is-ready is-entered about-open",
+        "text": "SOUND ON M AUTO OFF A MANIFESTO I FULLSCREEN F ACT I — THE V",
+        "inAbout": false,
+        "inIntro": false
+      },
+      {
+        "tag": "A",
+        "id": "brandLink",
+        "cls": "brand",
+        "text": "ÆTHERION — restart engine",
+        "inAbout": false,
+        "inIntro": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "soundBtn",
+        "cls": "ctl",
+        "text": "Mute sound (M)",
+        "inAbout": false,
+        "inIntro": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "autoBtn",
+        "cls": "ctl",
+        "text": "Toggle cinematic auto tour (A)",
+        "inAbout": false,
+        "inIntro": false
+      },
+      {
+        "tag": "BUTTON",
+        "id": "aboutBtn",
+        "cls": "ctl",
+        "text": "Open manifesto and controls (I)",
+        "inAbout": false,
+        "inIntro": false
+      }
+    ],
+    "ui_hidden_final": {
+      "hidden": true,
+      "uiVis": "hidden",
+      "uiOp": "0",
+      "uiPE": "none",
+      "revealVis": "visible",
+      "revealOp": "1"
+    },
+    "ui_restored_final": {
+      "hidden": false,
+      "uiVis": "visible",
+      "uiOp": "1",
+      "revealVis": "hidden",
+      "active": "BODY#"
+    },
+    "accessible_names": {
+      "btns": [
+        {
+          "id": "soundBtn",
+          "name": "Mute sound (M)",
+          "type": "button"
+        },
+        {
+          "id": "autoBtn",
+          "name": "Toggle cinematic auto tour (A)",
+          "type": "button"
+        },
+        {
+          "id": "aboutBtn",
+          "name": "Open manifesto and controls (I)",
+          "type": "button"
+        },
+        {
+          "id": "fullscreenBtn",
+          "name": "Toggle fullscreen (F)",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "name": "Act I: Genesis",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "name": "Act II: Awakening",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "name": "Act III: Orbit",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "name": "Act IV: Rift",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "name": "Act V: Eternity",
+          "type": "button"
+        },
+        {
+          "id": "uiReveal",
+          "name": "Show interface",
+          "type": "button"
+        },
+        {
+          "id": "enterBtn",
+          "name": "BEGIN THE RITUAL Enter the Engine",
+          "type": "button"
+        },
+        {
+          "id": "skipBtn",
+          "name": "SKIP PROLOGUE Enter at Act III — Orbit",
+          "type": "button"
+        },
+        {
+          "id": "aboutClose",
+          "name": "Close manifesto",
+          "type": "button"
+        }
+      ],
+      "links": [
+        {
+          "id": "brandLink",
+          "name": "ÆTHERION — restart engine",
+          "href": "#"
+        }
+      ]
+    },
+    "console": [],
+    "pageerrors": [],
+    "reduced_motion": {
+      "initial": {
+        "reduce": true,
+        "anims": {
+          ".intro-top": {
+            "name": "riseIn",
+            "duration": "0.9s",
+            "play": "running"
+          },
+          ".intro-sigil": {
+            "name": "riseIn",
+            "duration": "0.95s",
+            "play": "running"
+          },
+          ".intro-title": {
+            "name": "titleIn",
+            "duration": "1.15s",
+            "play": "running"
+          },
+          ".intro-sub": {
+            "name": "riseIn",
+            "duration": "0.95s",
+            "play": "running"
+          },
+          ".intro-desc": {
+            "name": "riseIn",
+            "duration": "0.95s",
+            "play": "running"
+          },
+          ".intro-actions": {
+            "name": "riseIn",
+            "duration": "0.95s",
+            "play": "running"
+          },
+          ".intro-note": {
+            "name": "riseIn",
+            "duration": "0.95s",
+            "play": "running"
+          },
+          ".intro-foot": {
+            "name": "riseIn",
+            "duration": "1s",
+            "play": "running"
+          },
+          ".boot-bar i": {
+            "name": "bootSlide",
+            "duration": "1.15s",
+            "play": "running"
+          },
+          ".boot-sigil": {
+            "name": "none",
+            "duration": "0s",
+            "play": "running"
+          },
+          ".boot-word": {
+            "name": "none",
+            "duration": "0s",
+            "play": "running"
+          },
+          ".hero-title": {
+            "name": "heroTitleIn",
+            "duration": "0.01s",
+            "play": "running"
+          }
+        },
+        "frame": 5,
+        "time": 0.3177000000000003,
+        "camYaw": 0.9033277614123125,
+        "actTime": 3.5177000000000005,
+        "autoTour": true,
+        "attract": true
+      },
+      "after_4s": {
+        "frame": 14,
+        "time": 1.2177000000000004,
+        "camYaw": 0.9785348321405986,
+        "actTime": 4.417699999999999,
+        "autoTour": true,
+        "attract": true
+      }
+    }
+  },
+  "summary": {
+    "passed": 11,
+    "total": 17,
+    "failed": [
+      "intro_tab_order_stays_within_dialog",
+      "skip_cta_keyboard_enter_works",
+      "skip_cta_keyboard_space_works",
+      "manifesto_modal_traps_keyboard_focus",
+      "reduced_motion_stops_intro_and_boot_css_animations",
+      "reduced_motion_stops_canvas_animation_and_camera_drift"
+    ]
+  },
+  "finished_at": "2026-12-17 06:05:19"
+}
