@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T02:49:57+00:00",
+  "generated_at": "2026-12-17T04:34:39+00:00",
   "origin": "https://aetherion.sohail-remote.top",
-  "elapsed_s": 40.2,
+  "elapsed_s": 37.0,
   "passed": 35,
   "total": 35,
   "all_passed": true,
@@ -73,7 +73,7 @@
       "audioState": "running",
       "gl": true,
       "hdr": true,
-      "level": 0.0939
+      "level": 0.0865
     },
     "live_requests": [
       "/?quality=low&adaptive=0",
@@ -95,15 +95,15 @@
       "console_errors": [],
       "page_errors": []
     },
-    "third_party_fetcher_sample": "Title: \u00c6THERION \u2014 The Impossible Engine  URL Source: https://aetherion.sohail-remote.top/  Published Time: Thu, 17 Dec 2026 01:10:42 GMT  Markdown Content: [THE IMPOSSIBLE ENGINE](https://aetherion.sohail-remote.top/#)  STANDBY // ATTRACT MODE  SOUND OFF M AUTO ON A MANIFESTO I F"
+    "third_party_fetcher_sample": "Title: \u00c6THERION \u2014 The Impossible Engine  URL Source: https://aetherion.sohail-remote.top/  Markdown Content: [THE IMPOSSIBLE ENGINE](https://aetherion.sohail-remote.top/#)  ENGINE ACTIVE // LIVE SYNTHESIS  SOUND ON M AUTO ON A MANIFESTO I FULLSCREEN F ACT III \u2014 ORBIT  # Orbit  Ev"
   },
   "files": [
     {
       "path": "/",
       "status": "HTTP/2 200",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 17747,
-      "sha256": "72e656f65713ebb3",
+      "bytes": 17865,
+      "sha256": "c10e4bd9acc804db",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
@@ -112,8 +112,8 @@
       "path": "/css/style.css",
       "status": "HTTP/2 200",
       "content_type": "text/css; charset=utf-8",
-      "bytes": 57564,
-      "sha256": "cbcfe331ebc0a311",
+      "bytes": 59563,
+      "sha256": "78ac6f73e03d240d",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
@@ -122,8 +122,8 @@
       "path": "/js/main.js",
       "status": "HTTP/2 200",
       "content_type": "text/javascript; charset=utf-8",
-      "bytes": 64984,
-      "sha256": "19bfc5d38d2dbed9",
+      "bytes": 66514,
+      "sha256": "ebc6f75aa4199e5d",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
@@ -132,8 +132,8 @@
       "path": "/js/shaders.js",
       "status": "HTTP/2 200",
       "content_type": "text/javascript; charset=utf-8",
-      "bytes": 47108,
-      "sha256": "b6084d4e3c567b11",
+      "bytes": 47457,
+      "sha256": "881a57ece7e5b053",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
@@ -142,8 +142,8 @@
       "path": "/js/audio.js",
       "status": "HTTP/2 200",
       "content_type": "text/javascript; charset=utf-8",
-      "bytes": 128682,
-      "sha256": "7cab72f7342c9828",
+      "bytes": 130241,
+      "sha256": "f2971dbb1a395e1d",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
@@ -202,8 +202,8 @@
       "path": "/og-cover.jpg",
       "status": "HTTP/2 200",
       "content_type": "image/jpeg",
-      "bytes": 126948,
-      "sha256": "345c20ce5e9675ba",
+      "bytes": 127183,
+      "sha256": "db33374ec631dd92",
       "matches_repo": true,
       "matches_deployed": true,
       "cache_control": "public, max-age=300"
