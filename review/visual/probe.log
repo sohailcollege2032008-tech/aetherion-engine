@@ -1,0 +1,55 @@
+{
+  "fonts": {
+    "#heroTitle": [
+      {
+        "familyName": "Nimbus Roman",
+        "glyphCount": 5,
+        "isCustomFont": false
+      }
+    ],
+    "#introTitle svg": [],
+    ".intro-sub": [
+      {
+        "familyName": "DejaVu Sans Mono",
+        "glyphCount": 21,
+        "isCustomFont": false
+      }
+    ],
+    ".intro-desc": [
+      {
+        "familyName": "Lato",
+        "glyphCount": 159,
+        "isCustomFont": false
+      }
+    ],
+    "#tempValue": [
+      {
+        "familyName": "Nimbus Roman",
+        "glyphCount": 5,
+        "isCustomFont": false
+      }
+    ],
+    ".chapter-name": [
+      {
+        "familyName": "Nimbus Roman",
+        "glyphCount": 7,
+        "isCustomFont": false
+      }
+    ],
+    ".brand-word": []
+  },
+  "notes": [],
+  "cursor_after": {
+    "dot": "1",
+    "ring": "1",
+    "ringCls": "cursor-ring is-active is-hover"
+  },
+  "live_default": {
+    "act": 0,
+    "t": 2.2,
+    "scale": 0.76,
+    "hero": "1",
+    "ui": "1",
+    "cls": "is-ready is-entered"
+  }
+}

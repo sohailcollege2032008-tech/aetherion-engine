@@ -1,0 +1,6 @@
+harness ready; audio.js sha256=d0c8461e1b2c2e88…; 5 voice lines
+  act4_novoice_full.wav: 147.4s
+  act1_novoice_full.wav: 107.4s
+  act2_novoice_full.wav: 157.9s
+done in 416.9s; console entries: 1
+manifest: /home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/audio-round2/renders/manifest.json

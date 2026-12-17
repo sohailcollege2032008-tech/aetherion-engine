@@ -15,3 +15,20 @@ review/*/*.webm
 .DS_Store
 node_modules/
 review/technical/logs/live-*
+review/*/shots/
+review/*/crops/
+review/*/screenshots/
+review/*/renders/
+review/*/stems/
+review/*/analysis/
+review/*/data/*.wav
+review/*/*.wav
+
+# Python caches and large reviewer media
+__pycache__/
+*.pyc
+review/technical-round2/audio/*.wav
+review/technical-round2/audio/spec/*.png
+review/audio-round2/renders/
+review/audio-round2/stems/
+review/audio-round2/analysis/*.png

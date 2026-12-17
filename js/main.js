@@ -109,6 +109,7 @@ class AetherionApp {
     this.audioMuted = false;
     this.frameCount = 0;
     this.lastFrame = 0;
+    this._audioElapsedPrev = null;
     this.cssW = Math.max(1, innerWidth);
     this.cssH = Math.max(1, innerHeight);
     this.sceneW = 1;
@@ -132,7 +133,7 @@ class AetherionApp {
     this.captionAct = -1;
     this.captionVisible = false;
     this.idleTimer = 0;
-    this.idleMs = 12000;
+    this.idleMs = 20000;
     this.telemetryClock = 0;
     this.vizBars = new Float32Array(48).fill(0.05);
     this.cursor = { x: innerWidth * 0.5, y: innerHeight * 0.5, tx: innerWidth * 0.5, ty: innerHeight * 0.5, rx: innerWidth * 0.5, ry: innerHeight * 0.5, active: false };
@@ -188,6 +189,8 @@ class AetherionApp {
     this.bindEvents();
     this.dom.html.classList.toggle('has-cursor', this.finePointer);
     this.dom.body.classList.toggle('is-soft', this.softwareGL);
+    const touchLike = window.matchMedia('(hover: none), (pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && window.matchMedia('(pointer: coarse)').matches);
+    this.dom.body.classList.toggle('is-touch', touchLike);
     this.resize();
     this.applyActUI(2, true);
     this.updateSoundUI();
@@ -918,6 +921,7 @@ class AetherionApp {
     this.dom.ui.inert = false;
     this.actIndex = i;
     this.actTime = 0;
+    this._audioElapsedPrev = null;
     this.captionAct = -1;
     this.captionVisible = false;
     this.applyActUI(i, false);
@@ -965,6 +969,7 @@ class AetherionApp {
     const i = ((index % ACTS.length) + ACTS.length) % ACTS.length;
     this.actIndex = i;
     this.actTime = Number.isFinite(opts.atTime) ? Math.max(0, opts.atTime) : 0;
+    this._audioElapsedPrev = null;
     this.captionAct = -1;
     this.captionVisible = false;
     this.applyActUI(i, false);
@@ -1057,7 +1062,10 @@ class AetherionApp {
       this.updateAutoUI();
       this.dom.aboutClose.focus({ preventScroll: true });
     } else {
-      this.dom.aboutBtn.focus({ preventScroll: true });
+      // Chrome still treats the just-un-inerted HUD as inert for focus in the same task; defer a frame.
+      requestAnimationFrame(() => {
+        if (!this.aboutOpen) this.dom.aboutBtn.focus({ preventScroll: true });
+      });
     }
     this.noteActivity();
   }
@@ -1122,22 +1130,38 @@ class AetherionApp {
     const rawDt = (now - this.lastFrame) / 1000;
     this.lastFrame = now;
     const dt = clamp(rawDt, 0.001, 0.1);
-    // Music runs on wall/audio time. Keep a separate clock (capped only for long stalls) so
-    // captions, auto-tour and UI stay in sync even when the renderer drops to a few FPS.
-    const clockDt = this.dbg.includes('snap') ? dt : clamp(rawDt, 0.001, 30.0);
+    // Once entered, the act/caption clock is driven by the actual AudioContext session clock so
+    // captions, auto-tour and the vocalise stay locked even if the audio sink starts late or the
+    // software renderer stalls. Attract mode (no audio) uses wall time.
+    const snapClock = this.dbg.includes('snap');
+    let clockDt = snapClock ? dt : clamp(rawDt, 0.001, 30.0);
+    if (!snapClock && !this.attract && this.audioStarted && this.audio && typeof this.audio.getSessionClock === 'function') {
+      const sc = this.audio.getSessionClock();
+      if (sc && sc.available) {
+        const prev = this._audioElapsedPrev;
+        clockDt = (prev === null || sc.elapsed < prev) ? 0 : clamp(sc.elapsed - prev, 0, 30.0);
+        this._audioElapsedPrev = sc.elapsed;
+      } else {
+        // Audio session exists but is starting/suspended: freeze the act clock with it.
+        this._audioElapsedPrev = null;
+        clockDt = 0;
+      }
+    } else if (this.attract) {
+      this._audioElapsedPrev = null;
+    }
 
     this.time += dt;
 
-    // Act clock / auto tour
+    // Act clock / auto tour (auto-tour waits while the Manifesto modal is open; audio keeps playing)
     if (this.attract) {
       this.actTime += clockDt;
       if (this.actTime > 120) this.actTime = 3.2;
-    } else if (!this.aboutOpen) {
+    } else {
       this.actTime += clockDt;
       const dur = ACTS[this.actIndex].duration;
-      if (this.autoTour && this.actTime >= dur) {
+      if (this.autoTour && !this.aboutOpen && this.actTime >= dur) {
         const next = (this.actIndex + 1) % ACTS.length;
-        this.setAct(next, { syncAudio: true, surge: true, atTime: Math.min(0.4, this.actTime - dur) });
+        this.setAct(next, { syncAudio: true, surge: true });
       }
     }
 
@@ -1184,7 +1208,7 @@ class AetherionApp {
     const displayAct = this.attract ? 2 : this.actIndex;
     const target = this.moods[displayAct];
     const cur = this.moodCur;
-    const snap = this.dbg.includes('snap') ? 1000 : 1;
+    const snap = (this.dbg.includes('snap') || this.reducedMotion) ? 1000 : 1;
     for (const k of VEC_MOOD_KEYS) {
       const c = cur[k], t = target[k];
       c[0] = damp(c[0], t[0], 1.55 * snap, dt);
@@ -1217,17 +1241,17 @@ class AetherionApp {
     let yaw = c.yaw + (t * drift + 0.055 * Math.sin(t * 0.125 + 0.3)) * motion + (this.attract ? 0 : this.userYaw);
     let pitch = c.pitch + 0.024 * Math.sin(t * 0.165 + 0.9) * motion + (this.attract ? 0 : this.userPitch);
     let dist = c.dist + (c.introDolly * Math.exp(-t * 0.21) + 0.22 * Math.sin(t * 0.105 + 0.2)) * motion;
-    dist *= 1 + 0.24 * portrait;
+    dist *= 1 + 0.33 * portrait;
     dist *= 1 - 0.09 * shortLand;
     if (!this.attract) dist *= this.userZoom;
     // In portrait the engine sits lower on screen, beneath the title block.
     pitch = clamp(pitch + 0.035 * portrait, 0.025, 0.63);
     dist = clamp(dist, 4.4, 20.5);
     const targetX = -1.02 * wide;
-    const targetY = c.targetY + 0.80 * portrait + 0.042 * Math.sin(t * 0.09 + 0.4);
+    const targetY = c.targetY + 0.98 * portrait + 0.042 * Math.sin(t * 0.09 + 0.4) * motion;
 
-    const k = this.dbg.includes('snap') ? 1000 : 1.25;
-    const ks = this.dbg.includes('snap') ? 1000 : 1.0;
+    const k = (this.dbg.includes('snap') || this.reducedMotion) ? 1000 : 1.25;
+    const ks = (this.dbg.includes('snap') || this.reducedMotion) ? 1000 : 1.0;
     this.cam.yaw = damp(this.cam.yaw, yaw, k, dt);
     this.cam.pitch = damp(this.cam.pitch, pitch, k, dt);
     this.cam.dist = damp(this.cam.dist, dist, k, dt);

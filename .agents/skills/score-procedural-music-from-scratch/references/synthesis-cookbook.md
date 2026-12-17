@@ -109,29 +109,42 @@ time = dotted 8th = 3 * STEP (e.g. 0.46875 s at 96 BPM)
 ## Master chain defaults (demo)
 
 ```
-mix → lowshelf(115 Hz, −7.5 dB) → peaking(850 Hz, Q .75, +2.4 dB) → peaking(3200 Hz, Q .8, +4.5 dB)
-    → highshelf(6800 Hz, +5.5 dB) → DynamicsCompressor(threshold −18, knee 18, ratio 2.8, attack 0.014, release 0.24)
-    → masterGain(0.68) → WaveShaper(tanh soft-knee, oversample 2x) → outGain(0.86) → offlineFade(1) → Analyser(fftSize 1024) → destination
+music mix → HPF(30 Hz) → lowshelf(115 Hz, −10 dB) → peaking(320 Hz, Q .9, −2.5 dB) → peaking(900 Hz, Q .75, +1.5 dB)
+    → peaking(2800 Hz, Q .8, +3.5 dB) → highshelf(5200 Hz, +5 dB) → preGlue ─┐
+voice chain (own HPF/EQ/comp, reverb + delay returns) ────────────────────────┼→ preGlue
+SFX dry + UI bus ─────────────────────────────────────────────────────────────┘
+preGlue → DynamicsCompressor(threshold −14, knee 16, ratio 2.0, attack 0.028, release 0.22)
+    → masterGain(0.88) → WaveShaper(soft-knee, oversample 2x) → outGain(0.86) → offlineFade(1) → Analyser(fftSize 1024) → destination
 ```
 Notes:
-- Put the Analyser **after** final output gain (post-master) so `getLevels()` reflects what the user hears;
-  when muted (gain 0), levels naturally go to zero.
-- Start from `masterGain ≈ 0.68`, limiter ceiling `outGain ≈ 0.86`; verify peaks/LUFS and adjust master gain only.
+- Put the Analyser **after** final output gain (post-master) so `getLevels()` reflects what the user hears.
+- **Voice and SFX enter at `preGlue`, after the music EQ** — otherwise the music high-shelf boosts the Oracle's
+  fricatives and the music low-shelf thins her body. Keep the music EQ on the music bus only.
+- Do the balancing at the instrument level before touching this EQ: cut kick/sub/bass and pad low-mids, lift
+  upper instruments (hats/plucks/leads/bells/choir) and pad cutoffs.
 - Soft limiter curve: `y = tanh(drive * x) / tanh(drive)` with `drive ≈ 0.55–0.65` over x ∈ [−1, 1]; oversample.
-- The master EQ is a *balance* tool; if one band is still off by >10 percentage points, fix the instrument
-  levels/patterns rather than piling on EQ.
+- `renderOfflineSfx({kind:'surge'|'transition'|'hover'|'click'})` renders the production SFX graph offline for
+  level/no-clipping checks.
 
 ## Voice chain (current project)
 
 ```
-voiceInput(×1.25) → HP 85 Hz → peaking 2800 Hz (+3.2 dB, Q .85) → highshelf 5200 Hz (+2.2 dB)
-  → DynamicsCompressor(threshold −16, knee 16, ratio 2.0, attack 8 ms, release 0.18 s)
-  → voiceDry(1.18) → mix
-  → reverb send 0.24 → vocal convolver (3.9 s, decay 3.1) → HP 140 / LP 6200 → return 0.72 → mix
-  → delay send 0.085 → ping-pong (4 * STEP, feedback 0.24, LP 2600) → return 0.5 → mix
+voiceInput(×2.1) → HP 115 Hz → lowshelf 190 Hz (+2.5 dB) → peaking 2600 Hz (+1.5 dB, Q .85)
+  → DynamicsCompressor(threshold −22, knee 16, ratio 2.8, attack 4 ms, release 0.14 s)
+  → voiceDry(1.25) → preGlue
+  → reverb send 0.24 → vocal convolver (3.9 s, decay 3.1) → HP 140 / LP 6200 → return 0.72 → preGlue
+  → delay send 0.085 → ping-pong (4 * STEP, feedback 0.24, LP 2600) → return 0.5 → preGlue
 ```
-Music ducking during speech: set music bus gain 1 → 0.50 over 0.22 s starting 0.1 s before the line, hold through
-`duration + 0.08`, recover over 0.54 s. SFX bypasses the duck.
+- **Glottal source:** saw 0.80 + mellow triangle 0.50 (same pitch) + detuned saw halo 0.15 (+7 cents) + sub saw
+  0.05 (×0.5). Pure saw through Q≈10 bandpasses sounds like a buzzy vocoder; the triangle body softens it.
+- **Formants:** four parallel bandpasses, Q ≈ 5.6 / 6.8 / 8.2 / 7.5, gains 1.0 / 0.90 / 0.52 / 0.22, F4 ≈ 3500 Hz
+  tracking F3. Shaped noise path: bandpass → **lowpass 4.8 kHz** → low gain, so dry energy above 2.5 kHz stays
+  ≤ ~20–25%. Use slow `setTargetAtTime` constants (0.02–0.07 s) for legato vowels and soft bursts.
+- **Ducking:** set `musicDuck` gain 1 → 0.48 (0.45 in Eternity) over 0.22 s starting 0.1 s before the line, hold
+  through `duration + 0.08`, recover over 0.54 s. SFX bypasses the duck. Measure **actual output** duck with a
+  duck-only render (glue compression recovers some gain → ~−6 dB, not −6.4 dB).
+- Music-only beds in this project measure centroids 904–1523 Hz, bass+sub 14–30%, bass−treble RMS gap 1.6–8.8 dB;
+  voice vs ducked bed is about +8…+15 dB broadband and ≥ +9.6 dB in 250–4500 Hz.
 
 ## Formant speech notes (read before shipping claims)
 

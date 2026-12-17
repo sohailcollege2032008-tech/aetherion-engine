@@ -1,0 +1,252 @@
+{
+ "git": {
+  "head": "5070a85028d8195665011864374ba2526eeea8a9",
+  "head_short": "5070a85",
+  "branch": "feat/aetherion-engine",
+  "origin_branch": "5070a85028d8195665011864374ba2526eeea8a9\trefs/heads/feat/aetherion-engine",
+  "status": "## feat/aetherion-engine...origin/feat/aetherion-engine\n M .gitignore\n?? review/audio-round2/\n?? review/technical-round2/\n?? review/visual-round2/\n?? review/visual/capture.log\n?? review/visual/probe.log\n?? verify/__pycache__/",
+  "upstream": "origin/feat/aetherion-engine",
+  "ahead_behind": "0\t0",
+  "tracked_count": 89,
+  "head_time": "2026-12-17T08:29:16+08:00"
+ },
+ "manifests_present": {
+  "package.json": false,
+  "package-lock.json": false,
+  "yarn.lock": false,
+  "pnpm-lock.yaml": false,
+  "bun.lockb": false,
+  "node_modules": false,
+  "vendor": false,
+  "bower.json": false,
+  "deno.json": false,
+  "importmap.json": false
+ },
+ "counts": {
+  "gl_programs_in_main": 14,
+  "shader_exports": 24,
+  "shader_export_names": [
+   "NOISE",
+   "FS_VS",
+   "BG_FS",
+   "CORE_VS",
+   "CORE_FS",
+   "RING_VS",
+   "RING_FS",
+   "SHARD_VS",
+   "SHARD_FS",
+   "TICK_VS",
+   "TICK_FS",
+   "HALO_VS",
+   "HALO_FS",
+   "SHOCK_FS",
+   "POINTS_VS",
+   "POINTS_FS",
+   "STARS_VS",
+   "STARS_FS",
+   "STREAK_VS",
+   "STREAK_FS",
+   "BRIGHT_FS",
+   "DOWNSAMPLE_FS",
+   "BLUR_FS",
+   "COMPOSITE_FS"
+  ],
+  "acts_defined": 5,
+  "voice_specs": 5,
+  "voice_targets": [
+   "4.30",
+   "3.65",
+   "4.15",
+   "4.70",
+   "5.05"
+  ],
+  "voice_lines_static": [
+   "Before the first light, there was the engine.",
+   "We gave it a heart of fire.",
+   "Every orbit bends the shape of time.",
+   "Step closer. The horizon is listening.",
+   "Made of nothing. Built to be remembered."
+  ],
+  "VOICE_DUCK": "VOICE_DUCK = 0.50",
+  "DEFAULT_VOICE_START": "DEFAULT_VOICE_START = 2.4",
+  "disk_seed_call": [
+   "6800, 0xa37e"
+  ],
+  "dust_seed_call": [
+   "620, 0xd057"
+  ],
+  "star_seed_call": [
+   "1900, 0x57a2"
+  ],
+  "streak_seed_call": [
+   "300, 0x57ea"
+  ],
+  "shard_seed_call": [
+   "150, 0x5a4d"
+  ],
+  "tick_seed_call": [
+   "108, 0x71c4"
+  ],
+  "ring_count": 5
+ },
+ "imports_all_relative_local": true,
+ "js_imports": [
+  {
+   "file": "js/geometry.js",
+   "specifier": "./math.js"
+  },
+  {
+   "file": "js/main.js",
+   "specifier": "./math.js"
+  },
+  {
+   "file": "js/main.js",
+   "specifier": "./gl.js"
+  },
+  {
+   "file": "js/main.js",
+   "specifier": "./geometry.js"
+  },
+  {
+   "file": "js/main.js",
+   "specifier": "./shaders.js"
+  },
+  {
+   "file": "js/main.js",
+   "specifier": "./acts.js"
+  },
+  {
+   "file": "js/main.js",
+   "specifier": "./audio.js"
+  }
+ ],
+ "reports": {
+  "functional": {
+   "generated_at": "2026-12-17 08:26:08",
+   "passed": 70,
+   "total": 70,
+   "all_passed": true,
+   "failed_keys": []
+  },
+  "live": {
+   "generated_at": "2026-12-17T00:27:33+00:00",
+   "passed": 29,
+   "total": 29,
+   "all_passed": true,
+   "failed_keys": []
+  },
+  "audio": {
+   "generated_at": "2026-12-17 07:50:39",
+   "passed": 33,
+   "total": 33,
+   "all_passed": true,
+   "failed_keys": [],
+   "voice_lines": [
+    {
+     "act": 0,
+     "start": 2.4,
+     "duration": 4.3,
+     "text": "Before the first light, there was the engine."
+    },
+    {
+     "act": 1,
+     "start": 2.4,
+     "duration": 3.65,
+     "text": "We gave it a heart of fire."
+    },
+    {
+     "act": 2,
+     "start": 2.4,
+     "duration": 4.15,
+     "text": "Every orbit bends the shape of time."
+    },
+    {
+     "act": 3,
+     "start": 2.4,
+     "duration": 4.7,
+     "text": "Step closer. The horizon is listening."
+    },
+    {
+     "act": 4,
+     "start": 2.4,
+     "duration": 5.05,
+     "text": "Made of nothing. Built to be remembered."
+    }
+   ],
+   "voice_stems_durations": {
+    "0": 6.1,
+    "1": 5.45,
+    "2": 5.95,
+    "3": 6.5,
+    "4": 6.85,
+    "2_dry": 5.75
+   }
+  }
+ },
+ "readme_claims": {
+  "mentions_70_of_70": true,
+  "mentions_33_of_33": true,
+  "mentions_29_of_29": true,
+  "mentions_word_for_word": true,
+  "mentions_no_word_for_word_claim": true,
+  "says_floor_no_info_below_8_5_phone_9_5_desktop": true,
+  "says_five_oracle_stems_4_3_to_5_1": true,
+  "says_default_high_or_soft_software": true,
+  "says_no_CSP_disclosed": true
+ },
+ "review_dirs_present": {
+  "technical": true,
+  "visual": true,
+  "audio": true,
+  "visual-round2": true,
+  "audio-round2": true,
+  "technical-round2": true
+ },
+ "security_header_presence": {
+  "strict-transport-security": true,
+  "x-content-type-options": true,
+  "referrer-policy": true,
+  "permissions-policy": true,
+  "cache-control": true,
+  "content-security-policy": false,
+  "x-frame-options": false,
+  "cross-origin-opener-policy": false,
+  "server": false
+ },
+ "gzip": {
+  "status": 200,
+  "content_encoding": "gzip",
+  "compressed_bytes": 17919,
+  "vary": "Accept-Encoding"
+ },
+ "secret_pattern_hits_tracked": []
+}
+
+SCAN SUMMARY:
+ remote_url_any: 4 [('index.html', 12, 'https://aetherion.sohail-remote.top/'), ('index.html', 13, 'https://aetherion.sohail-remote.top/og-cover.jpg'), ('index.html', 20, 'https://aetherion.sohail-remote.top/og-cover.jpg'), ('favicon.svg', 1, 'http://www.w3.org/2000/svg')]
+ fetch: 0 []
+ xhr: 0 []
+ websocket: 0 []
+ eventsource: 0 []
+ sendbeacon: 0 []
+ importscripts: 0 []
+ new_worker: 0 []
+ dynamic_import: 1 [('js/main.js', 36, 'import(')]
+ script_src_external: 0 []
+ link_href_external: 0 []
+ threejs_ref: 2 [('index.html', 255, 'three'), ('index.html', 291, 'Three')]
+ speechSynthesis: 0 []
+ eval_or_newfunc: 0 []
+ innerHTML: 1 [('js/main.js', 272, 'innerHTML')]
+ data_uri: 0 []
+ audio_element: 0 []
+ decodeAudioData: 0 []
+ audioworklet: 0 []
+ base64_calls: 0 []
+ url_func_css: 1 [('favicon.svg', 12, 'url(')]
+ font_face: 0 []
+ img_tag: 0 []
+ localStorage: 0 []
+ external_font_import: 0 []
+
+LIVE FILES all match: True count 11

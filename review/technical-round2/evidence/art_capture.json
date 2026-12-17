@@ -1,0 +1,122 @@
+{
+  "shots": {
+    "intro": {
+      "path": "shots/art-high-intro.png"
+    },
+    "01-genesis": {
+      "path": "shots/art-high-01-genesis.png",
+      "info": {
+        "act": 0,
+        "title": "Genesis",
+        "frames": 16,
+        "ui": [
+          "visible",
+          1
+        ],
+        "heroOp": 1,
+        "heroTransform": "matrix(1, 0, 0, 1, 0, 0)",
+        "moodCoreB": [
+          0.42,
+          0.61,
+          1
+        ],
+        "moodKeys": 0
+      }
+    },
+    "02-awakening": {
+      "path": "shots/art-high-02-awakening.png",
+      "info": {
+        "act": 1,
+        "title": "Awakening",
+        "frames": 22,
+        "ui": [
+          "visible",
+          1
+        ],
+        "heroOp": 1,
+        "heroTransform": "matrix(1, 0, 0, 1, 0, 0)",
+        "moodCoreB": [
+          1,
+          0.78,
+          0.37
+        ],
+        "moodKeys": 0
+      }
+    },
+    "03-orbit": {
+      "path": "shots/art-high-03-orbit.png",
+      "info": {
+        "act": 2,
+        "title": "Orbit",
+        "frames": 28,
+        "ui": [
+          "visible",
+          1
+        ],
+        "heroOp": 1,
+        "heroTransform": "matrix(1, 0, 0, 1, 0, 0)",
+        "moodCoreB": [
+          1,
+          0.55,
+          0.17
+        ],
+        "moodKeys": 0
+      }
+    },
+    "04-rift": {
+      "path": "shots/art-high-04-rift.png",
+      "info": {
+        "act": 3,
+        "title": "Rift",
+        "frames": 35,
+        "ui": [
+          "visible",
+          1
+        ],
+        "heroOp": 1,
+        "heroTransform": "matrix(1, 0, 0, 1, 0, 0)",
+        "moodCoreB": [
+          1,
+          0.29,
+          0.18
+        ],
+        "moodKeys": 1
+      }
+    },
+    "05-eternity": {
+      "path": "shots/art-high-05-eternity.png",
+      "info": {
+        "act": 4,
+        "title": "Eternity",
+        "frames": 42,
+        "ui": [
+          "visible",
+          1
+        ],
+        "heroOp": 1,
+        "heroTransform": "matrix(1, 0, 0, 1, 0, 0)",
+        "moodCoreB": [
+          1,
+          0.71,
+          0.23
+        ],
+        "moodKeys": 0
+      }
+    }
+  },
+  "boot_s": 11.07,
+  "state": {
+    "ready": true,
+    "f": 4,
+    "q": "high",
+    "sw": true,
+    "rs": 1,
+    "scene": [
+      1440,
+      900
+    ]
+  },
+  "post_fps": 0.8,
+  "console": [],
+  "page_errors": []
+}

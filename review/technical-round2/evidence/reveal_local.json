@@ -1,0 +1,771 @@
+{
+  "label": "local-1280x720-low",
+  "vp": {
+    "width": 1280,
+    "height": 720
+  },
+  "boot_s": 8.73,
+  "intro_fps": 0.67,
+  "after_enter": [
+    {
+      "el": 16.33,
+      "frames": 9,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 0.52
+    },
+    {
+      "el": 16.87,
+      "frames": 9,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 1.06
+    },
+    {
+      "el": 17.39,
+      "frames": 10,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 1.58
+    },
+    {
+      "el": 17.9,
+      "frames": 10,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 2.09
+    },
+    {
+      "el": 18.42,
+      "frames": 10,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 2.61
+    },
+    {
+      "el": 18.94,
+      "frames": 11,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 3.12
+    },
+    {
+      "el": 19.45,
+      "frames": 11,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 3.64
+    },
+    {
+      "el": 19.98,
+      "frames": 11,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 4.16
+    },
+    {
+      "el": 20.49,
+      "frames": 11,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 4.68
+    },
+    {
+      "el": 21.02,
+      "frames": 11,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 5.21
+    },
+    {
+      "el": 21.53,
+      "frames": 11,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 5.72
+    },
+    {
+      "el": 22.06,
+      "frames": 11,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 6.26
+    },
+    {
+      "el": 22.58,
+      "frames": 11,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 6.77
+    },
+    {
+      "el": 23.1,
+      "frames": 11,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 7.28
+    },
+    {
+      "el": 23.63,
+      "frames": 13,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 7.82
+    },
+    {
+      "el": 24.16,
+      "frames": 14,
+      "act": 0,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 8.39
+    }
+  ],
+  "act0_fps": 0.33,
+  "act2_fps": 0.66,
+  "hide_until_pill_visible_s": 7.62,
+  "hide_samples": [
+    {
+      "el": 32.75,
+      "frames": 18,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 0.3
+    },
+    {
+      "el": 33.02,
+      "frames": 18,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 0.56
+    },
+    {
+      "el": 33.28,
+      "frames": 18,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 0.83
+    },
+    {
+      "el": 34.84,
+      "frames": 19,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 2.39
+    },
+    {
+      "el": 35.12,
+      "frames": 20,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 2.68
+    },
+    {
+      "el": 35.39,
+      "frames": 20,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 2.93
+    },
+    {
+      "el": 35.65,
+      "frames": 20,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 3.19
+    },
+    {
+      "el": 35.91,
+      "frames": 20,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 3.46
+    },
+    {
+      "el": 36.2,
+      "frames": 20,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 3.75
+    },
+    {
+      "el": 36.47,
+      "frames": 20,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 4.02
+    },
+    {
+      "el": 36.77,
+      "frames": 21,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 4.31
+    },
+    {
+      "el": 37.03,
+      "frames": 21,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 4.58
+    },
+    {
+      "el": 37.29,
+      "frames": 21,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 4.84
+    },
+    {
+      "el": 37.57,
+      "frames": 21,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 5.11
+    },
+    {
+      "el": 37.83,
+      "frames": 21,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 5.38
+    },
+    {
+      "el": 38.12,
+      "frames": 21,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 5.7
+    },
+    {
+      "el": 38.42,
+      "frames": 22,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 5.98
+    },
+    {
+      "el": 38.7,
+      "frames": 22,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 6.24
+    },
+    {
+      "el": 38.96,
+      "frames": 22,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 6.5
+    },
+    {
+      "el": 39.25,
+      "frames": 22,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 6.81
+    },
+    {
+      "el": 39.54,
+      "frames": 22,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 7.08
+    },
+    {
+      "el": 39.81,
+      "frames": 22,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        0
+      ],
+      "active": "BODY",
+      "wall": 7.35
+    },
+    {
+      "el": 40.07,
+      "frames": 23,
+      "act": 2,
+      "uiHidden": true,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "visible",
+        1
+      ],
+      "active": "BODY",
+      "wall": 7.62
+    }
+  ],
+  "reveal_click_until_ui_visible_s": 3.59,
+  "back_samples": [
+    {
+      "el": 44.68,
+      "frames": 25,
+      "act": 2,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        1
+      ],
+      "active": "BODY",
+      "wall": 0.36
+    },
+    {
+      "el": 44.95,
+      "frames": 25,
+      "act": 2,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        1
+      ],
+      "active": "BODY",
+      "wall": 0.64
+    },
+    {
+      "el": 45.34,
+      "frames": 25,
+      "act": 2,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        1
+      ],
+      "active": "BODY",
+      "wall": 1.03
+    },
+    {
+      "el": 45.62,
+      "frames": 25,
+      "act": 2,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        1
+      ],
+      "active": "BODY",
+      "wall": 1.31
+    },
+    {
+      "el": 45.9,
+      "frames": 25,
+      "act": 2,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        1
+      ],
+      "active": "BODY",
+      "wall": 1.58
+    },
+    {
+      "el": 46.17,
+      "frames": 25,
+      "act": 2,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        1
+      ],
+      "active": "BODY",
+      "wall": 1.86
+    },
+    {
+      "el": 47.64,
+      "frames": 26,
+      "act": 2,
+      "uiHidden": false,
+      "ui": [
+        "hidden",
+        0
+      ],
+      "reveal": [
+        "hidden",
+        1
+      ],
+      "active": "BODY",
+      "wall": 3.32
+    },
+    {
+      "el": 47.91,
+      "frames": 27,
+      "act": 2,
+      "uiHidden": false,
+      "ui": [
+        "visible",
+        1
+      ],
+      "reveal": [
+        "hidden",
+        0
+      ],
+      "active": "BODY",
+      "wall": 3.59
+    }
+  ]
+}

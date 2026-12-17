@@ -83,10 +83,13 @@ def main():
     # headers from a HEAD of the root
     rc, rawhead, _ = curl(ORIGIN + "/", ["-I"])
     status, headers = parse_headers(rawhead)
-    for h in ("x-content-type-options", "referrer-policy", "permissions-policy", "cache-control", "strict-transport-security"):
+    for h in ("x-content-type-options", "referrer-policy", "permissions-policy", "cache-control", "strict-transport-security", "content-security-policy", "x-frame-options"):
         checks[f"security_header:{h}"] = headers.get(h, "") != ""
+    csp = headers.get("content-security-policy", "")
+    checks["csp_strict_self_only"] = ("default-src 'self'" in csp and "script-src 'self'" in csp and "object-src 'none'" in csp and "frame-ancestors 'none'" in csp and "'unsafe-eval'" not in csp and "'unsafe-inline'" not in csp)
+    checks["x_frame_options_deny"] = headers.get("x-frame-options", "").upper() == "DENY"
     checks["http2"] = "HTTP/2" in status or "HTTP/2" in rawhead
-    notes["headers_root"] = {k: headers.get(k) for k in ("cache-control", "content-type", "x-content-type-options", "referrer-policy", "permissions-policy", "strict-transport-security")}
+    notes["headers_root"] = {k: headers.get(k) for k in ("cache-control", "content-type", "x-content-type-options", "x-frame-options", "referrer-policy", "permissions-policy", "strict-transport-security", "content-security-policy")}
     # server header should be stripped
     checks["server_header_stripped"] = "server" not in headers
     # compression: request gzip for CSS
@@ -112,7 +115,9 @@ def main():
         browser = p.chromium.launch(executable_path=CHROME, headless=True, args=[
             "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
             "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required", "--disable-dev-shm-usage"])
-        pg = browser.new_page(viewport={"width": 1280, "height": 720})
+        # Test-only CSP bypass: Playwright's wait_for_function evaluates a string predicate with eval,
+        # which the strict page CSP correctly blocks. The app itself needs no unsafe-eval/unsafe-inline.
+        pg = browser.new_page(viewport={"width": 1280, "height": 720}, bypass_csp=True)
         pg.on("console", lambda m: console.append({"type": m.type, "text": m.text}) if m.type in ("error", "warning") else None)
         pg.on("pageerror", lambda e: pageerrors.append(str(e)))
         pg.on("request", lambda r: reqs.append(r.url))
@@ -148,6 +153,44 @@ def main():
         checks["live_no_console_errors"] = len([c for c in console if c["type"] == "error"]) == 0
         checks["live_no_page_errors"] = len(pageerrors) == 0
         notes["live_console"] = console[:5]
+        pg.close()
+
+        # ---- 3b. strict-CSP compatibility: a normal page context with NO CSP bypass, polled via page.evaluate only ----
+        csp_console, csp_errors = [], []
+        cp = browser.new_page(viewport={"width": 1280, "height": 720})
+        cp.on("console", lambda m: csp_console.append({"type": m.type, "text": m.text}) if m.type == "error" else None)
+        cp.on("pageerror", lambda e: csp_errors.append(str(e)))
+        cp.goto(ORIGIN + "/?quality=low&adaptive=0", wait_until="load", timeout=120000)
+        ready_ok = False
+        for _ in range(80):
+            try:
+                if cp.evaluate("() => document.body.classList.contains('is-ready')"):
+                    ready_ok = True; break
+            except Exception:
+                pass
+            time.sleep(0.5)
+        cp.click("#enterBtn")
+        entered = False
+        for _ in range(60):
+            try:
+                st = cp.evaluate("() => ({entered: document.body.classList.contains('is-entered'), ctx: window.__AETHERION__ && window.__AETHERION__.audio && window.__AETHERION__.audio._ctx ? window.__AETHERION__.audio._ctx.state : 'none'})")
+                if st["entered"] and st["ctx"] == "running":
+                    entered = True; break
+            except Exception:
+                pass
+            time.sleep(0.5)
+        cp.keyboard.press("3")
+        orbit = False
+        for _ in range(40):
+            try:
+                if cp.evaluate("() => window.__AETHERION__ && window.__AETHERION__.actIndex === 2"):
+                    orbit = True; break
+            except Exception:
+                pass
+            time.sleep(0.4)
+        notes["csp_strict_probe"] = {"ready": ready_ok, "entered_audio_running": entered, "orbit_after_key": orbit, "console_errors": csp_console[:3], "page_errors": csp_errors[:3]}
+        checks["csp_strict_page_boots_enters_switches"] = ready_ok and entered and orbit
+        checks["csp_strict_page_console_clean"] = len(csp_console) == 0 and len(csp_errors) == 0
         browser.close()
     # ---- 4. third-party fetcher reachability (best effort)
     try:

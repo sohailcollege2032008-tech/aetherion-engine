@@ -374,15 +374,21 @@ void main(){
   // --- saturated plasma body over deep glass ---------------------------------------
   vec3 deepGlass = uCoreA * 0.78 + vec3(0.003, 0.004, 0.012);
   float coldMix = uCoreCold * 0.86;
-  vec3 plasma = mix(uCoreB, vec3(1.0, 0.33, 0.05), 0.46 * (1.0 - coldMix) * (1.0 - 0.45 * uCoreBands));
+  vec3 plasma = mix(uCoreB, vec3(1.0, 0.31, 0.04), 0.48 * (1.0 - coldMix));
   float bodyHeat = smoothstep(0.53, 0.82, heat);
-  vec3 col = mix(deepGlass, plasma, bodyHeat * (0.62 + 0.16 * clamp(uCoreEnergy, 0.0, 1.6)));
+  vec3 col = mix(deepGlass, plasma, bodyHeat * (0.68 + 0.16 * clamp(uCoreEnergy, 0.0, 1.6)));
   // slow cool swirl layer for contrast against the warm plasma
   col = mix(col, mix(plasma, uCoreC, 0.52), bandA * 0.30 * (1.0 - 0.45 * uCoreLaminar));
   // V · Eternity laminar pour replaces turbulence with smooth flowing light
-  col = mix(col, mix(plasma, uCoreC, 0.24) * (0.70 + 0.30 * lam), uCoreLaminar * 0.46);
-  // III · Orbit orbital belts
-  col += belt * mix(uCoreB, uCoreC, 0.24) * (0.64 + 0.16 * heat);
+  col = mix(col, mix(plasma, vec3(1.0, 0.30, 0.03), 0.34) * (0.52 + 0.28 * lam), uCoreLaminar * 0.30);
+  // III · Orbit orbital belts: saturated molten crests over deep cool magnetic grooves
+  float beltCrest = smoothstep(0.90, 0.995, beltWave) * uCoreBands;
+  float beltTrough = (1.0 - smoothstep(0.20, 0.58, beltWave)) * uCoreBands;
+  col *= 1.0 - 0.34 * beltTrough;
+  col += belt * mix(uCoreB, vec3(1.0, 0.43, 0.06), 0.62) * (0.56 + 0.18 * heat);
+  col += beltCrest * mix(uCoreB, vec3(1.0, 0.72, 0.28), 0.55) * (0.42 + 0.18 * uPulse);
+  float beltCyan = smoothstep(0.955, 0.997, 0.5 + 0.5 * sin(lat * 29.0 - 1.4 * sin(t * 1.25 + atan(p.x, p.z) * 2.0) + 0.9)) * uCoreBands;
+  col += uCoreC * beltCyan * (0.34 + 0.12 * uPulse);
   // I · Genesis cold pearl tint
   col = mix(col, col * vec3(0.72, 0.90, 1.15), uCoreCold * 0.55);
   // IV · Rift dark canyon around the split
@@ -390,37 +396,82 @@ void main(){
 
   // incandescent filaments: saturated light, not white noise
   vec3 hotVein = mix(uCoreB, vec3(1.0, 0.33, 0.05), 0.45 * (1.0 - coldMix));
-  float filAmt = 0.74 * (1.0 - 0.50 * uCoreLaminar) * (1.0 - 0.30 * uCoreCold);
+  float filAmt = 0.76 * (1.0 - 0.22 * uCoreLaminar) * (1.0 - 0.30 * uCoreCold);
   col += hotVein * (filament * 1.25 + fine * 0.50) * filAmt * (0.95 + 0.30 * uPulse + 0.42 * uSurge);
   col += uCoreC * (filament * 0.30 + fine * 0.10) * (0.65 + 0.25 * uCoreBands);
   // V · Eternity laminar light lines + jet quadrant
-  col += mix(uCoreB, vec3(1.0, 0.86, 0.58), 0.42) * lam * uCoreLaminar * (0.60 + 0.20 * uPulse);
+  col += mix(uCoreB, vec3(1.0, 0.82, 0.48), 0.42) * lam * uCoreLaminar * (0.42 + 0.16 * uPulse);
+  float lamGold = smoothstep(0.80, 0.99, 0.5 + 0.5 * sin(dot(p, vec3(5.0, -2.2, 2.0)) + uTime * 0.75 + n2 * 3.0));
+  col += mix(uCoreB, vec3(1.0, 0.90, 0.72), 0.35) * lamGold * uCoreLaminar * (0.26 + 0.12 * uPulse);
   float lamCyan = smoothstep(0.84, 0.995, 0.5 + 0.5 * sin(dot(p, vec3(7.2, 1.6, 3.3)) - uTime * 1.05 + n1 * 2.8));
-  col += uCoreC * lamCyan * uCoreLaminar * (0.42 + 0.14 * uPulse);
-  col += mix(uCoreB, vec3(1.0, 0.88, 0.62), 0.35) * jet * (0.62 + 0.18 * uPulse);
+  col += uCoreC * lamCyan * uCoreLaminar * (0.28 + 0.12 * uPulse);
+  col += mix(uCoreB, vec3(1.0, 0.88, 0.62), 0.35) * jet * (0.38 + 0.14 * uPulse);
   // IV · Rift glowing fissures
   vec3 fissureCol = mix(uCoreC, vec3(1.0, 0.92, 0.86), 0.38);
   col += mix(uCoreB, fissureCol, 0.55) * fiss * 1.15 * (0.8 + 0.3 * uPulse + 0.35 * uSurge);
   col += fissureCol * fissCore * 1.45;
   col += mix(uCoreB, uCoreC, 0.5) * fiss2 * 0.34;
 
+  // Eternity's ordered flow is calmer/darker overall so the amber body stays saturated
+  col *= 1.0 - 0.18 * uCoreLaminar;
+
+  // V · Eternity dedicated shading: a molten gold plasma dynamo — turbulent amber cells
+  // threaded by ordered spiral streams pouring into a compact white-hot eye.
+  if(uCoreLaminar > 0.60){
+    vec3 eDeep  = vec3(0.060, 0.012, 0.012) + uCoreA * 0.55;
+    vec3 eAmber = vec3(1.00, 0.35, 0.030);
+    vec3 eGold  = vec3(1.00, 0.66, 0.22);
+    vec3 eWhite = vec3(1.00, 0.90, 0.72);
+    vec3 vAxis = normalize(vec3(0.10, 0.24, 0.96));
+    vec3 vS = normalize(cross(vAxis, vec3(0.0, 1.0, 0.0)));
+    vec3 vT = cross(vAxis, vS);
+    float cT = clamp(dot(p, vAxis), -1.0, 1.0);
+    float theta = acos(cT);
+    float phi = atan(dot(p, vS), dot(p, vT));
+    float eye = exp(-theta * theta * 2.1);
+    float wobble = n1 * 2.2 + n2 * 1.2;
+    // turbulent amber/gold cells (same plasma family as Awakening & Rift, deeper and hotter)
+    float h1 = smoothstep(0.44, 0.86, heat);
+    float h2 = smoothstep(0.70, 0.96, heat);
+    vec3 colE = mix(eDeep, eAmber * 0.86, h1 * 0.90);
+    colE = mix(colE, eGold, h2 * 0.50);
+    // ordered spiral streams: three primary arms + two finer counter-winding arms
+    float armA = 0.5 + 0.5 * sin(3.0 * phi + 6.8 * theta - uTime * 0.55 + wobble * 1.8);
+    float armB = 0.5 + 0.5 * sin(6.0 * phi - 11.0 * theta + uTime * 0.42 + wobble * 1.5 + 1.7);
+    float armC = 0.5 + 0.5 * sin(4.0 * phi - 9.0 * theta - uTime * 0.34 + wobble * 2.2 + 0.8);
+    float streamA = smoothstep(0.86, 0.992, armA);
+    float streamB = smoothstep(0.90, 0.996, armB);
+    float streamC = smoothstep(0.92, 0.995, armC);
+    colE += mix(eAmber, eGold, 0.55) * streamA * (0.34 + 0.32 * eye);
+    colE += eGold * streamB * (0.20 + 0.22 * eye);
+    colE += eWhite * streamA * streamB * (0.20 + 0.50 * eye);
+    colE += uCoreC * streamC * (0.34 + 0.14 * eye + 0.10 * uPulse);
+    // narrow thermal veins
+    vec3 hotVein = mix(uCoreB, vec3(1.0, 0.36, 0.06), 0.45);
+    colE += hotVein * (filament * 0.90 + fine * 0.34) * (0.80 + 0.25 * uPulse);
+    colE += eGold * eye * 0.46;
+    col = mix(col, colE, uCoreLaminar);
+  }
+
   // --- radial thermal ramp: compact white-hot heart → saturated body → dark rim ------
   float radialPos = sqrt(max(0.0, 1.0 - ndv * ndv));
-  float hotEdge = 0.30 + 0.15 * uCoreFlare + 0.04 * uCoreLaminar - 0.08 * uCoreCold;
+  float hotEdge = 0.28 + 0.14 * uCoreFlare - 0.045 * uCoreLaminar - 0.08 * uCoreCold;
   float wobHeat = (heat - 0.5) * 0.14 + 0.035 * sin(t * 2.0 + n1 * 4.5);
   float hotCenter = 1.0 - smoothstep(0.01, max(0.17, hotEdge), radialPos + wobHeat);
   // broad warm thermal gradient around the heart (saturated amber, not white)
   float thermal = exp(-radialPos * radialPos * 3.6);
-  col += plasma * thermal * (0.20 + 0.10 * uCoreFlare + 0.06 * uCoreLaminar);
-  float coreMask = pow(hotCenter, 1.35) * (0.40 + 0.26 * uCoreFlare + 0.04 * uCoreLaminar - 0.12 * uCoreCold);
-  vec3 coreCol = mix(uCoreB, vec3(1.0, 0.94, 0.82), 0.52);
+  col += plasma * thermal * (0.20 + 0.10 * uCoreFlare + 0.06 * uCoreLaminar - 0.10 * uCoreLaminar);
+  float coreMaskW = mix(0.34 + 0.24 * uCoreFlare - 0.10 * uCoreCold, 0.30, uCoreLaminar);
+  float coreMask = pow(hotCenter, 1.35) * coreMaskW;
+  vec3 coreCol = mix(mix(uCoreB, vec3(1.0, 0.94, 0.82), 0.52), vec3(1.0, 0.81, 0.46), 0.55 * uCoreLaminar);
   col += coreCol * coreMask * (1.05 + 0.26 * uPulse + 0.32 * uSurge);
-  float heart = pow(hotCenter, 2.6) * (0.26 + 0.28 * uCoreFlare + 0.05 * uCoreLaminar - 0.10 * uCoreCold);
+  float heartW = mix(0.22 + 0.26 * uCoreFlare - 0.08 * uCoreCold, 0.50, uCoreLaminar);
+  float heart = pow(hotCenter, 2.6) * heartW;
   col += vec3(1.0, 0.96, 0.90) * heart * (1.0 + 0.20 * uPulse);
   col += uCoreB * pow(hotCenter, 1.5) * uCoreFlare * 0.20;
 
   // limb darkening + thin-film iridescent rim
-  col *= 0.44 + 0.60 * pow(ndv, 0.78);
+  col *= mix(0.44 + 0.60 * pow(ndv, 0.78), 0.30 + 0.74 * pow(ndv, 0.86), uCoreLaminar);
   float fres = pow(1.0 - ndv, 3.2);
   vec3 film = 0.5 + 0.5 * cos(6.28318 * (fres * 1.55 + vec3(0.0, 0.33, 0.67) + t * 0.85));
   col += mix(uCoreC, film, 0.38) * fres * (0.72 + 0.40 * uPulse + 0.30 * uSurge) * (1.15 - 0.25 * uCoreCold);

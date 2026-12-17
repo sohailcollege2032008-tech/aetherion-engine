@@ -1,0 +1,5 @@
+== REDUCED MOTION 1440x900 (high, no snap) ==
+  reduced base autoTour= False reducedMotion= True introTitle= {'x': 60.5, 'y': 274.5, 'w': 548, 'h': 98, 'opacity': '1', 'display': 'block', 'visibility': 'visible', 'fontSize': '32px', 'color': 'rgb(245, 240, 230)', 'letterSpacing': 'normal', 'lineHeight': '0px'}
+[shot] desktop-reduced-motion-orbit 15.01s frame=11 fps=95.28 act=2 t=0.5 ui=1 titleOp=1 cap=0 surge=0.28
+  reduced checks {'heroTitleAnim': 'heroTitleIn', 'heroTitleDur': '0.45s', 'ctaBeforeDisplay': 'none', 'autoTour': False}
+DONE total 70.5 s

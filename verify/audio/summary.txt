@@ -1,4 +1,4 @@
-ÆTHERION audio verification — 2026-12-17 07:50:39 — elapsed 248.0 s
+ÆTHERION audio verification — 2026-12-17 10:31:30 — elapsed 965.3 s
 
 VOICE_LINES:
   act 0: start=2.4s dur=4.3s text='Before the first light, there was the engine.'
@@ -9,38 +9,38 @@ VOICE_LINES:
 
 ACTS (14 s stereo 48 kHz WAV, voice-in-mix):
   act              LUFS  truePk  smplPk     RMS  crest  centHz  on/s  sil% clip  bands sub/bass/lowmid/mid/hi-mid/treb/air %
-  0 GENESIS       -14.4    -2.3    -2.3   -17.5   15.2    1434   5.0   0.0    0  18.6/13.8/35.0/12.7/9.2/9.0/1.7
-  1 AWAKENING     -15.0    -2.8    -2.9   -17.5   14.7     891   5.6   0.0    0  8.6/32.7/32.4/14.0/7.5/3.9/0.9
-  2 ORBIT         -13.9    -2.2    -2.4   -16.8   14.4     994   7.5   0.0    0  3.1/41.7/24.1/16.9/8.7/4.5/0.9
-  3 RIFT          -13.3    -1.9    -2.0   -16.5   14.5    1464   7.1   0.0    0  5.6/21.7/35.5/18.8/6.8/10.1/1.5
-  4 ETERNITY      -14.1    -2.5    -2.6   -16.2   13.7     712   5.4   0.0    0  20.4/40.2/17.3/12.4/6.0/2.9/0.7
+  0 GENESIS       -15.1    -2.8    -2.8   -18.8   16.0    1255   4.0   0.0    0  2.1/11.3/34.4/35.5/11.9/4.7/0.1
+  1 AWAKENING     -16.0    -1.9    -2.0   -19.0   17.0     956   3.9   0.0    0  1.8/19.7/44.2/23.1/7.0/3.2/1.0
+  2 ORBIT         -15.0    -1.8    -1.8   -18.3   16.5    1119   6.6   0.0    0  0.7/20.0/34.7/28.9/11.4/3.4/1.0
+  3 RIFT          -14.2    -1.7    -1.9   -17.2   15.3    1007   6.9   0.0    0  2.4/19.1/42.0/24.5/7.2/4.0/0.8
+  4 ETERNITY      -13.6    -1.7    -2.0   -16.8   14.8    1018   4.6   0.0    0  4.6/16.8/32.8/32.4/10.3/2.3/0.7
   lufs/peak targets: -20..-13 LUFS, sample & true peak <= -0.8 dBFS, 0 clipped samples.
   act distinctness (band-profile L1 fraction | centroid Δ Hz | onset-rate Δ/s):
-    0-1: 0.402 | 543 Hz | 0.64
-    0-2: 0.642 | 440 Hz | 2.50
-    0-3: 0.311 | 30 Hz | 2.07
-    0-4: 0.565 | 722 Hz | 0.43
-    1-2: 0.276 | 103 Hz | 1.86
-    1-3: 0.294 | 573 Hz | 1.43
-    1-4: 0.388 | 179 Hz | 0.21
-    2-3: 0.438 | 470 Hz | 0.43
-    2-4: 0.347 | 282 Hz | 2.07
-    3-4: 0.667 | 752 Hz | 1.64
+    0-1: 0.382 | 299 Hz | 0.14
+    0-2: 0.197 | 136 Hz | 2.64
+    0-3: 0.328 | 248 Hz | 2.86
+    0-4: 0.171 | 237 Hz | 0.64
+    1-2: 0.213 | 164 Hz | 2.78
+    1-3: 0.060 | 51 Hz | 3.00
+    1-4: 0.309 | 62 Hz | 0.78
+    2-3: 0.193 | 112 Hz | 0.22
+    2-4: 0.148 | 102 Hz | 2.00
+    3-4: 0.265 | 10 Hz | 2.22
 
 VOICE-ONLY STEMS (line at 0.35 s):
   act     dur activeRMS    peak  f0 med active%    first/last s  centHz  pitch10-90
-  0      6.10     -17.2    -2.8    92.8    100%       0.36/4.78    3602  [87.1, 98.0]
-  1      5.45     -17.3    -3.2    93.3     97%       0.44/4.14    2548  [85.8, 99.6]
-  2      5.95     -17.2    -2.6    93.2    100%       0.34/4.64    2816  [85.7, 99.4]
-  3      6.50     -17.1    -2.5    89.7    100%       0.34/5.18    4090  [83.9, 97.0]
-  4      6.85     -18.0    -3.0    90.8     98%       0.44/5.54    2204  [86.5, 97.1]
+  0      6.10     -16.6    -3.0    92.8    100%       0.36/4.78    1043  [87.4, 97.4]
+  1      5.45     -16.1    -3.5    93.1     97%       0.44/4.14     824  [86.0, 99.6]
+  2      5.95     -16.1    -3.4    92.9    100%       0.34/4.64     880  [85.7, 98.8]
+  3      6.50     -16.6    -3.1    90.6    100%       0.34/5.18    1222  [84.2, 97.8]
+  4      6.85     -16.2    -3.3    90.9     98%       0.44/5.54     667  [86.6, 97.4]
 
 VOICE-IN-MIX (Act 2 full vs no-voice deterministic render):
-  diff_pre_voice_rms_dbfs: -111.97
-  diff_during_speech_rms_dbfs: -16.05
-  diff_onset_above_-52dbfs_s: 2.3
-  voice_mix_midband_envelope_corr: 0.983
-  voice_mix_envelope_best_corr: 0.983
+  diff_pre_voice_rms_dbfs: -49.45
+  diff_during_speech_rms_dbfs: -15.67
+  diff_onset_above_-52dbfs_s: 0.92
+  voice_mix_midband_envelope_corr: 0.985
+  voice_mix_envelope_best_corr: 0.985
   voice_mix_envelope_best_lag_ms: 0
 
 LIVE AUDIOENGINE:
@@ -59,14 +59,57 @@ LIVE AUDIOENGINE:
   PASS  resume_restores_audio
   PASS  dispose_safe
   PASS  live_console_clean
-  act 0: max level 0.240, bass 0.760, mid 0.358, treble 0.268, max bin 203 (n=9)
-  act 1: max level 0.296, bass 0.823, mid 0.483, treble 0.327, max bin 215 (n=10)
-  act 2: max level 0.296, bass 0.807, mid 0.553, treble 0.317, max bin 222 (n=10)
-  act 3: max level 0.307, bass 0.791, mid 0.595, treble 0.331, max bin 212 (n=10)
-  act 4: max level 0.286, bass 0.909, mid 0.552, treble 0.307, max bin 236 (n=10)
+  act 0: max level 0.269, bass 0.778, mid 0.423, treble 0.312, max bin 202 (n=10)
+  act 1: max level 0.277, bass 0.805, mid 0.505, treble 0.307, max bin 207 (n=10)
+  act 2: max level 0.312, bass 0.806, mid 0.539, treble 0.339, max bin 209 (n=10)
+  act 3: max level 0.335, bass 0.820, mid 0.608, treble 0.358, max bin 208 (n=10)
+  act 4: max level 0.301, bass 0.852, mid 0.585, treble 0.328, max bin 214 (n=10)
   console errors: 0; page errors: 0
 
-CHECKS: 33/33 passed
+MUSIC-ONLY BEDS (no Oracle; 14 s):
+  act              LUFS  centHz  A Tr+Air% Tr+Air raw%   >2k%  bass+sub% bass-treb dB  centroid / bands
+  0 GENESIS       -16.9    1522        8.2         6.9   18.3       14.0          1.6  4.3/9.7/25.5/42.2/11.4/6.6/0.3
+  1 AWAKENING     -18.9    1123       12.8         7.0    9.6       29.8          6.8  5.3/24.4/41.2/19.5/2.5/4.9/2.0
+  2 ORBIT         -16.9    1413        9.2         7.2   17.6       29.4          7.1  2.1/27.3/23.0/30.1/10.2/5.3/2.0
+  3 RIFT          -15.3     904        7.5         4.5    7.1       29.2          8.8  5.0/24.2/39.4/24.3/2.6/3.1/1.3
+  4 ETERNITY      -14.3    1295        4.6         4.5   16.3       25.7          7.9  7.4/18.4/14.0/44.0/11.8/3.3/1.1
+
+ORACLE DRY TIMBRE (phoneme window):
+  act 0: centroid 1042 Hz, >2 kHz 15.6%, >2.5 kHz 13.1%, >4.5 kHz 4.7%
+  act 1: centroid 823 Hz, >2 kHz 11.9%, >2.5 kHz 8.7%, >4.5 kHz 2.1%
+  act 2: centroid 866 Hz, >2 kHz 12.8%, >2.5 kHz 10.0%, >4.5 kHz 2.2%
+  act 3: centroid 1219 Hz, >2 kHz 19.1%, >2.5 kHz 16.8%, >4.5 kHz 7.8%
+  act 4: centroid 665 Hz, >2 kHz 8.8%, >2.5 kHz 5.9%, >4.5 kHz 1.4%
+
+DUCK / ORACLE MARGIN:
+  act 0: output duck -6.29 dB | voice vs ducked bed: broadband +12.16 dB, 250-4500 Hz +13.51 dB, 1-4.5 kHz +10.20 dB, 300 ms SNR p10 +7.75 dB
+  act 1: output duck -6.33 dB | voice vs ducked bed: broadband +14.97 dB, 250-4500 Hz +16.34 dB, 1-4.5 kHz +18.16 dB, 300 ms SNR p10 +12.08 dB
+  act 2: output duck -6.13 dB | voice vs ducked bed: broadband +11.68 dB, 250-4500 Hz +13.83 dB, 1-4.5 kHz +12.86 dB, 300 ms SNR p10 +9.88 dB
+  act 3: output duck -5.91 dB | voice vs ducked bed: broadband +8.01 dB, 250-4500 Hz +10.51 dB, 1-4.5 kHz +10.85 dB, 300 ms SNR p10 +3.22 dB
+  act 4: output duck -6.51 dB | voice vs ducked bed: broadband +9.21 dB, 250-4500 Hz +9.61 dB, 1-4.5 kHz +6.66 dB, 300 ms SNR p10 -0.34 dB
+
+LONG-FORM (25 s music-only, bar RMS dBFS):
+  act 0: 25.0 s, bars [-23.55, -21.77, -22.07, -22.02, -21.13, -20.45, -20.83, -20.15, -19.67, -18.94], last4-first4 +2.45 dB
+  act 1: 25.0 s, bars [-26.25, -25.15, -22.26, -22.67, -19.22, -19.35, -19.9, -19.97, -19.03, -19.46], last4-first4 +4.49 dB
+  act 2: 25.0 s, bars [-22.25, -21.73, -20.35, -21.66, -18.22, -20.48, -18.79, -20.88, -18.77, -20.87], last4-first4 +1.67 dB
+  act 3: 25.0 s, bars [-18.11, -18.41, -18.55, -18.4, -17.61, -18.31, -18.52, -18.34, -17.76, -18.42], last4-first4 +0.11 dB
+  act 4: 25.0 s, bars [-19.72, -20.06, -17.59, -18.15, -16.62, -17.89, -16.94, -17.14, -15.93, -16.59], last4-first4 +2.23 dB
+
+SFX:
+  surge_act0         peak  -13.7 dBFS  RMS  -32.8  centroid  1048 Hz  clipped 0
+  surge_act1         peak  -13.7 dBFS  RMS  -32.6  centroid  1005 Hz  clipped 0
+  surge_act2         peak  -13.7 dBFS  RMS  -32.8  centroid  1005 Hz  clipped 0
+  surge_act3         peak  -13.7 dBFS  RMS  -32.7  centroid  1029 Hz  clipped 0
+  surge_act4         peak  -13.7 dBFS  RMS  -32.8  centroid  1045 Hz  clipped 0
+  transition_0_1     peak  -12.1 dBFS  RMS  -28.5  centroid   617 Hz  clipped 0
+  transition_1_2     peak  -12.3 dBFS  RMS  -28.5  centroid   611 Hz  clipped 0
+  transition_2_3     peak  -12.0 dBFS  RMS  -28.6  centroid   583 Hz  clipped 0
+  transition_3_4     peak  -12.2 dBFS  RMS  -28.5  centroid   697 Hz  clipped 0
+  transition_4_0     peak  -12.4 dBFS  RMS  -28.6  centroid   500 Hz  clipped 0
+  hover              peak  -38.8 dBFS  RMS  -64.3  centroid  1599 Hz  clipped 0
+  click              peak  -34.6 dBFS  RMS  -58.0  centroid  1190 Hz  clipped 0
+
+CHECKS: 67/67 passed
   PASS  live.prestart_no_audiocontext
   PASS  live.prestart_levels_zero_shape
   PASS  live.prestart_noops_safe
@@ -100,5 +143,39 @@ CHECKS: 33/33 passed
   PASS  voice_stems_peak_le_-0.8dBFS
   PASS  voice_stems_active_after_lead
   PASS  voice_deep_f0_78_108hz
+  PASS  music_only_act0_centroid_ge_500hz
+  PASS  music_only_act0_a_weighted_treble_air_pct
+  PASS  music_only_act0_bass_treble_gap_le_15db
+  PASS  music_only_act0_bass_sub_pct_le_35
+  PASS  music_only_act1_centroid_ge_500hz
+  PASS  music_only_act1_a_weighted_treble_air_pct
+  PASS  music_only_act1_bass_treble_gap_le_15db
+  PASS  music_only_act1_bass_sub_pct_le_35
+  PASS  music_only_act2_centroid_ge_500hz
+  PASS  music_only_act2_a_weighted_treble_air_pct
+  PASS  music_only_act2_bass_treble_gap_le_15db
+  PASS  music_only_act2_bass_sub_pct_le_35
+  PASS  music_only_act3_centroid_ge_500hz
+  PASS  music_only_act3_a_weighted_treble_air_pct
+  PASS  music_only_act3_bass_treble_gap_le_15db
+  PASS  music_only_act3_bass_sub_pct_le_35
+  PASS  music_only_act4_centroid_ge_500hz
+  PASS  music_only_act4_a_weighted_treble_air_pct
+  PASS  music_only_act4_bass_treble_gap_le_15db
+  PASS  music_only_act4_bass_sub_pct_le_35
+  PASS  music_only_acts_not_bass_drowned
+  PASS  oracle_dry_timbre_not_noise_dominated
+  PASS  oracle_dry_has_formant_body
+  PASS  duck_depth_measured_3_to_7db
+  PASS  voice_above_ducked_bed_broadband_pos
+  PASS  voice_above_ducked_bed_speech_band_pos
+  PASS  music_carries_highs_not_only_oracle
+  PASS  long_renders_25s_cover_full_acts
+  PASS  awakening_long_form_builds
+  PASS  eternity_long_form_has_dynamic_arc
+  PASS  orbit_long_form_builds
+  PASS  sfx_surges_audible_unclipped
+  PASS  sfx_transitions_audible_unclipped
+  PASS  sfx_ui_blips_quiet_and_valid
 
 RESULT: ALL PASS

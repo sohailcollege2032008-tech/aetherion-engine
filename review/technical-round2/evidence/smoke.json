@@ -1,0 +1,83 @@
+[
+  {
+    "label": "live-low",
+    "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+    "ready": true,
+    "ready_ms": 7236,
+    "fps": 0.99,
+    "state": {
+      "ready": true,
+      "booting": false,
+      "frames": 4,
+      "quality": "low",
+      "softwareGL": true,
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr": true,
+      "bodyClass": "is-intro is-soft is-muted is-ready",
+      "progCount": 14,
+      "counts": {
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 300,
+        "shards": 150,
+        "ticks": 108
+      },
+      "renderScale": 0.62,
+      "scene": [
+        893,
+        558
+      ],
+      "canvas": [
+        1440,
+        900
+      ]
+    },
+    "console": [],
+    "page_errors": [],
+    "requests": [
+      {
+        "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+        "type": "document"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/css/style.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/main.js",
+        "type": "script"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/math.js",
+        "type": "script"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/gl.js",
+        "type": "script"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/geometry.js",
+        "type": "script"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/shaders.js",
+        "type": "script"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/acts.js",
+        "type": "script"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/audio.js",
+        "type": "script"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/favicon.svg",
+        "type": "other"
+      }
+    ],
+    "request_count": 10,
+    "external": []
+  }
+]

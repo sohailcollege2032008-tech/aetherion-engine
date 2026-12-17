@@ -1,0 +1,16 @@
+== DESKTOP 1440x900 DPR1 HIGH dbg=snap ==
+  ready in 8.82 s
+[shot] desktop-intro 7.87s frame=6 fps=130.03 act=2 t=3.7 ui=0 titleOp=1 cap=0 surge=0
+[shot] desktop-intro-hover-cta 6.58s frame=12 fps=89.9 act=2 t=4.3 ui=0 titleOp=1 cap=0 surge=0
+[shot] desktop-act1-genesis 12.56s frame=29 fps=32.18 act=0 t=10.2 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-act2-awakening 11.22s frame=38 fps=18.72 act=1 t=10.3 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-act3-orbit 9.24s frame=48 fps=10.36 act=2 t=10.4 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-act4-rift 7.83s frame=56 fps=6.58 act=3 t=10.3 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-act5-eternity 6.92s frame=65 fps=6.37 act=4 t=10.4 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-caption-orbit 8.42s frame=75 fps=5.91 act=2 t=3.8 ui=1 titleOp=1 cap=1 surge=0
+[shot] desktop-surge-orbit 8.51s frame=85 fps=3.5 act=2 t=10.5 ui=1 titleOp=1 cap=0 surge=0.807
+[shot] desktop-hover-control 6.58s frame=94 fps=2.32 act=2 t=10.5 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-manifesto-top 7.35s frame=103 fps=1.64 act=2 t=11.1 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-manifesto-bottom 9.34s frame=107 fps=4.54 act=2 t=11.1 ui=1 titleOp=1 cap=0 surge=0
+about scroll {'top': 233, 'h': 1133, 'ch': 900}
+DONE total 187.0 s

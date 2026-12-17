@@ -1,0 +1,50 @@
+{
+  "#skipBtn:Space": {
+    "focus_before": "skipBtn",
+    "attract": false,
+    "actIndex": 2,
+    "title": "Orbit",
+    "audioStarted": true,
+    "active": "BODY",
+    "introInert": true,
+    "uiInert": false,
+    "passed": true,
+    "errs": []
+  },
+  "#skipBtn:Enter": {
+    "focus_before": "skipBtn",
+    "attract": false,
+    "actIndex": 2,
+    "title": "Orbit",
+    "audioStarted": true,
+    "active": "BODY",
+    "introInert": true,
+    "uiInert": false,
+    "passed": true,
+    "errs": []
+  },
+  "#enterBtn:Space": {
+    "focus_before": "enterBtn",
+    "attract": false,
+    "actIndex": 0,
+    "title": "Genesis",
+    "audioStarted": true,
+    "active": "BODY",
+    "introInert": true,
+    "uiInert": false,
+    "passed": true,
+    "errs": []
+  },
+  "#enterBtn:Enter": {
+    "focus_before": "enterBtn",
+    "attract": false,
+    "actIndex": 0,
+    "title": "Genesis",
+    "audioStarted": true,
+    "active": "BODY",
+    "introInert": true,
+    "uiInert": false,
+    "passed": true,
+    "errs": []
+  }
+}

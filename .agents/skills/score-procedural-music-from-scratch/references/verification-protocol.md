@@ -11,11 +11,12 @@ Everything here was run on ÆTHERION (`verify/audio-check.py`, `verify/audio-off
 window.verify = {
   ready: false,
   engine: new AudioEngine(),
-  async renderBase64(opts) {            // opts: {act, seconds, includeVoice, voiceOnly, voiceDry, sampleRate}
+  async renderBase64(opts) {            // opts: {act, seconds, includeVoice, voiceOnly, voiceDry, duckOnly, sampleRate}
     const buf = await renderOffline(opts);
     return abToBase64(bufferToWav(buf));
   },
   async renderVoiceDryBase64(act, seconds) { /* voiceOnly + voiceDry */ },
+  async renderSfxBase64(opts) { /* renderOfflineSfx: {kind:'surge'|'transition'|'hover'|'click', act, from, to, seconds} */ },
   liveStart(act), liveSetAct(act), liveSurge(), liveHover(), liveClick(), liveMute(b), liveSuspend(), liveResume(), liveDispose()
 };
 ```
@@ -39,29 +40,39 @@ function as the predicate, so it invokes `renderBase64()` with no args. Wait on 
 
 ## 2. Tracks and stems to render
 
-| Render | Purpose |
-|---|---|
-| `act{0..4}.wav` — 14 s, stereo, voice in mix | loudness, bands, onsets, distinctness, overall peak |
-| `voice_act{0..4}.wav` — `voiceOnly`, line at 0.35 s, length ≈ duration + 1.8 s | voice activity, pitch, formants, captions timing |
-| `voice_act2_orbit_dry.wav` — `voiceOnly + voiceDry` | intelligibility listening / ASR, clean envelope reference |
-| `act2_orbit_novoice.wav` — Act 2, `includeVoice:false` | voice-in-mix comparison |
-| optional: extra dry voice stems for all acts | blind ASR/listening passes |
+| Render | Options | Purpose |
+|---|---|---|
+| `act{0..4}.wav` — 14 s stereo, voice in mix | `{act, seconds:14}` | final loudness, peaks, full-mix bands, onsets, distinctness |
+| `act{0..4}_novoice.wav` — 14 s music-only bed | `{includeVoice:false}` | **the tonal-balance gate**: centroid, A-weighted treble+air, bass+sub, bass−treble band-RMS gap, raw bands |
+| `act{0..4}_duckonly.wav` — 14 s, duck automation only | `{includeVoice:false, duckOnly:true}` | measured **output** duck depth and the bed under the voice for margin tests |
+| `voice_act{0..4}.wav` — wet voice-only stems | `{voiceOnly:true, seconds: dur+1.8}` | activity, F0, formants, caption timing; margin vs duck-only bed |
+| `voice_act{0..4}_dry.wav` — dry voice-only stems | `{voiceOnly:true, voiceDry:true}` | dry timbre (>2.5 kHz share), blind ASR/listening |
+| `act{0..4}_long25.wav` — 25 s music-only | `{seconds:25, includeVoice:false}` | full-act evolution: per-bar RMS, builds and lifts |
+| `sfx_surge_act{0..4}`, `sfx_transition_*`, `sfx_hover`, `sfx_click` | `renderSfxBase64(...)` | SFX audible, unclipped, quiet UI |
 
-## 3. Analysis gates (suggested acceptance ranges)
+## 3. Analysis gates (acceptance ranges)
 
 Use `ffmpeg -af ebur128=peak=true` for integrated LUFS + true peak; numpy for the rest.
 
 - **Format:** 48 kHz, stereo, exact duration; file size ≈ sr × seconds × 4 + 44 bytes.
 - **Peak / clipping:** sample peak ≤ −0.8 dBFS, true peak ≤ −0.8 dBFS, clipped samples = 0, |DC offset| < 0.01.
-- **Loudness:** integrated LUFS within −20…−13 (sweet spot −16…−13 for demo playback), no long silence
-  (e.g. < 5% below −55 dBFS), audible RMS −20…−14 dBFS, crest factor roughly 8–16 dB.
-- **Tonal balance:** percent energy across 7 bands. Starting targets: sub 2–20%, bass 20–45%, low-mid 15–35%,
-  mid 10–20%, high-mid 4–10%, treble 2–8%, air 0.3–3%. Treat this as a red-flag detector, not a formula.
-- **Distinctness:** every pair of acts should differ in band profile and/or onset density; print a pairwise table
-  (profile L1 fraction, centroid delta Hz, onset-rate delta). Adjacent acts should be clearly distinct.
-- **Voice stems:** active fraction ≥ 95% inside the speech window after lead, active RMS > −30 dBFS, peak < −0.8,
-  median F0 in the design range (ÆTHERION: 84–100 Hz), clear formant bands on spectrogram.
-- **Voice-in-mix:** see §4.
+- **Full-mix loudness:** integrated LUFS within −20…−13 (sweet spot −16…−13.5 for demo playback), no long
+  silence (< 5% below −55 dBFS), crest 10–17 dB.
+- **Music-only tonal balance (gate on this, not on the full mix):**
+  - centroid ≥ ~650 Hz for beat acts (ambient opening can be ~450–900+), typically 900–1500 Hz in this project;
+  - A-weighted treble+air ≥ ~5% on beat acts (Genesis may be lower), raw treble+air ≥ ~4%;
+  - bass+sub (20–160 Hz) ≤ ~30–35%; bass (60–160) − treble (5k–12k) brick-wall band-RMS gap ≤ ~12–15 dB;
+  - Oracle-excess share of full-mix >2 kHz energy ≤ ~75% (ideally much lower) — proves music carries its own highs.
+- **Dry Oracle timbre:** energy above 2.5 kHz ≤ 25% and centroid 450–1800 Hz. (Noise share is necessary, not
+  sufficient: blind ASR may still call a formant synth vocoded/robotic — keep the claim honest.)
+- **Duck / voice margin (per act):** measured output duck 3–7 dB; wet voice vs duck-only bed broadband ≥ +3 dB,
+  250–4500 Hz ≥ +7 dB, 1–4.5 kHz positive; 300 ms SNR p10 report (brief dips during pauses are normal).
+- **Long-form arcs:** each act rendered for its full 25 s; Awakening builds ≥ +0.5 dB (last 4 bars vs first 4),
+  Orbit ≥ +0.2 dB, Eternity has a real arc (|Δ| ≥ 0.3 dB or bar range ≥ 1.5 dB); cyclic Rift may stay flat.
+- **SFX:** surges/transitions audible (peak > −25 dBFS, ≤ −0.8 dBFS), 0 clipped; hover/click quiet (< −25 dBFS).
+- **Distinctness:** every pair of acts differs in band profile and/or onset density and/or centroid.
+- **Voice stems:** active fraction ≥ 95% inside the window after lead, active RMS > −30 dBFS, peak < −0.8,
+  median F0 in the design range (ÆTHERION: ~84–100 Hz), clear formant bands on spectrogram.
 
 ## 4. Voice-in-mix measurement — align the windows!
 

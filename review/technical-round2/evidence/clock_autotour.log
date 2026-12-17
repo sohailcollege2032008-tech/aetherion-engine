@@ -1,0 +1,5 @@
+live_default done {'boot_s': 6.26, 'intro_fps': 0.75, 'post_enter_fps': 1.5}
+live_low done {'boot_s': 4.81, 'intro_fps': 1.0, 'post_enter_fps': 0.5}
+autotour done advanced_wall 23.37
+reduced done False 0.0207
+tour0 done

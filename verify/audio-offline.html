@@ -113,7 +113,7 @@
 </main>
 
 <script type="module">
-import { AudioEngine, VOICE_LINES, renderOffline, bufferToWav } from '../js/audio.js';
+import { AudioEngine, VOICE_LINES, renderOffline, renderOfflineSfx, bufferToWav } from '../js/audio.js';
 
 const ACT_NAMES = ['GENESIS', 'AWAKENING', 'ORBIT', 'RIFT', 'ETERNITY'];
 const ACT_FNAMES = ['act0_genesis', 'act1_awakening', 'act2_orbit', 'act3_rift', 'act4_eternity'];
@@ -311,6 +311,10 @@ window.verify = {
   },
   async renderVoiceDryBase64(act = 2, seconds = 10) {
     const buf = await renderOffline({ act, seconds, includeVoice: true, voiceOnly: true, voiceDry: true });
+    return abToBase64(bufferToWav(buf));
+  },
+  async renderSfxBase64(opts) {
+    const buf = await renderOfflineSfx(opts);
     return abToBase64(bufferToWav(buf));
   },
   liveStart(act = 0) { return engine.start(act); },

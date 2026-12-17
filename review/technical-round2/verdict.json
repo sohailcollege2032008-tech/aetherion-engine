@@ -1,0 +1,110 @@
+{
+  "review": "technical-round2",
+  "reviewer_role": "independent senior QA lead / technical validator",
+  "target": "https://aetherion.sohail-remote.top/",
+  "audited_commit": "5070a85028d8195665011864374ba2526eeea8a9",
+  "branch": "feat/aetherion-engine",
+  "pr": "https://github.com/sohailcollege2032008-tech/aetherion-engine/pull/1",
+  "passed": false,
+  "overall_score": 8.7,
+  "verdict": "NOT PASSED (requires true 10/10)",
+  "categories": {
+    "purity_zero_dependency": 10.0,
+    "hosting_tls_headers_deploy_sync": 9.0,
+    "3d_engine_and_art_direction": 9.5,
+    "procedural_music": 9.5,
+    "procedural_vocalise_and_honesty": 9.0,
+    "functional_correctness_and_responsiveness": 8.5,
+    "ux_accessibility": 7.5,
+    "robustness_performance_security": 7.5,
+    "self_verification_claims_docs": 7.5
+  },
+  "verified_strengths": [
+    "Zero dependencies; 7 local ES modules only; no fetch/XHR/WebSocket/eval/speechSynthesis/samples/images/fonts/base64; 10 unique same-origin resources and 0 external requests",
+    "All 11 delivered files: live = repo HEAD = /var/www/aetherion by SHA-256; HTTP/2 200, TLS valid, gzip, HSTS, nosniff, referrer, permissions, cache, Server stripped",
+    "Runtime counts verified: 14 GL programs, 150 shards, 6,800 disk particles, 620 dust, 1,900 stars, 300 streaks, 108 ticks, 9,320 points, 5 acts, 5 Oracle lines",
+    "Full-res fresh captures confirm strong original art direction in all five acts",
+    "Procedural music is substantial and verified: fresh offline renders, EBU loudness matches README table exactly, no clipping, live AudioContext running/non-silent/mute/unmute/act switch",
+    "Oracle is honest synthetic vocalise with captions: blind Gemini transcription of fresh dry stem returned UNINTELLIGIBLE / SYNTHETIC VOCALISE; manifesto/README/footer no longer overclaim",
+    "Core fixes verified: keyboard Enter/Space on Skip CTA, focus traps + inert, touch/keyboard manual act pauses tour, Manifesto AUTO TOUR button, in-flow close, 2-line mobile headline, no overflow portrait/landscape, WebGL2 fallback, no-JS message, strict-CSP compatibility"
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "P1",
+      "title": "Microtype floor claim false; 8px information text remains on phone and desktop",
+      "evidence": [
+        "review/technical-round2/evidence/mobile_portrait.json",
+        "review/technical-round2/evidence/a11y_env.json",
+        "README.md:174"
+      ]
+    },
+    {
+      "id": "D2",
+      "severity": "P1",
+      "title": "Phone touch targets below 44px: reveal pill 139x32 on portrait/landscape; all landscape entered controls 25-38px",
+      "evidence": [
+        "review/technical-round2/evidence/mobile_portrait.json",
+        "review/technical-round2/evidence/mobile_landscape.json",
+        "review/technical-round2/shots/portrait-live-06-ui-hidden.png"
+      ]
+    },
+    {
+      "id": "D3",
+      "severity": "P1",
+      "title": "No CSP or clickjacking protection; README rationale contradicted by strict-CSP pass",
+      "evidence": [
+        "review/technical-round2/evidence/static_audit.json",
+        "review/technical-round2/evidence/a11y_env.json",
+        "README.md:156"
+      ]
+    },
+    {
+      "id": "D4",
+      "severity": "P2",
+      "title": "Caption window leads actual AudioContext session by up to ~2.4s on headless software host; act clock lags wall up to 3.45s across frame stalls; UI feedback 3-8s",
+      "evidence": [
+        "review/technical-round2/evidence/clock_live_default.json",
+        "review/technical-round2/evidence/clock_live_low.json",
+        "review/technical-round2/evidence/audioclock_probe.json",
+        "review/technical-round2/evidence/reveal_local.json"
+      ]
+    },
+    {
+      "id": "D5",
+      "severity": "P2",
+      "title": "README factual inaccuracies: Oracle stems 4.3-5.1s (actually targets 3.65-5.05s, rendered 5.45-6.85s); onsets/s 4.9 vs 5.0; Orbit bass 41.6 vs 41.7; 'few FPS'/'responsive' overstated",
+      "evidence": [
+        "README.md:137-146",
+        "README.md:191",
+        "review/technical-round2/evidence/static_audit.json",
+        "review/technical-round2/evidence/audio_renders.json"
+      ]
+    },
+    {
+      "id": "D6",
+      "severity": "P3",
+      "title": "Reduced-motion camera drift is not fully disabled (targetY sine amplitude 0.042, measured range 0.0207 over 7s)",
+      "evidence": [
+        "review/technical-round2/evidence/reduced_live.json",
+        "js/main.js:1227 (HEAD 5070a85)"
+      ]
+    },
+    {
+      "id": "D7",
+      "severity": "P3",
+      "title": "Minor doc/code inconsistencies: residual 'speech' wording in README/audio.js comments; Server: Caddy on HTTP 308/OPTIONS; Manifesto pauses act clock while audio continues; no deployment steps documented",
+      "evidence": [
+        "README.md:74",
+        "js/audio.js:6,1530 (HEAD 5070a85)",
+        "review/technical-round2/evidence/live-headers.txt",
+        "review/technical-round2/evidence/autotour_live.json"
+      ]
+    }
+  ],
+  "working_tree_note": "During this audit (after 01:09 UTC) external uncommitted changes appeared in index.html, css/style.css, js/{acts,audio,main,shaders}.js, verify/functional-check.py and .gitignore. HEAD, origin and live remained 5070a85 and live still matches HEAD. This review covers live + HEAD 5070a85 only; the uncommitted WIP is not deployed or reviewed.",
+  "evidence_dir": "review/technical-round2/evidence",
+  "screenshots_dir": "review/technical-round2/shots",
+  "scripts_dir": "review/technical-round2/scripts",
+  "audio_dir": "review/technical-round2/audio"
+}

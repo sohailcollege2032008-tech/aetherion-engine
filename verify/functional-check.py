@@ -17,6 +17,22 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "verify", "shots")
 CHROME = "/usr/bin/google-chrome"
+TEXT_MIN_JS = """(rootSel) => {
+  const root = rootSel ? document.querySelector(rootSel) : document.body;
+  const out = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const n = walker.currentNode; const t = n.textContent.trim(); if (!t) continue;
+    const el = n.parentElement; if (!el) continue;
+    if (el.closest('.noscript, script, style')) continue;
+    const cs = getComputedStyle(el);
+    if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+    const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+    out.push({ tag: el.tagName, id: el.id || '', cls: (el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className) || '', fs: parseFloat(cs.fontSize), text: t.slice(0, 28) });
+  }
+  return out;
+}"""
+
 PORT = 18879
 BASE = f"http://127.0.0.1:{PORT}"
 
@@ -197,6 +213,8 @@ def main():
         pg.wait_for_function("getComputedStyle(document.querySelector('.about-panel')).transform === 'matrix(1, 0, 0, 1, 0, 0)'", timeout=30000)
         txt = pg.evaluate("document.querySelector('.about-lead').textContent + ' ' + [...document.querySelectorAll('.about-stats b')].map(e=>e.textContent).join(',')")
         audit.check("manifesto_opens_with_claims", "Nothing here was" not in txt and "0" in txt and "9,320" in txt, txt[:90])
+        small_about_d = [x for x in pg.evaluate(TEXT_MIN_JS, "#about") if x["fs"] < 9.5 - 0.01]
+        audit.check("desktop_manifesto_microtype_floor_9_5px", len(small_about_d) == 0, f"{len(small_about_d)} items <9.5px: {small_about_d[:4]}")
         pg.screenshot(path=os.path.join(OUT, "functional-desktop-manifesto.png"))
         pg.keyboard.press("Escape")
         pg.wait_for_function("!document.getElementById('about').classList.contains('is-open') && document.getElementById('about').getAttribute('aria-hidden') === 'true'", timeout=10000)
@@ -209,6 +227,8 @@ def main():
         pg.wait_for_function("parseFloat(getComputedStyle(document.getElementById('uiReveal')).opacity) > 0.95", timeout=30000)
         pg.screenshot(path=os.path.join(OUT, "functional-desktop-ui-hidden.png"))
         audit.check("hide_ui_cleans_stage", True)
+        rev_d = pg.evaluate("(()=>{const e=document.getElementById('uiReveal'); const r=e.getBoundingClientRect(); return {w:Math.round(r.width),h:Math.round(r.height),fs:parseFloat(getComputedStyle(e).fontSize)}})()")
+        audit.check("reveal_pill_touch_target_and_microtype", rev_d["h"] >= 44 and rev_d["w"] >= 44 and rev_d["fs"] >= 9.5, str(rev_d))
         pg.click("#uiReveal")
         pg.wait_for_function("!document.body.classList.contains('ui-hidden')", timeout=10000)
         pg.wait_for_function("parseFloat(getComputedStyle(document.getElementById('ui')).opacity) > 0.98", timeout=30000)
@@ -261,17 +281,22 @@ def main():
         pk.wait_for_function("document.body.classList.contains('is-entered') && window.__AETHERION__.actIndex === 2", timeout=30000)
         wait_frames(pk, 1)
         audit.check("keyboard_skip_cta_enters_orbit", pk.evaluate("document.getElementById('heroTitle').textContent") == "Orbit")
-        # Real-clock sync: at software-renderer frame rates the act clock must still track wall/audio time
-        mark = pk.evaluate("({w: performance.now(), a: window.__AETHERION__.actTime, c: window.__AETHERION__.audio?._ctx?.currentTime || 0, f: window.__AETHERION__.frameCount})")
-        pk.wait_for_function(f"window.__AETHERION__.frameCount >= {mark['f'] + 3} && window.__AETHERION__.actTime - {mark['a']} > 1.5", timeout=30000)
-        mark2 = pk.evaluate("({w: performance.now(), a: window.__AETHERION__.actTime, c: window.__AETHERION__.audio?._ctx?.currentTime || 0, f: window.__AETHERION__.frameCount})")
+        # Real-clock sync: once the AudioContext session is running, the act/caption clock follows the audio clock
+        pk.wait_for_function("window.__AETHERION__.actTime > 0.35 && window.__AETHERION__.audio && window.__AETHERION__.audio._ctx", timeout=40000)
+        mark = pk.evaluate("({w: performance.now(), a: window.__AETHERION__.actTime, c: window.__AETHERION__.audio?._ctx?.currentTime || 0, f: window.__AETHERION__.frameCount, s: window.__AETHERION__.audio?._session?.startedAt || 0})")
+        pk.wait_for_function(f"window.__AETHERION__.frameCount >= {mark['f'] + 3} && window.__AETHERION__.actTime - {mark['a']} > 1.2", timeout=30000)
+        mark2 = pk.evaluate("({w: performance.now(), a: window.__AETHERION__.actTime, c: window.__AETHERION__.audio?._ctx?.currentTime || 0, f: window.__AETHERION__.frameCount, s: window.__AETHERION__.audio?._session?.startedAt || 0})")
         wall_d = (mark2["w"] - mark["w"]) / 1000.0; act_d = mark2["a"] - mark["a"]; aud_d = mark2["c"] - mark["c"]
         real_fps = (mark2["f"] - mark["f"]) / max(wall_d, 1e-3)
-        audit.check("act_clock_tracks_wall_and_audio_time", abs(act_d - wall_d) < 1.0 and abs(aud_d - wall_d) < 2.2, f"wall +{wall_d:.2f}s, act {act_d:+.2f}s, audio +{aud_d:.2f}s (headless audio clock jitter under CPU starvation), effective_fps={real_fps:.2f}")
-        # Captions appear on real elapsed time, without forcing actTime
-        pk.wait_for_function("document.getElementById('caption').classList.contains('is-visible') && parseFloat(getComputedStyle(document.getElementById('caption')).opacity) > 0.9", timeout=25000)
-        cap_now = pk.evaluate("({t: window.__AETHERION__.actTime, txt: document.getElementById('captionText').textContent})")
-        audit.check("caption_synced_on_real_clock", 2.0 <= cap_now["t"] <= 8.2 and "Every orbit bends the shape of time." in cap_now["txt"], f"caption visible at actTime {cap_now['t']:.2f}s")
+        audit.check("act_clock_follows_audio_session", abs(act_d - aud_d) < 0.45 and abs(act_d - wall_d) < 1.5, f"wall +{wall_d:.2f}s, act {act_d:+.2f}s, audio {aud_d:+.2f}s, effective_fps={real_fps:.2f}")
+        # Captions appear on real elapsed time, without forcing actTime, and stay locked to the AudioContext session
+        pk.wait_for_function("document.getElementById('caption').classList.contains('is-visible') && parseFloat(getComputedStyle(document.getElementById('caption')).opacity) > 0.9", timeout=30000)
+        cap_now = pk.evaluate("({t: window.__AETHERION__.actTime, txt: document.getElementById('captionText').textContent, c: window.__AETHERION__.audio?._ctx?.currentTime || 0, s: window.__AETHERION__.audio?._session?.startedAt || 0})")
+        cap_aud = cap_now["c"] - cap_now["s"]
+        audit.check("caption_synced_on_real_audio_clock", 2.15 <= cap_now["t"] <= 8.2 and abs(cap_now["t"] - cap_aud) < 0.55 and "Every orbit bends the shape of time." in cap_now["txt"], f"caption at actTime {cap_now['t']:.2f}s, audio session {cap_aud:.2f}s, delta {cap_now['t']-cap_aud:+.2f}s")
+        small_desk = [x for x in pk.evaluate(TEXT_MIN_JS, "#ui") if x["fs"] < 9.5 - 0.01]
+        audit.check("desktop_microtype_floor_9_5px", len(small_desk) == 0, f"{len(small_desk)} items <9.5px: {small_desk[:4]}")
+
         # Manual navigation pauses the auto tour (touch/keyboard users are never yanked away)
         pk.keyboard.press("1")
         pk.wait_for_function("window.__AETHERION__.actIndex === 0", timeout=15000)
@@ -289,6 +314,7 @@ def main():
         audit.check("manifesto_modal_traps_focus_and_inerts_hud", inert_about["ui"] is True and inert_about["about"] is False and inert_about["active"] == "aboutClose" and all(x["inside"] for x in seen), f"start={inert_about['active']}, cycle={[x['id'] for x in seen]}")
         pk.keyboard.press("Escape")
         pk.wait_for_function("!document.getElementById('about').classList.contains('is-open')", timeout=10000)
+        pk.wait_for_function("document.activeElement && document.activeElement.id === 'aboutBtn'", timeout=10000)
         after_close = pk.evaluate("({ui:document.getElementById('ui').inert, about:document.getElementById('about').inert, active:document.activeElement && document.activeElement.id})")
         audit.check("manifesto_close_restores_inert_and_focus", after_close["ui"] is False and after_close["about"] is True and after_close["active"] == "aboutBtn", str(after_close))
         errs_k = [c for c in audit.console if c["page"] == "keyboard" and c["type"] == "error"]
@@ -302,6 +328,15 @@ def main():
         pr.wait_for_function("document.body.classList.contains('is-ready')", timeout=120000)
         rm = pr.evaluate("({rm: window.__AETHERION__.reducedMotion, auto: window.__AETHERION__.autoTour, btn: document.querySelector('#autoBtn .auto-state').textContent})")
         audit.check("reduced_motion_disables_auto_tour_and_reports", rm["rm"] is True and rm["auto"] is False and rm["btn"] == "AUTO OFF", str(rm))
+        # Enter via keyboard Skip and verify the camera breathing/target-height drift is truly off.
+        pr.keyboard.press("3")
+        pr.wait_for_function("document.body.classList.contains('is-entered') && window.__AETHERION__.actIndex === 2", timeout=30000)
+        wait_frames(pr, 3)
+        cam1 = pr.evaluate("({w: performance.now(), yaw: window.__AETHERION__.cam.yaw, pitch: window.__AETHERION__.cam.pitch, ty: window.__AETHERION__.cam.targetY})")
+        pr.wait_for_timeout(2600); wait_frames(pr, 2)
+        cam2 = pr.evaluate("({w: performance.now(), yaw: window.__AETHERION__.cam.yaw, pitch: window.__AETHERION__.cam.pitch, ty: window.__AETHERION__.cam.targetY, auto: window.__AETHERION__.autoTour})")
+        drift = max(abs(cam2["yaw"] - cam1["yaw"]), abs(cam2["pitch"] - cam1["pitch"]), abs(cam2["ty"] - cam1["ty"]))
+        audit.check("reduced_motion_camera_is_static", drift < 2e-3 and cam2["auto"] is False, f"max camera drift {drift:.6f} over {(cam2['w']-cam1['w'])/1000:.2f}s")
         ctxr.close()
 
         # ============================== MOBILE 390x844 ==============================
@@ -314,6 +349,8 @@ def main():
         mb = pg.evaluate("(()=>{const q=s=>{const r=document.querySelector(s).getBoundingClientRect(); return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)]}; return {vw:innerWidth, vh:innerHeight, enter:q('#enterBtn'), skip:q('#skipBtn'), title:q('.intro-title'), note:q('.intro-note'), foot:q('.intro-foot'), scroll:document.documentElement.scrollWidth}})()")
         audit.check("mobile_intro_no_horizontal_overflow", mb["scroll"] <= 390 and mb["enter"][0] >= 0 and mb["enter"][2] <= 390 and mb["title"][2] <= 391, str(mb))
         audit.check("mobile_intro_cta_and_foot_on_screen", mb["enter"][3] <= 844 and mb["skip"][3] <= 844 and mb["foot"][3] <= 844, f"foot bottom {mb['foot'][3]}")
+        small_mi = [x for x in pg.evaluate(TEXT_MIN_JS, None) if x["fs"] < 9.5 - 0.01]
+        audit.check("mobile_intro_microtype_floor_9_5px", len(small_mi) == 0, f"{len(small_mi)} items <9.5px: {small_mi[:4]}")
         pg.tap("#skipBtn")
         pg.wait_for_function("document.body.classList.contains('is-entered') && window.__AETHERION__.actIndex === 2", timeout=30000)
         pg.wait_for_function("parseFloat(getComputedStyle(document.getElementById('ui')).opacity) > 0.985", timeout=30000)
@@ -325,6 +362,10 @@ def main():
         pg.screenshot(path=os.path.join(OUT, "functional-mobile-orbit.png"))
         tgt = pg.evaluate("(()=>{const hs=[...document.querySelectorAll('.ctl')].filter(e=>e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().height)); const b=document.getElementById('brandLink').getBoundingClientRect(); return {ctl:hs, brand:Math.round(b.height)}})()")
         audit.check("mobile_touch_targets_44px", len(tgt["ctl"]) >= 2 and all(h >= 44 for h in tgt["ctl"]) and tgt["brand"] >= 44, str(tgt))
+        small_mh = [x for x in pg.evaluate(TEXT_MIN_JS, "#ui") if x["fs"] < 9.5 - 0.01]
+        audit.check("mobile_hud_microtype_floor_9_5px", len(small_mh) == 0, f"{len(small_mh)} items <9.5px: {small_mh[:4]}")
+        mob_targets = pg.evaluate("(()=>{const arr=[...document.querySelectorAll('.chapter')].map(e=>Math.round(e.getBoundingClientRect().height)); return {chapters:arr}})()")
+        audit.check("mobile_chapter_touch_heights_44px", len(mob_targets["chapters"]) == 5 and all(h >= 44 for h in mob_targets["chapters"]), str(mob_targets))
         # tap top-visible chapter button (Genesis) to confirm touch navigation + auto pause
         pg.tap('.chapter[data-act="0"]')
         pg.wait_for_function("window.__AETHERION__.actIndex === 0", timeout=15000)
@@ -341,6 +382,12 @@ def main():
         mob_about = pg.evaluate("(()=>{const c=document.getElementById('aboutClose'); const t=document.getElementById('aboutTitle'); const cs=getComputedStyle(t); return {pos:getComputedStyle(c).position, btn:document.getElementById('aboutAutoBtn').textContent, titleH:Math.round(t.getBoundingClientRect().height), lh:parseFloat(cs.lineHeight), fs:cs.fontSize}})()")
         audit.check("mobile_manifesto_close_not_sticky", mob_about["pos"] == "static", str({k: mob_about[k] for k in ('pos', 'btn', 'titleH', 'fs')}))
         audit.check("mobile_manifesto_headline_two_lines", mob_about["titleH"] <= 2.35 * mob_about["lh"] or mob_about["titleH"] <= 105, str(mob_about))
+        legend = pg.evaluate("({touch:getComputedStyle(document.querySelector('.key-list-touch')).display, desk:getComputedStyle(document.querySelector('.key-list-desktop')).display, esc:getComputedStyle(document.querySelector('#aboutClose kbd')).display, touchClass:document.body.classList.contains('is-touch')})")
+        audit.check("mobile_manifesto_touch_legend", legend["touch"] == "grid" and legend["desk"] == "none" and legend["esc"] == "none" and legend["touchClass"] is True, str(legend))
+        small_ma = [x for x in pg.evaluate(TEXT_MIN_JS, "#about") if x["fs"] < 9.5 - 0.01]
+        audit.check("mobile_manifesto_microtype_floor_9_5px", len(small_ma) == 0, f"{len(small_ma)} items <9.5px: {small_ma[:4]}")
+        about_targets = pg.evaluate("(()=>{const f=id=>{const r=document.getElementById(id).getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]}; return {close:f('aboutClose'), auto:f('aboutAutoBtn')}})()")
+        audit.check("mobile_manifesto_targets_44px", about_targets["close"][1] >= 44 and about_targets["auto"][1] >= 44 and about_targets["close"][0] >= 44 and about_targets["auto"][0] >= 44, str(about_targets))
         pg.screenshot(path=os.path.join(OUT, "functional-mobile-manifesto.png"))
         pg.tap("#aboutAutoBtn")
         audit.check("about_auto_tour_button_resumes", pg.evaluate("window.__AETHERION__.autoTour") is True and "ON" in pg.evaluate("document.getElementById('aboutAutoBtn').textContent"))
@@ -378,7 +425,19 @@ def main():
         wait_frames(pg, 2)
         lh = pg.evaluate("(()=>{const t=document.getElementById('heroTitle').getBoundingClientRect(); const d=document.querySelector('.deck').getBoundingClientRect(); const q=document.querySelector('.controls').getBoundingClientRect(); return {title:[Math.round(t.left),Math.round(t.top),Math.round(t.right),Math.round(t.bottom)], deck:[Math.round(d.top),Math.round(d.bottom)], controls:[Math.round(q.left),Math.round(q.right)], scroll:document.documentElement.scrollWidth, vw:innerWidth}})()")
         audit.check("landscape_hud_fits", lh["title"][2] <= 844 and lh["title"][3] <= lh["deck"][0] + 10 and lh["controls"][1] <= 844 and lh["scroll"] <= 844, str(lh))
+        l_tgt = pg.evaluate("(()=>{const h=e=>Math.round(e.getBoundingClientRect().height); const ctl=[...document.querySelectorAll('.ctl')].filter(e=>e.offsetParent).map(e=>({txt:e.textContent.trim().slice(0,12), h:h(e), w:Math.round(e.getBoundingClientRect().width)})); const ch=[...document.querySelectorAll('.chapter')].map(e=>h(e)); return {brand:h(document.getElementById('brandLink')), ctl, chapters:ch, scroll:document.documentElement.scrollWidth}})()")
+        audit.check("landscape_touch_targets_44px", l_tgt["brand"] >= 44 and len(l_tgt["ctl"]) >= 1 and all(x["h"] >= 44 and x["w"] >= 44 for x in l_tgt["ctl"]) and all(x >= 44 for x in l_tgt["chapters"]), str(l_tgt))
         pg.screenshot(path=os.path.join(OUT, "functional-landscape-act1.png"))
+        pg.tap("#aboutBtn")
+        pg.wait_for_function("document.getElementById('about').classList.contains('is-open')", timeout=15000)
+        l_about = pg.evaluate("(()=>{const f=id=>{const r=document.getElementById(id).getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]}; return {close:f('aboutClose'), auto:f('aboutAutoBtn'), scroll:document.documentElement.scrollWidth}})()")
+        audit.check("landscape_about_targets_44px", l_about["close"][1] >= 44 and l_about["auto"][1] >= 44 and l_about["scroll"] <= 844, str(l_about))
+        pg.tap("#aboutClose")
+        pg.wait_for_function("!document.getElementById('about').classList.contains('is-open')", timeout=10000)
+        pg.keyboard.press("h")
+        pg.wait_for_function("document.body.classList.contains('ui-hidden')", timeout=10000)
+        l_rev = pg.evaluate("(()=>{const r=document.getElementById('uiReveal').getBoundingClientRect(); return {w:Math.round(r.width),h:Math.round(r.height)}})()")
+        audit.check("landscape_reveal_target_44px", l_rev["h"] >= 44 and l_rev["w"] >= 44, str(l_rev))
         errs_l = [c for c in audit.console if c["page"] == "landscape" and c["type"] == "error"]
         audit.check("no_console_errors_landscape", len(errs_l) == 0, str(errs_l[:2]))
         ctx.close()

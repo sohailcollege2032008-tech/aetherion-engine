@@ -229,39 +229,58 @@ Implement these principles whether you write the module yourself or direct a sub
 ## 7. Mixing & mastering
 
 ### 7.1 Gain staging
-- Keep instrument dry levels moderate (e.g. pad bus around 0.4–0.5, kick ~0.8, bass ~0.5) and sum through a
-  session trim into shared FX. **Headroom is cheaper than rescue.**
+- **Do not start with "club" source levels.** In ÆTHERION the first pass used kick ~0.82–0.95, bass ~0.52 with
+  a 0.72 sub layer, pads 0.40–0.50 and hats only 0.045–0.076. The full-mix loudness table looked fine
+  (−15…−13 LUFS, balanced bands) **only because the Oracle's frication noise supplied 93–99% of all >2 kHz
+  energy during her 4–5 s line**. With the voice removed, every bed measured bass-drowned and dark
+  (centroid 200–336 Hz, treble 0.0–0.3%, bass−treble RMS gap 20–54 dB).
+- **Stage for the music-only bed first:** keep kick peaks ~0.20–0.45 (shorter decays for dense kicks), bass gain
+  ~0.15–0.25 with sub ~0.44–0.52, pads gain ~0.24–0.34 and **high-pass them** (≈110–210 Hz) so they stop piling
+  up at 160–500 Hz, sub drones ≤0.12, and lift the upper layers much more than feels natural solo: hats ×2–3,
+  plucks/leads ×1.5–2, bells ×2, choir ×1.5 plus a 4th formant. Then tune by measurement, not by heritage presets.
 - Put sub and kick in mono-compatible paths; keep stereo width in pads, hats, plucks and reverb returns.
-- Use 3–4 fixed FX returns (music reverb, ping-pong delay, voice reverb, voice delay), not per-note reverbs.
+- Use fixed FX returns (music reverb, ping-pong delay, voice reverb, voice delay), not per-note reverbs.
 
 ### 7.2 Master chain (default order)
 ```
 session buses ─┐
-musicDuck ─────┴─ mix ─► EQ (tonal balance) ─► glue compressor ─► masterGain ─► soft limiter waveshaper
-                                                                        ─► outGain (ceiling) ─► offlineFade ─► analyser ─► destination
-voice chain ────────────────────────────────► mix
-SFX dry ────────────────────────────────────► mix
+musicDuck ─────┴─ mix ─► music HPF ─► music EQ (low shelf, mud cut, presence, air) ─┐
+                                                                                      ├─► preGlue ─► glue comp ─► masterGain ─► soft limiter ─► outGain ─► fade ─► analyser
+voice chain (own HPF/EQ/comp, rev + delay returns) ──────────────────────────────────┤
+SFX dry + UI bus ────────────────────────────────────────────────────────────────────┘
 ```
-- **If you add an EQ chain, connect `mix` through it — not just the music bus.** A classic bug is leaving voice
-  and SFX wired to a dead-end `mix` node; the music plays, the voice is silent, and only a voice-only stem test
-  catches it.
-- **Fix tonal balance before adding more compression.** In ÆTHERION the first render was heavily bass-heavy
-  (Orbit: ~71% of energy in 60–160 Hz, only ~4% mids, ~0.4% treble). A master EQ fixed it:
-  low shelf `-7.5 dB @ 115 Hz`, peaking `+2.4 dB @ 850 Hz`, presence `+4.5 dB @ 3.2 kHz`, high shelf
-  `+5.5 dB @ 6.8 kHz`, master gain ~0.68, glue comp threshold −18 dB / knee 18 / ratio 2.8 / attack 14 ms /
-  release 0.24 s, soft-knee limiter, final ceiling ≈ −1.3 dBFS. Result: Orbit bands 3/42/24/17/9/4.5/0.9%
-  and loudness −13.9 LUFS; all acts −15.0…−13.3 LUFS, peaks < −1.8 dBFS, 0 clipping.
-- **Loudness targets for a demo:** roughly −16 to −13 LUFS integrated, true peak ≤ −1 dBFS, 0 clipped samples,
-  crest factor not crushed (9–15 dB is fine). Leave transient snap.
-- **Speaker check:** listen on laptop/phone speakers at low volume — if the arp/voice disappears, your mix is
-  all sub. Measure band percentages as a sanity check, but trust ears for musical balance.
+- **Voice and SFX go AFTER the music EQ (`preGlue`), not into `mix`.** Routing them into `mix` makes the
+  music low shelf and high shelf reshape the Oracle too; separating them lets the music get its bass cut/air
+  lift while the voice keeps its own tone. The old classic bug — a parallel EQ chain leaving `voiceDry → mix`
+  as a dead end — is still caught by the voice-only render test.
+- **Fix tonal balance at the sources before EQ.** ÆTHERION's final master chain is mild: 30 Hz HPF, low shelf
+  −10 dB @ 115 Hz, mud cut −2.5 dB @ 320 Hz, +1.5 dB @ 900 Hz, presence +3.5 dB @ 2.8 kHz, high shelf
+  +5 dB @ 5.2 kHz, glue comp 2.0:1 / 28 ms attack / −14 dB threshold, master gain 0.88, soft-knee limiter,
+  ceiling ≈ −1.3 dBFS. The heavy lifting was cutting kick/sub/bass and lifting hats/plucks/leads/choir/pads
+  cutoffs; +7.5 dB of highshelf on a dark mix only amplifies the noise floor, it does not create missing harmonics.
+- **Loudness targets for a demo:** roughly −16 to −13 LUFS integrated (after the voice enters), true peak
+  ≤ −1.5 dBFS, 0 clipped samples, crest factor not crushed (10–16 dB is fine).
+- **Speaker check:** listen on laptop/phone speakers at low volume. If the arp/voice disappears, the mix is all
+  sub. Measure the **music-only** bed as a sanity check; never judge tonal balance from the voice-inclusive mix.
 
 ### 7.3 Voice mixing
-- Voice needs **presence** (peaking EQ ~+3 dB @ 2.5–3 kHz, high-pass 85 Hz, gentle compressor) and
-  **space** (own reverb/delay sends). Keep the dry voice clearly above the music bed.
-- Duck the music bed ~−4 to −6 dB while she speaks, with 0.1–0.25 s ramps; do not duck SFX dry.
-- In mix tests, shoot for voice RMS ~5 dB above the ducked music bed, or roughly +5 to +8 dB mid-band lift in the
-  speech window. Verify with an aligned voice-in-mix correlation (see Section 8).
+- **Design the Oracle timbre like a voice, not a vocoder:** four parallel formant bandpasses (F1–F4) fed by a
+  glottal source that includes a mellow triangle body beside the saw (pure saw through narrow Q≈9–11 resonators
+  is the "bit-crushed vocoder" sound listeners complain about), lower Q≈5–8, plus a low-passed shaped-noise path
+  (LP ≈4.8 kHz) for fricatives/plosives/breath. Keep dry vocal energy above 2.5 kHz **≤20–25%**; the first pass
+  measured 29–55% and blind listeners heard "rhythmic bursts of static / harsh distorted static".
+- **Smooth the cadence:** slower formant/amplitude `setTargetAtTime` constants (≈0.02–0.07 s), softer bursts, no
+  hard gating. Rate voice/tone via the **dry** stem metrics; use blind ASR only as supporting evidence for
+  intelligibility (it is unreliable on tonal balance and sometimes hallucinates words).
+- **Keep the voice's own EQ modest:** 0.7× high-pass around 110 Hz, low shelf +2.5 dB @ 190 Hz for warmth, gentle
+  presence +1.5 dB @ 2.6 kHz; do not stack +3.2 dB presence and +2.2 dB air on an already bright fricative mix.
+- **Ducking:** duck the music bus (not SFX) to 0.48 (≈−6.4 dB) normally and 0.45 in the finale; the glue
+  compressor recovers ~0.3–0.8 dB, so measure the **actual output reduction** on a duck-only render (target
+  −4…−7 dB). Aim for voice vs ducked bed ≈ +6…+12 dB broadband and ≥+9 dB in 250–4500 Hz, and check that the
+  voice is not so loud that full-mix LUFS blows past −13 LUFS.
+- **Stems for margin tests:** `voiceOnly:true` puts the same line at 0.35 s, so when comparing against the mix
+  window at 2.4 s, align by `0.35 + offset`. Add `duckOnly:true` (no voice, only ducking automation) so margin and
+  duck depth are measured rather than inferred.
 
 ---
 
@@ -271,8 +290,18 @@ Build an offline harness (`verify/audio-offline.html`) and a Python check script
 
 1. **Runs headless Chromium** (Playwright; software GPU is fine for audio) and loads the page over local HTTP so
    ES modules work. Expose `window.verify.renderBase64(opts)` calling the real `renderOffline()`.
-2. **Renders each act (e.g. 14 s, 48 kHz stereo, voice in mix)** plus voice-only stems (line at 0.35 s) and a
-   no-voice version of Act 2. Save WAVs and analyze with numpy + ffmpeg:
+2. **Render the full matrix, not just the voice-in-mix clips:**
+   - each act **with voice** (14 s, 48 kHz stereo) — final loudness/peak/band table;
+   - each act **music-only** (`includeVoice:false`) — **the tonal-balance gate**; compute centroid,
+     A-weighted treble+air share, raw bands, time-domain brick-wall band RMS (bass 60–160 vs treble 5k–12k gap),
+     bass+sub share, and share of >2 kHz energy that exists only because of the Oracle (<75%, ideally <50%);
+   - each act **duck-only** (`includeVoice:false, duckOnly:true`) — measured output duck depth;
+   - 5 **wet voice-only stems** (line at 0.35 s) and 5 **dry voice-only stems** (`voiceDry:true`) —
+     F0, formant movement, active fraction, and dry >2.5 kHz energy share (≤25%);
+   - each act **25 s music-only** (covers the full 22–26 s act) — per-bar RMS to prove builds/lifts are real
+     (Awakening/Eternity should grow several dB, not sit flat);
+   - **offline SFX** (5 surges, 5 transitions, hover, click) via a `renderOfflineSfx` helper — audible, unclipped.
+   Analyze WAVs with numpy + ffmpeg:
    - duration, channels, sample rate, file size;
    - **EBU R128 integrated LUFS + true peak** (`ffmpeg -af ebur128`), sample peak, RMS, clipping count, DC offset;
    - **band energy split** (sub 20–60, bass 60–160, low-mid 160–500, mid 500–2k, high-mid 2k–5k, treble 5k–12k,
@@ -282,14 +311,16 @@ Build an offline harness (`verify/audio-offline.html`) and a Python check script
    - voice stems: active fraction, F0 median / 10–90 percentile (autocorrelation on a clean vowel window),
      spectral centroid, first/last active time.
 3. **Aligned voice-in-mix check.** Mix places the line at `voice_start = 2.4 s`; the voice-only stem places it at
-   `0.35 s`. Compare the **250–4500 Hz envelope** of `(full − novoice)` over `[2.4+0.05, 2.4+duration+0.05]`
-   with the **stem** over `[0.35+0.05, 0.35+duration+0.05]`. You should see r ≥ 0.8 at ~0 lag. **Do not slice
-   the stem at the mix time** — that was a real bug that silently dropped the first 2.4 s of speech and produced
-   r≈0. Also, pre-voice residual between full and no-voice renders is not bit-exact (graph summing/compressor
-   state differs; often −55 to −112 dBFS); use a threshold like < −45 dBFS rather than demanding silence, and
-   don't claim bit-exact offline determinism.
-4. **Loudness gates** (suggested): each act −20…−13 LUFS, peaks ≤ −0.8 dBFS, zero clipped samples, no long
-   silence, all acts distinguishable; voice stems active after lead, F0 in target range.
+   `0.35 s`. Compare the 250–4500 Hz envelope of `(full − novoice)` over `[2.4+0.05, 2.4+duration+0.05]`
+   with the **stem** over `[0.35+0.05, 0.35+duration+0.05]` — expect r ≥ 0.8 at ~0 lag. **Do not slice the stem
+   at the mix time** (silently drops the first 2.4 s). Pre-voice residual is not bit-exact (graph summing/compressor
+   state differs; ≈ −50…−112 dBFS) — use < −45 dBFS, not silence. For duck/margin, compare **wet stem vs
+   duck-only bed** in the same window (broadband, 250–4500 Hz, 1–4.5 kHz, 300 ms SNR p10).
+4. **Gates** (suggested): full-mix acts −20…−13 LUFS, peaks ≤ −0.8 dBFS, 0 clipped, no long silence, all acts
+   distinguishable; music-only centroid ≥ ~500–900 Hz (ambient Genesis can be lower), A-weighted treble+air
+   ≥ ~5% on beat acts, bass−treble RMS gap ≤ 12–15 dB, bass+sub ≤ ~30–35%; measured output duck 3–7 dB, voice
+   broadband ≥ +3 dB over the ducked bed and ≥ +7 dB in 250–4500 Hz; dry voice >2.5 kHz ≤ 25% and centroid
+   450–1800 Hz; 25 s acts show a real arc; offline SFX audible and unclipped.
 5. **Live engine test:** click real buttons through Playwright and assert AudioContext running, non-silent
    analyser levels, all acts switch, surge audible, mute silences levels, unmute restores, suspend/resume,
    dispose safe, zero console errors. Include `AudioEngine` constructed before gesture has no AudioContext.
@@ -307,7 +338,17 @@ voice-in-mix mid-band envelope r = 0.983 @ 0 ms; +5.8 dB presence lift in 250–
 ### Pitfalls that actually cost time
 - Voice silent while music plays → a master EQ chain was wired only to the music bus, leaving `voiceDry → mix`
   disconnected. Always include a **voice-only render test**; it catches this in seconds.
-- Bass-heavy first mix → fix with tonal EQ + master gain, not by compressing harder.
+- **Bass-heavy first mix → fix it at the sources AND with EQ, not by compressing harder.** A master EQ alone
+  (−7.5 dB low shelf, +5.5 dB high shelf) on club-level kick/bass/pad left the music-only bed bass-drowned;
+  cutting the low sources by 4–12 dB and lifting the upper layers was what actually fixed it.
+- **The voice-inclusive mix can lie about tonal balance.** A noisy vocal layer can make a bass-drowned bed's
+  band table look balanced. Gate on **music-only** renders and measure how much of >2 kHz energy the Oracle
+  uniquely supplies.
+- **Timbre after fixing noise:** eliminating noise-percentage metrics is necessary, not sufficient. Blind
+  listeners may still call a four-formant synth "robotic/vocoded"; keep claims honest ("synthetic vocalise +
+  caption-carried text") and judge timbre with formant/noise-energy measurements plus listening.
+- **Duck depth:** a 0.40–0.50 duck bus can measure only −4.2 dB at the output because the glue compressor
+  recovers gain. Always render `duckOnly` and measure the output difference.
 - `setAct` duplicate calls within ~0.12 s → avoid double-starting a transition or duplicate voice lines.
 - Ducking makes `full − novoice` uncorrelated with the voice envelope if you test on the raw difference; the
   envelope still correlates once windows are aligned. Check correlation, mid-band lift, and pre-voice residual

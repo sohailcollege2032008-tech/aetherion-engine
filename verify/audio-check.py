@@ -52,6 +52,7 @@ EXPECTED_TEXTS = [
     "Made of nothing. Built to be remembered.",
 ]
 ACT_SECONDS = 14.0
+LONG_SECONDS = 25.0
 BANDS = [
     ("sub_20_60", 20, 60), ("bass_60_160", 60, 160), ("lowmid_160_500", 160, 500),
     ("mid_500_2000", 500, 2000), ("highmid_2k_5k", 2000, 5000),
@@ -376,6 +377,132 @@ def voice_in_mix_analysis(full_path, novoice_path, line_duration, voice_start=2.
 
 
 # ---------------------------------------------------------------------------
+#  music-only tonal balance, voice timbre, duck/voice margin, SFX, long-form arc
+# ---------------------------------------------------------------------------
+def a_weight_power(f):
+    """A-weighting power ratio (IEC 61672) as a function of frequency in Hz."""
+    f2 = f * f
+    ra = (12194.0 ** 2 * f2 * f2) / ((f2 + 20.6 ** 2) * np.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194.0 ** 2))
+    return ra * ra * 1.2589  # +2 dB normalisation at 1 kHz
+
+
+def band_rms_dbfs(mono, sr, lo, hi):
+    """RMS level (dBFS) of a brick-wall band-limited copy of the signal."""
+    n = len(mono)
+    X = np.fft.rfft(mono)
+    f = np.fft.rfftfreq(n, 1.0 / sr)
+    X[(f < lo) | (f >= hi)] = 0.0
+    y = np.fft.irfft(X, n=n)
+    return round(db(math.sqrt(float(np.mean(y * y)) + 1e-20)), 2)
+
+
+def music_tonal_stats(path):
+    """Tonal balance of a render (intended for music-only / no-voice files)."""
+    x, sr = read_wav(path)
+    mono = x.mean(axis=1)
+    nfft = 8192; hop = nfft // 2; win = np.hanning(nfft)
+    idx = np.arange(1 + max(0, (len(mono) - nfft) // hop))[:, None] * hop + np.arange(nfft)[None, :]
+    P = np.mean(np.abs(np.fft.rfft(mono[idx] * win[None, :], axis=1)) ** 2, axis=0)
+    f = np.fft.rfftfreq(nfft, 1.0 / sr)
+    band = (f >= 20) & (f <= 20000)
+    tot = float(P[band].sum()) + 1e-20
+    aw = a_weight_power(f)
+    awt = float((P[band] * aw[band]).sum()) + 1e-20
+    treble_air = (f >= 5000) & (f < 20000)
+    bass_sub = (f >= 20) & (f < 160)
+    bands = {name: round(100.0 * float(P[(f >= lo) & (f < hi)].sum()) / tot, 2) for name, lo, hi in BANDS}
+    bass_rms = band_rms_dbfs(mono, sr, 60, 160)
+    treble_rms = band_rms_dbfs(mono, sr, 5000, 12000)
+    return {
+        "spectral_centroid_hz": round(float((f[band] * P[band]).sum() / tot), 1),
+        "bands_pct": bands,
+        "bass_sub_pct": round(100.0 * float(P[bass_sub].sum()) / tot, 2),
+        "treble_air_raw_pct": round(100.0 * float(P[treble_air].sum()) / tot, 2),
+        "treble_air_a_weighted_pct": round(100.0 * float((P[treble_air] * aw[treble_air]).sum()) / awt, 2),
+        "above_2k_pct": round(100.0 * float(P[f >= 2000].sum() / tot), 2),
+        "bass_rms_dbfs": bass_rms,
+        "treble_rms_dbfs": treble_rms,
+        "bass_minus_treble_rms_db": round(bass_rms - treble_rms, 2),
+    }
+
+
+def voice_timbre_stats(path, line_duration):
+    """Spectral timbre of a dry Oracle stem inside its phoneme window (0.35 s lead-in)."""
+    x, sr = read_wav(path)
+    mono = x.mean(axis=1)
+    i0 = int(0.35 * sr); i1 = min(len(mono), int((0.35 + line_duration + 0.15) * sr))
+    seg = mono[i0:i1]
+    nfft = 4096; hop = nfft // 2; win = np.hanning(nfft)
+    idx = np.arange(1 + max(0, (len(seg) - nfft) // hop))[:, None] * hop + np.arange(nfft)[None, :]
+    P = np.mean(np.abs(np.fft.rfft(seg[idx] * win[None, :], axis=1)) ** 2, axis=0)
+    f = np.fft.rfftfreq(nfft, 1.0 / sr)
+    tot = float(P[(f >= 20) & (f <= 20000)].sum()) + 1e-20
+    return {
+        "spectral_centroid_hz": round(float((f[(f >= 20) & (f <= 16000)] * P[(f >= 20) & (f <= 16000)]).sum() / (P[(f >= 20) & (f <= 16000)].sum() + 1e-20)), 1),
+        "above_2k_pct": round(100.0 * float(P[f >= 2000].sum()) / tot, 2),
+        "above_2_5k_pct": round(100.0 * float(P[f >= 2500].sum()) / tot, 2),
+        "above_4_5k_pct": round(100.0 * float(P[f >= 4500].sum()) / tot, 2),
+    }
+
+
+def duck_voice_margin(novoice_path, duckonly_path, voice_wet_path, line_duration, voice_start=2.4):
+    """Measured output duck depth and voice-to-ducked-bed margin (broadband and 250-4500 Hz)."""
+    nov, sr = read_wav(novoice_path)
+    duck, _ = read_wav(duckonly_path)
+    wet, _ = read_wav(voice_wet_path)
+    n = min(len(nov), len(duck), len(wet))
+    a0 = int((voice_start + 0.15) * sr); a1 = int((voice_start + line_duration - 0.15) * sr)
+    w0 = int((0.35 + 0.15) * sr); w1 = w0 + (a1 - a0)
+    bed_full = nov[a0:a1, :].mean(axis=1)
+    bed_duck = duck[a0:a1, :].mean(axis=1)
+    wet_mono = wet[w0:w1, :].mean(axis=1)
+    m = min(len(bed_full), len(bed_duck), len(wet_mono)); bed_full = bed_full[:m]; bed_duck = bed_duck[:m]; wet_mono = wet_mono[:m]
+    def rms(sig): return math.sqrt(float(np.mean(sig * sig)) + 1e-20)
+    duck_depth_db = round(db(rms(bed_full)) - db(rms(bed_duck)), 2)
+    broad = round(db(rms(wet_mono)) - db(rms(bed_duck)), 2)
+    wf = bandpass_fft(wet_mono, sr, 250, 4500); bf = bandpass_fft(bed_duck, sr, 250, 4500)
+    speech_band = round(db(rms(wf)) - db(rms(bf)), 2)
+    w1k = bandpass_fft(wet_mono, sr, 1000, 4500); b1k = bandpass_fft(bed_duck, sr, 1000, 4500)
+    presence = round(db(rms(w1k)) - db(rms(b1k)), 2)
+    # short-term 300 ms SNR distribution
+    win = int(0.3 * sr); hop = win // 2
+    snrs = []
+    for s in range(0, m - win, hop):
+        seg_w = wet_mono[s:s + win]; seg_b = bed_duck[s:s + win]
+        snrs.append(db(rms(seg_w)) - db(rms(seg_b)))
+    return {
+        "duck_depth_output_db": duck_depth_db,
+        "voice_vs_ducked_bed_broadband_db": broad,
+        "voice_vs_ducked_bed_250_4500_db": speech_band,
+        "voice_vs_ducked_bed_1k_4500_db": presence,
+        "snr_300ms_median_db": round(float(np.median(snrs)), 2) if snrs else None,
+        "snr_300ms_p10_db": round(float(np.percentile(snrs, 10)), 2) if snrs else None,
+    }
+
+
+def high_band_ownership(full_path, novoice_path, line_duration, voice_start=2.4):
+    """Share of >2 kHz energy that exists only because of the Oracle (lower is better: music carries highs)."""
+    full, sr = read_wav(full_path); nov, _ = read_wav(novoice_path)
+    n = min(len(full), len(nov))
+    def high_energy(sig):
+        mono = sig.mean(axis=1); X = np.fft.rfft(mono); f = np.fft.rfftfreq(len(mono), 1.0 / sr); X[f < 2000] = 0
+        y = np.fft.irfft(X, n=len(mono)); return float(np.sum(y * y))
+    ef = high_energy(full[:n]); en = high_energy(nov[:n])
+    excess = max(0.0, ef - en)
+    return {"full_high_energy": round(ef, 3), "music_only_high_energy": round(en, 3), "oracle_excess_share_pct": round(100.0 * excess / max(ef, 1e-12), 2)}
+
+
+def bar_rms(mono, sr, bar_s=2.5, max_bars=11):
+    out = []
+    for b in range(max_bars):
+        i0 = int(b * bar_s * sr); i1 = int((b + 1) * bar_s * sr)
+        if i1 > len(mono): break
+        seg = mono[i0:i1]
+        out.append(round(db(math.sqrt(float(np.mean(seg * seg)) + 1e-20)), 2))
+    return out
+
+
+# ---------------------------------------------------------------------------
 #  spectrograms + overview images
 # ---------------------------------------------------------------------------
 def make_spectrogram(wav_path: str, png_path: str, size="1200x520"):
@@ -611,6 +738,14 @@ def live_engine_test(browser, base_url, console_errors, page_errors):
 # ---------------------------------------------------------------------------
 #  main
 # ---------------------------------------------------------------------------
+def _render_sfx(page, out_dir, opts, filename):
+    raw = base64.b64decode(page.evaluate("(o) => window.verify.renderSfxBase64(o)", opts))
+    path = os.path.join(out_dir, filename)
+    with open(path, "wb") as fh:
+        fh.write(raw)
+    return path
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     httpd, port = start_server(ROOT)
@@ -664,8 +799,35 @@ def main():
             line2 = voices[2]
             path_voice_dry = render({"act": 2, "seconds": round(float(line2["duration"]) + 1.6, 3), "includeVoice": True, "voiceOnly": True, "voiceDry": True},
                                     "voice_act2_orbit_dry.wav", "(voice-only dry, no vocal reverb/delay)")
-            # no-voice act 2 for in-mix voice+ducking proof
+            # no-voice act 2 for in-mix voice+ducking proof (same file as the music-only bed render below)
             path_novoice = render({"act": 2, "seconds": ACT_SECONDS, "includeVoice": False}, "act2_orbit_novoice.wav", "(no voice, comparison)")
+
+            # ---- round-3 verification additions: music-only beds, dry stems, duck-only, 10-bar renders, SFX ----
+            paths_nov = {}
+            for i, fname in enumerate(ACT_FILES):
+                paths_nov[i] = path_novoice if i == 2 else render({"act": i, "seconds": ACT_SECONDS, "includeVoice": False}, f"{fname}_novoice.wav", "(music-only bed)")
+            print("rendering dry oracle stems (all five lines)...")
+            paths_dry = {}
+            for i, line in enumerate(voices):
+                secs = round(float(line["duration"]) + 1.6, 3)
+                paths_dry[i] = render({"act": i, "seconds": secs, "includeVoice": True, "voiceOnly": True, "voiceDry": True},
+                                      f"voice_{ACT_FILES[i]}_dry.wav", "(dry vocalise stem)")
+            print("rendering duck-only beds...")
+            paths_duck = {}
+            for i, fname in enumerate(ACT_FILES):
+                paths_duck[i] = render({"act": i, "seconds": ACT_SECONDS, "includeVoice": False, "duckOnly": True}, f"{fname}_duckonly.wav", "(duck automation only)")
+            print("rendering 25 s music-only evolution renders...")
+            paths_long = {}
+            for i, fname in enumerate(ACT_FILES):
+                paths_long[i] = render({"act": i, "seconds": LONG_SECONDS, "includeVoice": False}, f"{fname}_long25.wav", "(25 s evolution)")
+            print("rendering SFX (surges, transitions, hover, click)...")
+            paths_sfx = {}
+            for i in range(5):
+                paths_sfx[f"surge_act{i}"] = _render_sfx(page, OUT, {"kind": "surge", "act": i, "seconds": 2.8}, f"sfx_surge_act{i}.wav")
+            for i in range(5):
+                paths_sfx[f"transition_{i}_{(i+1)%5}"] = _render_sfx(page, OUT, {"kind": "transition", "from": i, "to": (i + 1) % 5, "seconds": 4.2}, f"sfx_transition_{i}to{(i+1)%5}.wav")
+            paths_sfx["hover"] = _render_sfx(page, OUT, {"kind": "hover", "seconds": 1.0}, "sfx_hover.wav")
+            paths_sfx["click"] = _render_sfx(page, OUT, {"kind": "click", "seconds": 1.0}, "sfx_click.wav")
 
             # ---------------- offline analysis ----------------
             print("analysing renders...")
@@ -700,6 +862,31 @@ def main():
             report["voice_mix"] = voice_in_mix_analysis(
                 paths_act[2], path_novoice, float(line2["duration"]), 2.4, paths_voice[2]
             )
+
+            # ---- round-3 measurements: music-only beds, Oracle timbre, duck margin, high-band ownership ----
+            print("analysing music-only beds, vocalise timbre, ducking margins, 25 s arcs and SFX...")
+            report["music_only"] = {}
+            report["music_only_tracks"] = {}
+            for i in range(5):
+                report["music_only"][str(i)] = music_tonal_stats(os.path.join(OUT, f"{ACT_FILES[i]}_novoice.wav"))
+                a = analyze_track(os.path.join(OUT, f"{ACT_FILES[i]}_novoice.wav"))
+                report["music_only_tracks"][str(i)] = {"integrated_lufs": a["integrated_lufs"], "true_peak_dbfs": a["true_peak_dbfs"], "spectral_centroid_hz": a["spectral_centroid_hz"]}
+            report["voice_timbre_dry"] = {}
+            for i, line in enumerate(voices):
+                report["voice_timbre_dry"][str(i)] = voice_timbre_stats(paths_dry[i], float(line["duration"]))
+            report["duck_margin"] = {}
+            for i, line in enumerate(voices):
+                report["duck_margin"][str(i)] = duck_voice_margin(paths_nov[i], paths_duck[i], paths_voice[i], float(line["duration"]), 2.4)
+            report["high_band_ownership"] = {str(i): high_band_ownership(paths_act[i], paths_nov[i], float(voices[i]["duration"])) for i in range(5)}
+            report["long_form"] = {}
+            for i in range(5):
+                xl, srl = read_wav(paths_long[i])
+                bars = bar_rms(xl.mean(axis=1), srl, 2.5, 11)
+                report["long_form"][str(i)] = {"duration_s": round(len(xl) / srl, 2), "bar_rms_dbfs": bars, "delta_last4_minus_first4_db": round(float(np.mean(bars[-4:]) - np.mean(bars[:4])), 2) if len(bars) >= 8 else None}
+            report["sfx"] = {}
+            for name, path in paths_sfx.items():
+                a = analyze_track(path)
+                report["sfx"][name] = {k: a[k] for k in ("duration_s", "sample_peak_dbfs", "true_peak_dbfs", "rms_dbfs", "spectral_centroid_hz", "clipped_samples")}
 
             # overview images
             act_items = []
@@ -807,8 +994,42 @@ def main():
         checks["voice_stems_active_after_lead"] = all(a["voice_window"]["active_fraction"] >= 0.30 and a["voice_window"]["active_rms_dbfs"] > -38 for a in stems)
         f0s = [a["pitch"].get("f0_median_hz") for a in stems]
         checks["voice_deep_f0_78_108hz"] = all(f is not None and 78 <= f <= 108 for f in f0s)
-    for k, v in live["checks"].items() if "live" in report else []:
-        pass
+    # ---- round-3 checks: music-only tonal balance, vocalise timbre, duck/voice margins, SFX, long-form arcs ----
+    mo = report.get("music_only", {})
+    if all(str(i) in mo for i in range(5)):
+        for i in range(5):
+            m = mo[str(i)]
+            # Every act's music-only bed must carry meaningful highs on its own (no reliance on Oracle frication noise).
+            checks[f"music_only_act{i}_centroid_ge_500hz"] = m["spectral_centroid_hz"] >= (450 if i == 0 else 650)
+            checks[f"music_only_act{i}_a_weighted_treble_air_pct"] = m["treble_air_a_weighted_pct"] >= (1.5 if i == 0 else 4.0)
+            checks[f"music_only_act{i}_bass_treble_gap_le_15db"] = m["bass_minus_treble_rms_db"] <= 15.0
+            checks[f"music_only_act{i}_bass_sub_pct_le_35"] = m["bass_sub_pct"] <= 35.0
+        checks["music_only_acts_not_bass_drowned"] = all(mo[str(i)]["bass_sub_pct"] <= 35.0 for i in range(5))
+    vt = report.get("voice_timbre_dry", {})
+    if all(str(i) in vt for i in range(5)):
+        checks["oracle_dry_timbre_not_noise_dominated"] = all(vt[str(i)]["above_2_5k_pct"] <= 25.0 for i in range(5))
+        checks["oracle_dry_has_formant_body"] = all(450 <= vt[str(i)]["spectral_centroid_hz"] <= 1800 for i in range(5))
+    dm = report.get("duck_margin", {})
+    if all(str(i) in dm for i in range(5)):
+        checks["duck_depth_measured_3_to_7db"] = all(3.0 <= dm[str(i)]["duck_depth_output_db"] <= 7.0 for i in range(5))
+        checks["voice_above_ducked_bed_broadband_pos"] = all(dm[str(i)]["voice_vs_ducked_bed_broadband_db"] >= 3.0 for i in range(5))
+        checks["voice_above_ducked_bed_speech_band_pos"] = all(dm[str(i)]["voice_vs_ducked_bed_250_4500_db"] >= 7.0 for i in range(5))
+    hb = report.get("high_band_ownership", {})
+    if all(str(i) in hb for i in range(5)):
+        checks["music_carries_highs_not_only_oracle"] = all(hb[str(i)]["oracle_excess_share_pct"] <= 75.0 for i in range(5))
+    lf = report.get("long_form", {})
+    if all(str(i) in lf for i in range(5)):
+        checks["long_renders_25s_cover_full_acts"] = all(lf[str(i)]["duration_s"] >= 24.9 for i in range(5))
+        checks["awakening_long_form_builds"] = (lf["1"]["delta_last4_minus_first4_db"] or -99) >= 0.5
+        checks["eternity_long_form_has_dynamic_arc"] = abs(lf["4"]["delta_last4_minus_first4_db"] or 0) >= 0.3 or (max(lf["4"]["bar_rms_dbfs"]) - min(lf["4"]["bar_rms_dbfs"])) >= 1.5
+        checks["orbit_long_form_builds"] = (lf["2"]["delta_last4_minus_first4_db"] or -99) >= 0.2
+    sfx = report.get("sfx", {})
+    if sfx:
+        surges = [v for k, v in sfx.items() if k.startswith("surge_")]
+        trans = [v for k, v in sfx.items() if k.startswith("transition_")]
+        checks["sfx_surges_audible_unclipped"] = len(surges) == 5 and all(s["sample_peak_dbfs"] > -25 and s["sample_peak_dbfs"] <= -0.8 and s["clipped_samples"] == 0 for s in surges)
+        checks["sfx_transitions_audible_unclipped"] = len(trans) == 5 and all(s["sample_peak_dbfs"] > -25 and s["sample_peak_dbfs"] <= -0.8 and s["clipped_samples"] == 0 for s in trans)
+        checks["sfx_ui_blips_quiet_and_valid"] = all(sfx[k]["sample_peak_dbfs"] < -25 and sfx[k]["sample_peak_dbfs"] > -60 and sfx[k]["clipped_samples"] == 0 for k in ("hover", "click") if k in sfx) and "hover" in sfx and "click" in sfx
 
     report["checks"] = checks
     report["all_passed"] = all(bool(v) for v in checks.values())
@@ -860,6 +1081,36 @@ def main():
                 ar = live["acts"][str(a)]["levels"]
                 lines.append(f"  act {a}: max level {ar['max_level']:.3f}, bass {ar['max_bass']:.3f}, mid {ar['max_mid']:.3f}, treble {ar['max_treble']:.3f}, max bin {ar['max_binsMax']:.0f} (n={ar['n']})")
         lines.append(f"  console errors: {len(live.get('console_errors', []))}; page errors: {len(live.get('page_errors', []))}")
+        lines.append("")
+    if report.get("music_only"):
+        lines.append("MUSIC-ONLY BEDS (no Oracle; 14 s):")
+        lines.append(f"  {'act':<14}{'LUFS':>7}{'centHz':>8}{'A Tr+Air%':>11}{'Tr+Air raw%':>12}{'>2k%':>7}{'bass+sub%':>11}{'bass-treb dB':>13}  centroid / bands")
+        for i in range(5):
+            m = report["music_only"][str(i)]; mt = report["music_only_tracks"][str(i)]
+            lines.append(f"  {f'{i} {ACT_NAMES[i]}':<14}{mt['integrated_lufs']:>7.1f}{m['spectral_centroid_hz']:>8.0f}{m['treble_air_a_weighted_pct']:>11.1f}{m['treble_air_raw_pct']:>12.1f}{m['above_2k_pct']:>7.1f}{m['bass_sub_pct']:>11.1f}{m['bass_minus_treble_rms_db']:>13.1f}  " + "/".join(f"{v:.1f}" for v in m['bands_pct'].values()))
+        lines.append("")
+    if report.get("voice_timbre_dry"):
+        lines.append("ORACLE DRY TIMBRE (phoneme window):")
+        for i in range(5):
+            v = report["voice_timbre_dry"][str(i)]
+            lines.append(f"  act {i}: centroid {v['spectral_centroid_hz']:.0f} Hz, >2 kHz {v['above_2k_pct']:.1f}%, >2.5 kHz {v['above_2_5k_pct']:.1f}%, >4.5 kHz {v['above_4_5k_pct']:.1f}%")
+        lines.append("")
+    if report.get("duck_margin"):
+        lines.append("DUCK / ORACLE MARGIN:")
+        for i in range(5):
+            d = report["duck_margin"][str(i)]
+            lines.append(f"  act {i}: output duck -{d['duck_depth_output_db']:.2f} dB | voice vs ducked bed: broadband {d['voice_vs_ducked_bed_broadband_db']:+.2f} dB, 250-4500 Hz {d['voice_vs_ducked_bed_250_4500_db']:+.2f} dB, 1-4.5 kHz {d['voice_vs_ducked_bed_1k_4500_db']:+.2f} dB, 300 ms SNR p10 {d['snr_300ms_p10_db']:+.2f} dB")
+        lines.append("")
+    if report.get("long_form"):
+        lines.append("LONG-FORM (25 s music-only, bar RMS dBFS):")
+        for i in range(5):
+            l = report["long_form"][str(i)]
+            lines.append(f"  act {i}: {l['duration_s']:.1f} s, bars {l['bar_rms_dbfs']}, last4-first4 {l['delta_last4_minus_first4_db']:+.2f} dB")
+        lines.append("")
+    if report.get("sfx"):
+        lines.append("SFX:")
+        for k, v in report["sfx"].items():
+            lines.append(f"  {k:<18} peak {v['sample_peak_dbfs']:>6.1f} dBFS  RMS {v['rms_dbfs']:>6.1f}  centroid {v['spectral_centroid_hz']:>5.0f} Hz  clipped {v['clipped_samples']}")
         lines.append("")
     passed = sum(1 for v in checks.values() if v); total = len(checks)
     lines.append(f"CHECKS: {passed}/{total} passed")

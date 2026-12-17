@@ -1,0 +1,351 @@
+{
+  "renders": {
+    "offline_act0_genesis.wav": {
+      "opts": {
+        "act": 0,
+        "seconds": 14,
+        "includeVoice": true,
+        "sampleRate": 48000
+      },
+      "bytes": 2688044,
+      "sha256": "f3427411d9f14496e3deeb2b66c67d7f5f39e042cc4451ecc417aff1143e66c9",
+      "ref": "verify/audio/act0_genesis.wav",
+      "ref_sha256": "2bfd9cc2b15f64b68c225cc869887143f9663017717aaa886a5a4c57da61496a",
+      "identical_to_repo_artifact": false,
+      "render_s": 9.27
+    },
+    "offline_act1_awakening.wav": {
+      "opts": {
+        "act": 1,
+        "seconds": 14,
+        "includeVoice": true,
+        "sampleRate": 48000
+      },
+      "bytes": 2688044,
+      "sha256": "4d82984ca2c4494f4d0b9d9f2818c4a7241dbf768bb45b7ba5276dbda5744f46",
+      "ref": "verify/audio/act1_awakening.wav",
+      "ref_sha256": "df5037fb86c5b2e865ec5495f39a466fb1cc9bb2bc7193de1f511200cc586910",
+      "identical_to_repo_artifact": false,
+      "render_s": 18.78
+    },
+    "offline_act2_orbit.wav": {
+      "opts": {
+        "act": 2,
+        "seconds": 14,
+        "includeVoice": true,
+        "sampleRate": 48000
+      },
+      "bytes": 2688044,
+      "sha256": "973f6b4f35360495767766aec258ab453857dafcce232196cb1dddd1a08fc984",
+      "ref": "verify/audio/act2_orbit.wav",
+      "ref_sha256": "2cf1ff00af1f30b4c9513226f6f536c0b303645572dd81866e697867feec7c80",
+      "identical_to_repo_artifact": false,
+      "render_s": 29.96
+    },
+    "offline_act3_rift.wav": {
+      "opts": {
+        "act": 3,
+        "seconds": 14,
+        "includeVoice": true,
+        "sampleRate": 48000
+      },
+      "bytes": 2688044,
+      "sha256": "c8789368f68c1d9a32da2fd5786a8d800ab4bdbf05a066d256520bf609c1605b",
+      "ref": "verify/audio/act3_rift.wav",
+      "ref_sha256": "af43b6142a9822f243aaa64f6efe89fac769d4bac33f58a8a31a7b6b165a1178",
+      "identical_to_repo_artifact": false,
+      "render_s": 33.38
+    },
+    "offline_act4_eternity.wav": {
+      "opts": {
+        "act": 4,
+        "seconds": 14,
+        "includeVoice": true,
+        "sampleRate": 48000
+      },
+      "bytes": 2688044,
+      "sha256": "a7fd07dac8e6a5f681ebf37cc34ec184d82787b456bac370bbd8f08ef417a993",
+      "ref": "verify/audio/act4_eternity.wav",
+      "ref_sha256": "1566e0eb20186bec8c87f284759182ae789cf8ec43c774e672ea96ec916b4db8",
+      "identical_to_repo_artifact": false,
+      "render_s": 24.33
+    },
+    "offline_voice_act0_genesis.wav": {
+      "opts": {
+        "act": 0,
+        "seconds": 6.1,
+        "includeVoice": true,
+        "voiceOnly": true,
+        "sampleRate": 48000
+      },
+      "bytes": 1171244,
+      "sha256": "01d2e483d4557bac7b1415555c0bf2239e5e46fe55b738fb66a595a6213f395c",
+      "ref": "verify/audio/voice_act0_genesis.wav",
+      "ref_sha256": "6f2af0e4a49d9bcaa104e265842ad8b1a4dc3d39f650797b65cfb20a9b23940d",
+      "identical_to_repo_artifact": false,
+      "render_s": 1.9
+    },
+    "offline_voice_act1_awakening.wav": {
+      "opts": {
+        "act": 1,
+        "seconds": 5.45,
+        "includeVoice": true,
+        "voiceOnly": true,
+        "sampleRate": 48000
+      },
+      "bytes": 1046444,
+      "sha256": "bf8c59d68c772ead8a86c618b341b6c384aea6794bbac67bac902bb461a644bd",
+      "ref": "verify/audio/voice_act1_awakening.wav",
+      "ref_sha256": "cc359d3631d481f27ab6656b8be53b80171b4758a1858f309ccf97aa4fbc488e",
+      "identical_to_repo_artifact": false,
+      "render_s": 1.81
+    },
+    "offline_voice_act2_orbit.wav": {
+      "opts": {
+        "act": 2,
+        "seconds": 5.95,
+        "includeVoice": true,
+        "voiceOnly": true,
+        "sampleRate": 48000
+      },
+      "bytes": 1142444,
+      "sha256": "d0c513a00d9c11d16e4c89caa7b959a85ba079bf6d5de825f30b454fc3c37c32",
+      "ref": "verify/audio/voice_act2_orbit.wav",
+      "ref_sha256": "978c9ab05e35a7ae7ea376322c185d136839c4330b4d5d254533d91dc11c3d59",
+      "identical_to_repo_artifact": false,
+      "render_s": 1.73
+    },
+    "offline_voice_act3_rift.wav": {
+      "opts": {
+        "act": 3,
+        "seconds": 6.5,
+        "includeVoice": true,
+        "voiceOnly": true,
+        "sampleRate": 48000
+      },
+      "bytes": 1248044,
+      "sha256": "8118610aa830c2c83010e1c7cd832ec10f0a4fa41fdd0c5fa0d7fd041d7551d8",
+      "ref": "verify/audio/voice_act3_rift.wav",
+      "ref_sha256": "75df12bd68bc8a075cfd5486186489609e226aedcc09571c4013103f15994078",
+      "identical_to_repo_artifact": false,
+      "render_s": 2.32
+    },
+    "offline_voice_act4_eternity.wav": {
+      "opts": {
+        "act": 4,
+        "seconds": 6.85,
+        "includeVoice": true,
+        "voiceOnly": true,
+        "sampleRate": 48000
+      },
+      "bytes": 1315244,
+      "sha256": "9e37f0b29ed1086208747b8306bcb832e345703d9fabaf9a3f0a464885909ca8",
+      "ref": "verify/audio/voice_act4_eternity.wav",
+      "ref_sha256": "165ee2e91ef965f332d44f6950b742d2905e670d0e9ead7f1b18c44e01b30304",
+      "identical_to_repo_artifact": false,
+      "render_s": 2.08
+    },
+    "offline_voice_act2_orbit_dry.wav": {
+      "opts": {
+        "act": 2,
+        "seconds": 5.75,
+        "includeVoice": true,
+        "voiceOnly": true,
+        "voiceDry": true,
+        "sampleRate": 48000
+      },
+      "bytes": 1104044,
+      "sha256": "0d25864d7875e2f71701ddf3d8315c5530a8864c4b945effe9c6236259b4f391",
+      "ref": "verify/audio/voice_act2_orbit_dry.wav",
+      "ref_sha256": "8eecf8df00717285595fb70a39222cfa8bbea665cbfdce4bb7d6379c1baa9f14",
+      "identical_to_repo_artifact": false,
+      "render_s": 1.51
+    },
+    "offline_act2_orbit_novoice.wav": {
+      "opts": {
+        "act": 2,
+        "seconds": 14,
+        "includeVoice": false,
+        "sampleRate": 48000
+      },
+      "bytes": 2688044,
+      "sha256": "36d9e44f4ab9b346baa017e632145b1d1705aa91008dd8c628db1e7b0d62f539",
+      "ref": "verify/audio/act2_orbit_novoice.wav",
+      "ref_sha256": "97152e7cff27223435c2db959d57c2c4d5674a10fb7ffb20429bbd1f2d267095",
+      "identical_to_repo_artifact": false,
+      "render_s": 35.51
+    }
+  },
+  "voice_lines": [
+    {
+      "act": 0,
+      "start": 2.4,
+      "duration": 4.3,
+      "text": "Before the first light, there was the engine.",
+      "phonemes": [
+        "B",
+        "IH0",
+        "F",
+        "AO1",
+        "R",
+        "DH",
+        "AH0",
+        "F",
+        "ER1",
+        "S",
+        "T",
+        "L",
+        "AY1",
+        "T",
+        "|",
+        "DH",
+        "EH1",
+        "R",
+        "W",
+        "AH0",
+        "Z",
+        "DH",
+        "IY0",
+        "EH1",
+        "N",
+        "JH",
+        "AH0",
+        "N",
+        "||"
+      ]
+    },
+    {
+      "act": 1,
+      "start": 2.4,
+      "duration": 3.65,
+      "text": "We gave it a heart of fire.",
+      "phonemes": [
+        "W",
+        "IY1",
+        "G",
+        "EY1",
+        "V",
+        "IH1",
+        "T",
+        "AH0",
+        "HH",
+        "AA1",
+        "R",
+        "T",
+        "AH0",
+        "V",
+        "F",
+        "AY1",
+        "ER0",
+        "||"
+      ]
+    },
+    {
+      "act": 2,
+      "start": 2.4,
+      "duration": 4.15,
+      "text": "Every orbit bends the shape of time.",
+      "phonemes": [
+        "EH1",
+        "V",
+        "R",
+        "IY0",
+        "AO1",
+        "R",
+        "B",
+        "IH0",
+        "T",
+        "B",
+        "EH1",
+        "N",
+        "D",
+        "Z",
+        "DH",
+        "AH0",
+        "SH",
+        "EY1",
+        "P",
+        "AH0",
+        "V",
+        "T",
+        "AY1",
+        "M",
+        "||"
+      ]
+    },
+    {
+      "act": 3,
+      "start": 2.4,
+      "duration": 4.7,
+      "text": "Step closer. The horizon is listening.",
+      "phonemes": [
+        "S",
+        "T",
+        "EH1",
+        "P",
+        "K",
+        "L",
+        "OW1",
+        "S",
+        "ER0",
+        "||",
+        "DH",
+        "AH0",
+        "HH",
+        "ER0",
+        "AY1",
+        "Z",
+        "AH0",
+        "N",
+        "IH0",
+        "Z",
+        "L",
+        "IH1",
+        "S",
+        "AH0",
+        "N",
+        "IH0",
+        "NG",
+        "||"
+      ]
+    },
+    {
+      "act": 4,
+      "start": 2.4,
+      "duration": 5.05,
+      "text": "Made of nothing. Built to be remembered.",
+      "phonemes": [
+        "M",
+        "EY1",
+        "D",
+        "AH0",
+        "V",
+        "N",
+        "AH1",
+        "TH",
+        "IH0",
+        "NG",
+        "||",
+        "B",
+        "IH1",
+        "L",
+        "T",
+        "T",
+        "UW1",
+        "B",
+        "IY1",
+        "R",
+        "IH0",
+        "M",
+        "EH1",
+        "M",
+        "B",
+        "ER0",
+        "D",
+        "||"
+      ]
+    }
+  ],
+  "console": [],
+  "page_errors": []
+}
