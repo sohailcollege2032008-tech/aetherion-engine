@@ -1,0 +1,6 @@
+== LANDSCAPE 844x390 DPR2 high dbg=snap ==
+  ready in 8.23 s
+[shot] landscape-intro 18.9s frame=6 fps=130.68 act=2 t=3.65 ui=0 titleOp=1 cap=0 surge=0
+[shot] landscape-orbit 21.53s frame=25 fps=46.38 act=2 t=10.3 ui=1 titleOp=1 cap=0 surge=0
+[shot] landscape-caption-orbit 21.91s frame=36 fps=26.62 act=2 t=3.7 ui=1 titleOp=1 cap=1 surge=0
+DONE total 128.1 s

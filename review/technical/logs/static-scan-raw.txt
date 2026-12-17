@@ -1,0 +1,32 @@
+index.html:13:  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+index.html:14:  <link rel="stylesheet" href="css/style.css">
+index.html:61:    <a class="brand" id="brandLink" href="#" aria-label="ÆTHERION — restart engine">
+index.html:62:      <svg class="brand-sigil" aria-hidden="true"><use href="#i-sigil"/></svg>
+index.html:63:      <svg class="brand-word" viewBox="0 0 358 64" aria-hidden="true"><use href="#i-wordmark"/></svg>
+index.html:194:      <div class="intro-sigil"><svg aria-hidden="true"><use href="#i-sigil"/></svg></div>
+index.html:196:        <svg viewBox="0 0 358 64" aria-hidden="true"><use href="#i-wordmark"/></svg>
+index.html:283:    <svg class="boot-sigil" aria-hidden="true"><use href="#i-sigil"/></svg>
+index.html:292:  <svg class="fallback-word" viewBox="0 0 358 64" aria-hidden="true"><use href="#i-wordmark"/></svg>
+index.html:306:<script type="module" src="js/main.js"></script>
+favicon.svg:1:<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+favicon.svg:12:  <circle cx="40" cy="40" r="19" fill="url(#g)"/>
+js/audio.js:29: *      getLevels()                  Cheap per-frame HUD data:
+js/audio.js:1226:    for (let j = 0; j < cfg.waves.length; j++) {
+js/audio.js:1228:      osc.type = cfg.waves[j];
+js/audio.js:1564:    osc.type = b.wave;
+js/geometry.js:2:import { TAU } from './math.js';
+js/main.js:5:import {
+js/main.js:11:import { createContext, Program, RenderTarget, makeFullscreenVAO, createMesh, addInstanceBuffer } from './gl.js';
+js/main.js:12:import {
+js/main.js:16:import {
+js/main.js:22:import { ACTS, VEC_MOOD_KEYS, NUM_MOOD_KEYS, WORLD } from './acts.js';
+js/main.js:25:// Audio module (synthesised locally; dynamic import keeps the visuals alive
+js/main.js:37:  const mod = await import('./audio.js');
+js/main.js:117:    this.waves = [];
+js/main.js:937:    if (opts.wave !== false) {
+js/main.js:938:      this.waves.push({ t: 0, dur: 1.42, gain: 0.72 + 0.28 * s });
+js/main.js:939:      if (this.waves.length > 5) this.waves.shift();
+js/main.js:1227:    for (const w of this.waves) w.t += dt / w.dur;
+js/main.js:1228:    if (this.waves.length) this.waves = this.waves.filter((w) => w.t < 1);
+js/main.js:1425:    if (this.waves.length) {
+js/main.js:1428:      for (const w of this.waves) {

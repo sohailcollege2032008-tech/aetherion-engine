@@ -1,0 +1,611 @@
+{
+  "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+  "started": "2026-12-17 08:46:16",
+  "checks": {
+    "boot.ready_within_60s": true,
+    "boot.webgl2_hdr": true,
+    "boot.programs_14": true,
+    "boot.counts": true,
+    "boot.quality_low_requested": true,
+    "requests.10_same_origin_static": true,
+    "console.clean_on_boot": true,
+    "intro.attract_state": true,
+    "intro.hud_inert": true,
+    "intro.cta_inside_viewport": true,
+    "intro.cta_geometry_ok": true,
+    "title.focus_trap_cycles_inside": true,
+    "title.hud_inert_confirmed": true,
+    "skip_enter.keyboard_enters_act3": true,
+    "skip_enter.modal_semantics": true,
+    "audio.running_and_non_silent": true,
+    "audio.not_muted_after_enter": true,
+    "caption.orbit_appears_synced": true,
+    "acts.keys_1_to_5": true,
+    "tour.manual_key_pauses_auto": true,
+    "acts.arrows_and_wrap": true,
+    "acts.timeline_click": true,
+    "tour.key_toggle_A": true,
+    "surge.space_key": true,
+    "surge.canvas_click": true,
+    "camera.drag_orbit": true,
+    "camera.wheel_zoom": true,
+    "camera.reset_R": true,
+    "camera.doubleclick_reset": true,
+    "audio.mute_key": true,
+    "audio.unmute_key": true,
+    "audio.mute_button_click": true,
+    "manifesto.opens_with_inert_bg_and_focus": true,
+    "manifesto.oracle_copy_honest": true,
+    "manifesto.stats_claims_present": true,
+    "manifesto.focus_trap": true,
+    "manifesto.auto_tour_button": true,
+    "manifesto.esc_close_restores_focus": true,
+    "manifesto.open_close_buttons": true,
+    "manifesto.backdrop_close": true,
+    "ui.hide_H_after_transition": true,
+    "ui.show_H_after_transition": true,
+    "ui.show_reveal_button": false,
+    "ui.esc_restores": true,
+    "console.zero_errors_full_run": true
+  },
+  "details": {
+    "boot.ready_within_60s": {
+      "boot_s": 8.8,
+      "frames": 3
+    },
+    "boot.webgl2_hdr": {
+      "hdr": true,
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "boot.programs_14": {
+      "progCount": 14
+    },
+    "boot.counts": {
+      "disk": 6800,
+      "dust": 620,
+      "stars": 1900,
+      "streaks": 300,
+      "shards": 150,
+      "ticks": 108
+    },
+    "boot.quality_low_requested": {
+      "quality": "low",
+      "softwareGL": true,
+      "scale": 0.62
+    },
+    "requests.10_same_origin_static": {
+      "count": 10,
+      "urls": [
+        "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+        "https://aetherion.sohail-remote.top/css/style.css",
+        "https://aetherion.sohail-remote.top/js/main.js",
+        "https://aetherion.sohail-remote.top/js/math.js",
+        "https://aetherion.sohail-remote.top/js/gl.js",
+        "https://aetherion.sohail-remote.top/js/geometry.js",
+        "https://aetherion.sohail-remote.top/js/shaders.js",
+        "https://aetherion.sohail-remote.top/js/acts.js",
+        "https://aetherion.sohail-remote.top/js/audio.js",
+        "https://aetherion.sohail-remote.top/favicon.svg"
+      ]
+    },
+    "console.clean_on_boot": {
+      "console": [],
+      "page_errors": []
+    },
+    "intro.attract_state": {
+      "bodyClass": "is-intro is-soft is-muted is-ready"
+    },
+    "intro.hud_inert": {
+      "uiInert": true,
+      "aboutInert": true,
+      "introInert": false
+    },
+    "intro.cta_inside_viewport": {
+      "vis": "visible",
+      "disp": "block",
+      "op": "1",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "fs": "16px"
+    },
+    "intro.cta_geometry": {
+      "enter": {
+        "x": 62,
+        "y": 564,
+        "w": 275,
+        "h": 71,
+        "fs": "16px"
+      },
+      "skip": {
+        "x": 352,
+        "y": 564,
+        "w": 174,
+        "h": 71,
+        "fs": "16px"
+      },
+      "vw": 1440,
+      "vh": 900
+    },
+    "intro.cta_geometry_ok": {
+      "enter": {
+        "x": 62,
+        "y": 564,
+        "w": 275,
+        "h": 71,
+        "fs": "16px"
+      },
+      "skip": {
+        "x": 352,
+        "y": 564,
+        "w": 174,
+        "h": 71,
+        "fs": "16px"
+      },
+      "vw": 1440,
+      "vh": 900
+    },
+    "title_focus_sequence": [
+      "enterBtn",
+      "skipBtn",
+      "enterBtn",
+      "skipBtn",
+      "enterBtn"
+    ],
+    "title.focus_trap_cycles_inside": [
+      "enterBtn",
+      "skipBtn",
+      "enterBtn",
+      "skipBtn",
+      "enterBtn"
+    ],
+    "skip_enter.keyboard_enters_act3": {
+      "attract": false,
+      "actIndex": 2,
+      "heroTitle": "Orbit",
+      "activeId": "BODY"
+    },
+    "skip_enter.modal_semantics": {
+      "introInert": true,
+      "uiInert": false,
+      "introAria": "true"
+    },
+    "audio.running_and_non_silent": {
+      "ctxState": "running",
+      "level": 0.0335,
+      "bass": 0.3486,
+      "mid": 0.1448,
+      "treble": 0,
+      "audioStarted": true,
+      "soundPressed": "true"
+    },
+    "audio.not_muted_after_enter": {
+      "audioMuted": false,
+      "engine": false,
+      "bodyClass": "is-soft is-ready is-entered"
+    },
+    "caption.orbit_appears_synced": {
+      "actTime": 2.549900000000002,
+      "wall_since_entry": 0.34,
+      "captionText": "“Every orbit bends the shape of time.”",
+      "captionLabel": "THE ORACLE // TRANSMISSION 03"
+    },
+    "acts_keys": [
+      {
+        "key": "1",
+        "actIndex": 0,
+        "title": "Genesis",
+        "heroKicker": "ACT I — THE VOID",
+        "audioAct": 0,
+        "autoTour": false,
+        "timelineActive": [
+          "0"
+        ],
+        "captionLabel": "THE ORACLE // TRANSMISSION 01"
+      },
+      {
+        "key": "2",
+        "actIndex": 1,
+        "title": "Awakening",
+        "heroKicker": "ACT II — IGNITION",
+        "audioAct": 1,
+        "autoTour": false,
+        "timelineActive": [
+          "1"
+        ],
+        "captionLabel": "THE ORACLE // TRANSMISSION 02"
+      },
+      {
+        "key": "3",
+        "actIndex": 2,
+        "title": "Orbit",
+        "heroKicker": "ACT III — ORBIT",
+        "audioAct": 2,
+        "autoTour": false,
+        "timelineActive": [
+          "2"
+        ],
+        "captionLabel": "THE ORACLE // TRANSMISSION 03"
+      },
+      {
+        "key": "4",
+        "actIndex": 3,
+        "title": "Rift",
+        "heroKicker": "ACT IV — THE RIFT",
+        "audioAct": 3,
+        "autoTour": false,
+        "timelineActive": [
+          "3"
+        ],
+        "captionLabel": "THE ORACLE // TRANSMISSION 04"
+      },
+      {
+        "key": "5",
+        "actIndex": 4,
+        "title": "Eternity",
+        "heroKicker": "ACT V — ETERNITY",
+        "audioAct": 4,
+        "autoTour": false,
+        "timelineActive": [
+          "4"
+        ],
+        "captionLabel": "THE ORACLE // TRANSMISSION 05"
+      }
+    ],
+    "acts.keys_1_to_5": [
+      {
+        "key": "1",
+        "actIndex": 0,
+        "title": "Genesis",
+        "heroKicker": "ACT I — THE VOID",
+        "audioAct": 0,
+        "autoTour": false,
+        "timelineActive": [
+          "0"
+        ],
+        "captionLabel": "THE ORACLE // TRANSMISSION 01"
+      },
+      {
+        "key": "2",
+        "actIndex": 1,
+        "title": "Awakening",
+        "heroKicker": "ACT II — IGNITION",
+        "audioAct": 1,
+        "autoTour": false,
+        "timelineActive": [
+          "1"
+        ],
+        "captionLabel": "THE ORACLE // TRANSMISSION 02"
+      },
+      {
+        "key": "3",
+        "actIndex": 2,
+        "title": "Orbit",
+        "heroKicker": "ACT III — ORBIT",
+        "audioAct": 2,
+        "autoTour": false,
+        "timelineActive": [
+          "2"
+        ],
+        "captionLabel": "THE ORACLE // TRANSMISSION 03"
+      },
+      {
+        "key": "4",
+        "actIndex": 3,
+        "title": "Rift",
+        "heroKicker": "ACT IV — THE RIFT",
+        "audioAct": 3,
+        "autoTour": false,
+        "timelineActive": [
+          "3"
+        ],
+        "captionLabel": "THE ORACLE // TRANSMISSION 04"
+      },
+      {
+        "key": "5",
+        "actIndex": 4,
+        "title": "Eternity",
+        "heroKicker": "ACT V — ETERNITY",
+        "audioAct": 4,
+        "autoTour": false,
+        "timelineActive": [
+          "4"
+        ],
+        "captionLabel": "THE ORACLE // TRANSMISSION 05"
+      }
+    ],
+    "tour.manual_key_pauses_auto": {
+      "auto_before": true,
+      "auto_after": false
+    },
+    "acts.arrows_and_wrap": {
+      "right_from_4": 0,
+      "left_from_0": 4,
+      "left_from_4": 3
+    },
+    "acts.timeline_click": {
+      "actIndex": 1,
+      "title": "Awakening",
+      "autoTour": false
+    },
+    "tour.key_toggle_A": {
+      "after_first": true,
+      "after_second": false,
+      "autoState": "AUTO OFF",
+      "toast": "CINEMATIC TOUR — PAUSED · YOU DRIVE"
+    },
+    "surge.space_key": {
+      "before": {
+        "sc": 0,
+        "ca": 0,
+        "body": false
+      },
+      "after": {
+        "sc": 1,
+        "ca": 1,
+        "body": true
+      },
+      "surge": 1
+    },
+    "surge.canvas_click": {
+      "before": {
+        "sc": 1,
+        "ca": 1
+      },
+      "after": {
+        "sc": 2,
+        "ca": 2,
+        "body": true
+      },
+      "surge": 0.807,
+      "bodyClass": "is-soft is-ready is-entered is-surging"
+    },
+    "camera.drag_orbit": {
+      "yaw": {
+        "before": 0,
+        "after": -0.616
+      },
+      "pitch": {
+        "before": 0,
+        "after": 0.126
+      },
+      "surgeAfter": 0.061
+    },
+    "camera.wheel_zoom": {
+      "before": 1,
+      "after": 0.7692
+    },
+    "camera.reset_R": {
+      "yaw": 0,
+      "pitch": 0,
+      "zoom": 1,
+      "toast": "VIEW RECALIBRATED"
+    },
+    "camera.doubleclick_reset": {
+      "draggedYaw": -0.44,
+      "afterDblYaw": 0,
+      "toast": "VIEW RECALIBRATED"
+    },
+    "audio.mute_key": {
+      "mutedState": {
+        "audioMuted": true,
+        "engine": true,
+        "pressed": "false",
+        "label": "Enable sound (M)",
+        "level": 0,
+        "bodyClass": "is-soft is-ready is-entered is-muted",
+        "status": "ENGINE ACTIVE // SILENT"
+      }
+    },
+    "audio.unmute_key": {
+      "audioMuted": false,
+      "pressed": "true",
+      "levelAfterRestore": 0.1106,
+      "bassAfterRestore": 0.5469,
+      "soundLabel": "Mute sound (M)"
+    },
+    "audio.mute_button_click": {
+      "click1": true,
+      "click2": false
+    },
+    "manifesto_text_excerpt": {
+      "has_vocalise": true,
+      "has_not_speech_engine": true,
+      "has_no_tts": true,
+      "stats": "14\nHAND-WRITTEN GL PROGRAMS\n9,320\nLIVE POINTS OF LIGHT\n150\nINSTANCED OBSIDIAN SHARDS\n0\nEXTERNAL REQUESTS"
+    },
+    "manifesto.opens_with_inert_bg_and_focus": {
+      "aboutOpen": true,
+      "uiInert": true,
+      "aboutInert": false,
+      "activeId": "aboutClose",
+      "aboutAria": "false"
+    },
+    "manifesto.oracle_copy_honest": {
+      "has_vocalise": true,
+      "has_not_speech_engine": true,
+      "has_no_tts": true,
+      "stats": "14\nHAND-WRITTEN GL PROGRAMS\n9,320\nLIVE POINTS OF LIGHT\n150\nINSTANCED OBSIDIAN SHARDS\n0\nEXTERNAL REQUESTS"
+    },
+    "manifesto.stats_claims_present": "14\nHAND-WRITTEN GL PROGRAMS\n9,320\nLIVE POINTS OF LIGHT\n150\nINSTANCED OBSIDIAN SHARDS\n0\nEXTERNAL REQUESTS",
+    "about_focus_sequence": [
+      "aboutClose",
+      {
+        "id": "aboutAutoBtn",
+        "inside": true
+      },
+      {
+        "id": "aboutClose",
+        "inside": true
+      },
+      {
+        "id": "aboutAutoBtn",
+        "inside": true
+      },
+      {
+        "id": "aboutClose",
+        "inside": true
+      }
+    ],
+    "manifesto.focus_trap": [
+      "aboutClose",
+      {
+        "id": "aboutAutoBtn",
+        "inside": true
+      },
+      {
+        "id": "aboutClose",
+        "inside": true
+      },
+      {
+        "id": "aboutAutoBtn",
+        "inside": true
+      },
+      {
+        "id": "aboutClose",
+        "inside": true
+      }
+    ],
+    "manifesto.auto_tour_button": {
+      "pre": false,
+      "on": {
+        "autoTour": true,
+        "text": "AUTO TOUR · ON",
+        "pressed": "true"
+      },
+      "off": {
+        "autoTour": false,
+        "text": "AUTO TOUR · OFF",
+        "pressed": "false"
+      }
+    },
+    "manifesto.esc_close_restores_focus": {
+      "aboutOpen": false,
+      "aria": "true",
+      "aboutInert": true,
+      "uiInert": false,
+      "activeId": "aboutBtn"
+    },
+    "manifesto.open_close_buttons": {
+      "opened": true,
+      "afterCloseOpen": false,
+      "activeId": "aboutBtn"
+    },
+    "manifesto.backdrop_close": {
+      "aboutOpen": false,
+      "activeId": "aboutBtn"
+    },
+    "ui.hide_H_after_transition": {
+      "uiHidden": true,
+      "uiVis": {
+        "vis": "hidden",
+        "disp": "block",
+        "op": "0",
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "fs": "16px"
+      },
+      "revealVis": {
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "x": 1240,
+        "y": 840,
+        "w": 139,
+        "h": 32,
+        "fs": "8px"
+      },
+      "revealText": "H · SHOW INTERFACE"
+    },
+    "ui_reveal_geometry": {
+      "vis": "visible",
+      "disp": "block",
+      "op": "1",
+      "x": 1240,
+      "y": 840,
+      "w": 139,
+      "h": 32,
+      "fs": "8px"
+    },
+    "ui.show_H_after_transition": {
+      "uiHidden": false,
+      "uiVis": {
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "fs": "16px"
+      }
+    },
+    "ui.show_reveal_button": {
+      "uiHidden": false,
+      "activeId": "BODY"
+    },
+    "ui.esc_restores": {
+      "uiHidden": false
+    },
+    "console.zero_errors_full_run": {
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "console_all": [],
+      "requests_total": 11
+    }
+  },
+  "console": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "requests": [
+    {
+      "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+      "type": "document"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/css/style.css",
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/main.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/math.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/gl.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/geometry.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/shaders.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/acts.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/audio.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/favicon.svg",
+      "type": "other"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/favicon.svg",
+      "type": "other"
+    }
+  ],
+  "finished": "2026-12-17 08:49:02"
+}

@@ -1,0 +1,19 @@
+== LIVE DEFAULT INTRO 1440x900 (no query) ==
+  ready in 5.64 s
+[shot] live-default-intro 5.02s frame=6 fps=130.09 act=2 t=10.28 ui=0 titleOp=1 cap=0 surge=0
+== DESKTOP 1440x900 DPR1 HIGH dbg=snap ==
+  ready in 6.83 s
+[shot] desktop-intro 6.45s frame=6 fps=129.72 act=2 t=3.7 ui=0 titleOp=1 cap=0 surge=0
+[shot] desktop-intro-hover-cta 7.2s frame=12 fps=89.71 act=2 t=4.3 ui=0 titleOp=1 cap=0 surge=0
+[shot] desktop-act1-genesis 12.87s frame=33 fps=26.93 act=0 t=10.3 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-act2-awakening 10.02s frame=42 fps=15.66 act=1 t=10.4 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-act3-orbit 12.69s frame=50 fps=9.78 act=2 t=10.3 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-act4-rift 10.41s frame=58 fps=7.67 act=3 t=10.3 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-act5-eternity 9.7s frame=65 fps=5.12 act=4 t=10.3 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-caption-orbit 8.45s frame=73 fps=3.29 act=2 t=3.7 ui=1 titleOp=1 cap=1 surge=0
+[shot] desktop-surge-orbit 7.64s frame=81 fps=2.65 act=2 t=10.4 ui=1 titleOp=1 cap=0 surge=0.807
+[shot] desktop-hover-control 7.9s frame=90 fps=1.79 act=2 t=10.5 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-manifesto-top 9.45s frame=99 fps=1.28 act=2 t=11.1 ui=1 titleOp=1 cap=0 surge=0
+[shot] desktop-manifesto-bottom 11.31s frame=103 fps=1.63 act=2 t=11.1 ui=1 titleOp=1 cap=0 surge=0
+about scroll {'top': 233, 'h': 1133, 'ch': 900}
+DONE total 226.0 s

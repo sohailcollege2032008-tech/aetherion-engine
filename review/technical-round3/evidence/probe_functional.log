@@ -1,0 +1,109 @@
+PROBE FUNCTIONAL: 44/52 passed
+PASS desktop_boot_ready_low
+PASS desktop_initial_attract_state
+PASS no_audiocontext_before_gesture
+PASS intro_focus_trap_cycles_buttons
+PASS keyboard_space_skip_enters_orbit
+PASS enter_inerts_intro_uninerts_hud
+FAIL audio_running_and_non_silent_after_skip  [null]
+PASS keys_1_to_5_switch_all_acts
+PASS arrow_keys_switch_acts
+PASS timeline_click_act_and_pauses_autotour
+PASS manual_key_nav_pauses_autotour
+PASS caption_visible_on_orbit
+FAIL caption_follows_audio_session_clock_not_wall  [wall_dt=5.00s audio_session_dt=2.74s actTime=2.46s session=2.74s delta=-0.28s]
+PASS caption_hides_after_voice_window
+FAIL autotour_advances_at_act_end  [None]
+FAIL autotour_paused_no_advance  [act=1 actTime=2.54 autoTour=True]
+PASS manifesto_opens_focus_close_inerts_hud
+PASS manifesto_focus_trap
+FAIL manifesto_auto_tour_button_toggles  [AUTO TOUR · OFF -> AUTO TOUR · ON -> AUTO TOUR · OFF]
+FAIL manifesto_clock_and_audio_continue_autotour_waits  [act 1->1 actTime 21.20->22.86 (would have advanced at 22) session_dt=0.90 wall_dt=1.34 level=0.309 ctx=running]
+PASS manifesto_escape_closes_restores_focus_inert
+FAIL autotour_advances_after_manifesto_closed  [None]
+PASS hide_ui_shows_reveal_pill_44px_9_5px
+PASS reveal_pill_click_restores_ui
+PASS mute_key_mutes_levels_and_relabels
+PASS unmute_key_restores_audio
+PASS sound_button_toggles_mute
+PASS canvas_click_triggers_surge
+PASS space_key_triggers_surge
+PASS drag_orbits_camera
+PASS wheel_zooms_camera
+PASS r_key_resets_view
+PASS double_click_resets_view
+PASS desktop_no_csp_violations
+PASS desktop_no_page_errors
+PASS desktop_no_console_errors
+PASS desktop_requests_all_same_origin
+PASS desktop_no_failed_requests
+PASS reduced_motion_autotour_off_before_enter
+FAIL reduced_motion_camera_static_incl_targetY  [{"drift": {"yaw": 0.0, "pitch": 0.0, "dist": 0.0, "targetY": 0.0, "targetX": 0.0, "fov": 0.4980116180851013}, "actTime_advance": 3.4394557823129253}]
+PASS reduced_motion_no_autotour_advance_at_act_end
+PASS reduced_motion_css_animations_disabled
+PASS tour0_query_disables_autotour
+PASS tour0_no_console_errors
+PASS webgl2_unavailable_shows_graceful_fallback
+PASS webgl2_fallback_no_page_errors
+PASS shader_compile_error_shows_fallback_with_detail
+PASS shader_compile_error_no_uncaught_pageerror
+PASS no_audiocontext_visuals_still_work_and_status_silent
+PASS no_audiocontext_no_page_errors
+PASS nojs_shows_noscript_enable_message
+PASS zero_external_requests_all_contexts
+notes keys: {'caption_clock': {'wall_dt': 4.998, 'session_dt': 2.744, 'actTime_at_visible': 2.464, 'session_at_visible': 2.744, 'delta': -0.28, 'caption': '“Every orbit bends the shape of time.”'}, 'intro_tab_cycle': ['skipBtn', 'enterBtn', 'skipBtn', 'enterBtn'], 'manifesto_tab_cycle': ['aboutAutoBtn', 'aboutClose', 'aboutAutoBtn', 'aboutClose'], 'desktop_requests_unique': ['/?quality=low&adaptive=0', '/css/style.css', '/favicon.svg', '/js/acts.js', '/js/audio.js', '/js/geometry.js', '/js/gl.js', '/js/main.js', '/js/math.js', '/js/shaders.js'], 'console_warnings_desktop': [{'page': 'desktop', 'type': 'warning', 'text': 'Oscillator.frequency.value 23502 outside nominal range [-22050, 22050]; value will be clamped.'}, {'page': 'desktop', 'type': 'warning', 'text': 'Oscillator.frequency.value 24899.6 outside nominal range [-22050, 22050]; value will be clamped.'}]}
+all checks: {
+"desktop_boot_ready_low": true,
+"desktop_initial_attract_state": true,
+"no_audiocontext_before_gesture": true,
+"intro_focus_trap_cycles_buttons": true,
+"keyboard_space_skip_enters_orbit": true,
+"enter_inerts_intro_uninerts_hud": true,
+"audio_running_and_non_silent_after_skip": false,
+"keys_1_to_5_switch_all_acts": true,
+"arrow_keys_switch_acts": true,
+"timeline_click_act_and_pauses_autotour": true,
+"manual_key_nav_pauses_autotour": true,
+"caption_visible_on_orbit": true,
+"caption_follows_audio_session_clock_not_wall": false,
+"caption_hides_after_voice_window": true,
+"autotour_advances_at_act_end": false,
+"autotour_paused_no_advance": false,
+"manifesto_opens_focus_close_inerts_hud": true,
+"manifesto_focus_trap": true,
+"manifesto_auto_tour_button_toggles": false,
+"manifesto_clock_and_audio_continue_autotour_waits": false,
+"manifesto_escape_closes_restores_focus_inert": true,
+"autotour_advances_after_manifesto_closed": false,
+"hide_ui_shows_reveal_pill_44px_9_5px": true,
+"reveal_pill_click_restores_ui": true,
+"mute_key_mutes_levels_and_relabels": true,
+"unmute_key_restores_audio": true,
+"sound_button_toggles_mute": true,
+"canvas_click_triggers_surge": true,
+"space_key_triggers_surge": true,
+"drag_orbits_camera": true,
+"wheel_zooms_camera": true,
+"r_key_resets_view": true,
+"double_click_resets_view": true,
+"desktop_no_csp_violations": true,
+"desktop_no_page_errors": true,
+"desktop_no_console_errors": true,
+"desktop_requests_all_same_origin": true,
+"desktop_no_failed_requests": true,
+"reduced_motion_autotour_off_before_enter": true,
+"reduced_motion_camera_static_incl_targetY": false,
+"reduced_motion_no_autotour_advance_at_act_end": true,
+"reduced_motion_css_animations_disabled": true,
+"tour0_query_disables_autotour": true,
+"tour0_no_console_errors": true,
+"webgl2_unavailable_shows_graceful_fallback": true,
+"webgl2_fallback_no_page_errors": true,
+"shader_compile_error_shows_fallback_with_detail": true,
+"shader_compile_error_no_uncaught_pageerror": true,
+"no_audiocontext_visuals_still_work_and_status_silent": true,
+"no_audiocontext_no_page_errors": true,
+"nojs_shows_noscript_enable_message": true,
+"zero_external_requests_all_contexts": true
+}
+EXIT=0

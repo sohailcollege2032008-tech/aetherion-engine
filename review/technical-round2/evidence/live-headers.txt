@@ -1,0 +1,15 @@
+HTTP/2 200 
+accept-ranges: bytes
+alt-svc: h3=":443"; ma=2592000
+cache-control: public, max-age=300
+content-type: text/html; charset=utf-8
+etag: "dnmizrkjbh67-dad"
+last-modified: Wed, 16 Dec 2026 22:54:55 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000
+vary: Accept-Encoding
+x-content-type-options: nosniff
+content-length: 17221
+date: Thu, 17 Dec 2026 00:30:11 GMT
+

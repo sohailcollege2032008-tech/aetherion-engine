@@ -1,0 +1,2050 @@
+{
+  "main": {
+    "checks": {
+      "semantics.landmarks_and_lang": false,
+      "semantics.canvas_role_label": true,
+      "semantics.buttons_have_names": true,
+      "semantics.dialogs_modal_labelled": false,
+      "semantics.live_regions": true,
+      "semantics.noscript_present": true,
+      "focus.visible_outline_on_cta": true,
+      "focus.hud_tab_order_and_outline": false,
+      "a11y.hidden_ui_only_reveal_tabbable_and_keyboard_restore": true,
+      "microtype.desktop_floor_9_5_claim_check": false,
+      "console.clean_local": true
+    },
+    "details": {
+      "semantics_intro": {
+        "lang": "en",
+        "title": "ÆTHERION — Orbit · The Impossible Engine",
+        "counts": {
+          "main": 1,
+          "header": 1,
+          "nav": 1,
+          "aside": 1,
+          "footer": 1,
+          "section": 1,
+          "dialog": 0,
+          "h1": 2,
+          "h2": 2,
+          "h3": 3
+        },
+        "dialogs": [
+          {
+            "id": "intro",
+            "modal": "true",
+            "labelledby": "introTitle",
+            "label": "",
+            "hidden": null,
+            "inert": false
+          },
+          {
+            "id": "about",
+            "modal": "true",
+            "labelledby": "aboutTitle",
+            "label": "Nothing here wasdownloaded.",
+            "hidden": "true",
+            "inert": true
+          }
+        ],
+        "canvas": {
+          "role": "img",
+          "label": "ÆTHERION: a luminous cosmic engine — a plasma core encircled by five engraved armillary rings, obsidian shards and a spinning accretion disk above a dark reflecting sea."
+        },
+        "live": [
+          {
+            "id": "hero",
+            "role": null,
+            "live": "polite"
+          },
+          {
+            "id": "caption",
+            "role": "status",
+            "live": "polite"
+          },
+          {
+            "id": "boot",
+            "role": "status",
+            "live": "polite"
+          },
+          {
+            "id": "toast",
+            "role": "status",
+            "live": "polite"
+          }
+        ],
+        "buttonsMissingName": [],
+        "focusableInHidden": [
+          "uiReveal"
+        ],
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Orbit",
+            "inert": true,
+            "ariaHidden": false,
+            "hiddenAttr": false
+          },
+          {
+            "tag": "H1",
+            "text": "ÆTHERION",
+            "inert": false,
+            "ariaHidden": false,
+            "hiddenAttr": false
+          },
+          {
+            "tag": "H2",
+            "text": "Nothing here wasdownloaded.",
+            "inert": true,
+            "ariaHidden": true,
+            "hiddenAttr": false
+          },
+          {
+            "tag": "H3",
+            "text": "THE RENDERER",
+            "inert": true,
+            "ariaHidden": true,
+            "hiddenAttr": false
+          },
+          {
+            "tag": "H3",
+            "text": "THE SCORE & THE ORACLE",
+            "inert": true,
+            "ariaHidden": true,
+            "hiddenAttr": false
+          },
+          {
+            "tag": "H3",
+            "text": "THE CONTROLS",
+            "inert": true,
+            "ariaHidden": true,
+            "hiddenAttr": false
+          },
+          {
+            "tag": "H2",
+            "text": "THE ENGINE NEEDS WEBGL2",
+            "inert": false,
+            "ariaHidden": false,
+            "hiddenAttr": false
+          }
+        ],
+        "notInertVisibleOutside": [
+          {
+            "id": "enterBtn",
+            "name": "BEGIN THE RITUAL Enter the Eng"
+          },
+          {
+            "id": "skipBtn",
+            "name": "SKIP PROLOGUE Enter at Act III"
+          }
+        ],
+        "metaViewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+        "hasNoscript": true,
+        "noscriptText": "<div class=\"noscript\">ÆTHERION is a live instrument built from JavaScript. Pleas"
+      },
+      "semantics.landmarks_and_lang": {
+        "lang": "en",
+        "counts": {
+          "main": 1,
+          "header": 1,
+          "nav": 1,
+          "aside": 1,
+          "footer": 1,
+          "section": 1,
+          "dialog": 0,
+          "h1": 2,
+          "h2": 2,
+          "h3": 3
+        },
+        "title": "ÆTHERION — Orbit · The Impossible Engine"
+      },
+      "semantics.canvas_role_label": {
+        "role": "img",
+        "label": "ÆTHERION: a luminous cosmic engine — a plasma core encircled by five engraved armillary rings, obsidian shards and a spinning accretion disk above a dark reflecting sea."
+      },
+      "semantics.buttons_have_names": [],
+      "semantics.dialogs_modal_labelled": [
+        {
+          "id": "intro",
+          "modal": "true",
+          "labelledby": "introTitle",
+          "label": "",
+          "hidden": null,
+          "inert": false
+        },
+        {
+          "id": "about",
+          "modal": "true",
+          "labelledby": "aboutTitle",
+          "label": "Nothing here wasdownloaded.",
+          "hidden": "true",
+          "inert": true
+        }
+      ],
+      "semantics.live_regions": [
+        {
+          "id": "hero",
+          "role": null,
+          "live": "polite"
+        },
+        {
+          "id": "caption",
+          "role": "status",
+          "live": "polite"
+        },
+        {
+          "id": "boot",
+          "role": "status",
+          "live": "polite"
+        },
+        {
+          "id": "toast",
+          "role": "status",
+          "live": "polite"
+        }
+      ],
+      "semantics.noscript_present": "<div class=\"noscript\">ÆTHERION is a live instrument built from JavaScript. Pleas",
+      "focus.visible_outline_on_cta": {
+        "enter": {
+          "id": "enterBtn",
+          "fv": true,
+          "outline": "solid 1px rgb(255, 209, 119)",
+          "offset": "4px"
+        },
+        "skip": {
+          "id": "skipBtn",
+          "fv": true,
+          "outline": "solid 1px rgb(255, 209, 119)",
+          "offset": "4px"
+        }
+      },
+      "text_intro": [
+        {
+          "text": "VOL. 01 — A REAL-TIME ARTIFACT",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "eyebrow",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 60,
+          "y": 28
+        },
+        {
+          "text": "NO LIBRARIES · NO ASSETS · NO SAMPLES",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "eyebrow eyebrow-right",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "op": 1,
+          "x": 1094,
+          "y": 28
+        },
+        {
+          "text": "THE IMPOSSIBLE ENGINE",
+          "tag": "P",
+          "id": null,
+          "cls": "intro-sub",
+          "fs": 12,
+          "fw": "500",
+          "color": "rgb(255, 209, 119)",
+          "op": 1,
+          "x": 64,
+          "y": 391
+        },
+        {
+          "text": "A living instrument of light, gravity and sound — forged fro",
+          "tag": "P",
+          "id": null,
+          "cls": "intro-desc",
+          "fs": 17,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.88)",
+          "op": 1,
+          "x": 64,
+          "y": 432
+        },
+        {
+          "text": "BEGIN THE RITUAL",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "btn-kicker",
+          "fs": 9,
+          "fw": "600",
+          "color": "rgb(10, 8, 3)",
+          "op": 0.72,
+          "x": 84,
+          "y": 562
+        },
+        {
+          "text": "Enter the Engine",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "btn-main",
+          "fs": 27,
+          "fw": "400",
+          "color": "rgb(10, 8, 3)",
+          "op": 1,
+          "x": 84,
+          "y": 580
+        },
+        {
+          "text": "SKIP PROLOGUE",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "btn-kicker",
+          "fs": 9,
+          "fw": "500",
+          "color": "rgb(124, 247, 255)",
+          "op": 0.95,
+          "x": 370,
+          "y": 564
+        },
+        {
+          "text": "Enter at Act III — Orbit",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "btn-ghost-main",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.9)",
+          "op": 1,
+          "x": 370,
+          "y": 583
+        },
+        {
+          "text": "HEADPHONES RECOMMENDED · SOUND + ORACLE VOICE SYNTHESISED LI",
+          "tag": "P",
+          "id": null,
+          "cls": "intro-note",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.72)",
+          "op": 1,
+          "x": 64,
+          "y": 643
+        },
+        {
+          "text": "RENDERER",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.64)",
+          "op": 1,
+          "x": 60,
+          "y": 839
+        },
+        {
+          "text": "RAW WEBGL2",
+          "tag": "B",
+          "id": null,
+          "cls": "",
+          "fs": 10,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.92)",
+          "op": 1,
+          "x": 60,
+          "y": 857
+        },
+        {
+          "text": "GEOMETRY",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.64)",
+          "op": 1,
+          "x": 166,
+          "y": 839
+        },
+        {
+          "text": "100% PROCEDURAL",
+          "tag": "B",
+          "id": null,
+          "cls": "",
+          "fs": 10,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.92)",
+          "op": 1,
+          "x": 166,
+          "y": 857
+        },
+        {
+          "text": "AUDIO + VOICE",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.64)",
+          "op": 1,
+          "x": 308,
+          "y": 839
+        },
+        {
+          "text": "GENERATIVE / FORMANT",
+          "tag": "B",
+          "id": null,
+          "cls": "",
+          "fs": 10,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.92)",
+          "op": 1,
+          "x": 308,
+          "y": 857
+        },
+        {
+          "text": "EXTERNAL FILES",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.64)",
+          "op": 1,
+          "x": 486,
+          "y": 839
+        },
+        {
+          "text": "0 BYTES",
+          "tag": "B",
+          "id": null,
+          "cls": "",
+          "fs": 10,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.92)",
+          "op": 1,
+          "x": 486,
+          "y": 857
+        },
+        {
+          "text": "AN ORIGINAL WORK · MMXXVI",
+          "tag": "DIV",
+          "id": null,
+          "cls": "intro-credit",
+          "fs": 8.5,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.6)",
+          "op": 1,
+          "x": 1209,
+          "y": 857
+        }
+      ],
+      "desktop_intro_below_9_5": [
+        [
+          8.5,
+          "AN ORIGINAL WORK · MMXXVI"
+        ],
+        [
+          9,
+          "BEGIN THE RITUAL"
+        ],
+        [
+          9,
+          "SKIP PROLOGUE"
+        ],
+        [
+          9,
+          "RENDERER"
+        ],
+        [
+          9,
+          "GEOMETRY"
+        ],
+        [
+          9,
+          "AUDIO + VOICE"
+        ],
+        [
+          9,
+          "EXTERNAL FILES"
+        ]
+      ],
+      "text_entered": [
+        {
+          "text": "THE IMPOSSIBLE ENGINE",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "brand-sub",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.66)",
+          "op": 1,
+          "x": 236,
+          "y": 38
+        },
+        {
+          "text": "SOUND ON",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "sound-state",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.9)",
+          "op": 1,
+          "x": 948,
+          "y": 38
+        },
+        {
+          "text": "M",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.58)",
+          "op": 1,
+          "x": 1013,
+          "y": 37
+        },
+        {
+          "text": "AUTO ON",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "auto-state",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.9)",
+          "op": 1,
+          "x": 1057,
+          "y": 38
+        },
+        {
+          "text": "A",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.58)",
+          "op": 1,
+          "x": 1114,
+          "y": 37
+        },
+        {
+          "text": "MANIFESTO",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.9)",
+          "op": 1,
+          "x": 1158,
+          "y": 38
+        },
+        {
+          "text": "I",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.58)",
+          "op": 1,
+          "x": 1230,
+          "y": 37
+        },
+        {
+          "text": "FULLSCREEN",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "fs-state",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.55)",
+          "op": 1,
+          "x": 1274,
+          "y": 38
+        },
+        {
+          "text": "F",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.58)",
+          "op": 1,
+          "x": 1352,
+          "y": 37
+        },
+        {
+          "text": "ACT I — THE VOID",
+          "tag": "SPAN",
+          "id": "heroKicker",
+          "cls": "",
+          "fs": 10.5,
+          "fw": "500",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 110,
+          "y": 301
+        },
+        {
+          "text": "Genesis",
+          "tag": "H1",
+          "id": "heroTitle",
+          "cls": "hero-title",
+          "fs": 115.2,
+          "fw": "400",
+          "color": "rgba(0, 0, 0, 0)",
+          "op": 1,
+          "x": 56,
+          "y": 336
+        },
+        {
+          "text": "In the beginning, there was no light. Only intent.",
+          "tag": "P",
+          "id": "heroQuote",
+          "cls": "hero-quote",
+          "fs": 18.14,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.94)",
+          "op": 1,
+          "x": 67,
+          "y": 470
+        },
+        {
+          "text": "SINGULARITY / COLD START",
+          "tag": "SPAN",
+          "id": "heroTag",
+          "cls": "",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.86)",
+          "op": 1,
+          "x": 76,
+          "y": 545
+        },
+        {
+          "text": "I / V",
+          "tag": "SPAN",
+          "id": "heroActIndex",
+          "cls": "",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.86)",
+          "op": 1,
+          "x": 276,
+          "y": 545
+        },
+        {
+          "text": "ENGINE TELEMETRY",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.92)",
+          "op": 1,
+          "x": 1146,
+          "y": 275
+        },
+        {
+          "text": "Æ–01 / LIVE",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "panel-code",
+          "fs": 8.5,
+          "fw": "500",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 1284,
+          "y": 276
+        },
+        {
+          "text": "CORE TEMPERATURE",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "micro",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "op": 1,
+          "x": 1146,
+          "y": 327
+        },
+        {
+          "text": "6,540",
+          "tag": "SPAN",
+          "id": "tempValue",
+          "cls": "",
+          "fs": 46,
+          "fw": "400",
+          "color": "rgb(255, 253, 248)",
+          "op": 1,
+          "x": 1146,
+          "y": 346
+        },
+        {
+          "text": "K",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "temp-unit",
+          "fs": 10,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 1251,
+          "y": 366
+        },
+        {
+          "text": "ORBIT VELOCITY",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.74)",
+          "op": 1,
+          "x": 1146,
+          "y": 404
+        },
+        {
+          "text": "0.248 c",
+          "tag": "B",
+          "id": "orbitValue",
+          "cls": "",
+          "fs": 9,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.92)",
+          "op": 1,
+          "x": 1320,
+          "y": 404
+        },
+        {
+          "text": "HARMONIC FLUX",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.74)",
+          "op": 1,
+          "x": 1146,
+          "y": 436
+        },
+        {
+          "text": "80%",
+          "tag": "B",
+          "id": "fluxValue",
+          "cls": "",
+          "fs": 9,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.92)",
+          "op": 1,
+          "x": 1344,
+          "y": 436
+        },
+        {
+          "text": "ENTROPY",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.74)",
+          "op": 1,
+          "x": 1146,
+          "y": 469
+        },
+        {
+          "text": "0.19",
+          "tag": "B",
+          "id": "entropyValue",
+          "cls": "",
+          "fs": 9,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.92)",
+          "op": 1,
+          "x": 1338,
+          "y": 469
+        },
+        {
+          "text": "HARMONIC SPECTRUM",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "micro",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "op": 1,
+          "x": 1146,
+          "y": 519
+        },
+        {
+          "text": "AZ 35.2° · EL +9.7°",
+          "tag": "SPAN",
+          "id": "coordsValue",
+          "cls": "",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.74)",
+          "op": 1,
+          "x": 1146,
+          "y": 600
+        },
+        {
+          "text": "05.34s",
+          "tag": "SPAN",
+          "id": "phaseValue",
+          "cls": "",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.74)",
+          "op": 1,
+          "x": 1326,
+          "y": 600
+        },
+        {
+          "text": "THE ORACLE // TRANSMISSION 01",
+          "tag": "SPAN",
+          "id": "captionLabel",
+          "cls": "caption-label",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 455,
+          "y": 680
+        },
+        {
+          "text": "“Before the first light, there was the engine.”",
+          "tag": "P",
+          "id": "captionText",
+          "cls": "caption-text",
+          "fs": 29.52,
+          "fw": "400",
+          "color": "rgb(255, 253, 248)",
+          "op": 1,
+          "x": 455,
+          "y": 701
+        },
+        {
+          "text": "DRAG TO ORBIT SCROLL TO ZOOM CLICK TO SURGE",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "hint",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.76)",
+          "op": 1,
+          "x": 60,
+          "y": 803
+        },
+        {
+          "text": "·",
+          "tag": "I",
+          "id": null,
+          "cls": "",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 0.9,
+          "x": 165,
+          "y": 804
+        },
+        {
+          "text": "·",
+          "tag": "I",
+          "id": null,
+          "cls": "",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 0.9,
+          "x": 294,
+          "y": 804
+        },
+        {
+          "text": "FIVE ACTS ONE LIVING ENGINE",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "deck-title",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.92)",
+          "op": 1,
+          "x": 698,
+          "y": 803
+        },
+        {
+          "text": "/",
+          "tag": "I",
+          "id": null,
+          "cls": "",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgb(155, 220, 255)",
+          "op": 0.9,
+          "x": 774,
+          "y": 804
+        },
+        {
+          "text": "SPACE · H",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "hint hint-right",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.76)",
+          "op": 1,
+          "x": 1199,
+          "y": 803
+        },
+        {
+          "text": "SURGE",
+          "tag": "I",
+          "id": null,
+          "cls": "",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 0.9,
+          "x": 1246,
+          "y": 804
+        },
+        {
+          "text": "HIDE UI",
+          "tag": "I",
+          "id": null,
+          "cls": "",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 0.9,
+          "x": 1326,
+          "y": 804
+        },
+        {
+          "text": "I",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-num",
+          "fs": 10,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 60,
+          "y": 837
+        },
+        {
+          "text": "Genesis",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-name",
+          "fs": 21,
+          "fw": "400",
+          "color": "rgb(255, 255, 255)",
+          "op": 1,
+          "x": 76,
+          "y": 834
+        },
+        {
+          "text": "05/22",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-time",
+          "fs": 9,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 0.86,
+          "x": 151,
+          "y": 839
+        },
+        {
+          "text": "II",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-num",
+          "fs": 10,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.76)",
+          "op": 1,
+          "x": 329,
+          "y": 837
+        },
+        {
+          "text": "Awakening",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-name",
+          "fs": 21,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.95)",
+          "op": 1,
+          "x": 351,
+          "y": 834
+        },
+        {
+          "text": "III",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-num",
+          "fs": 10,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.76)",
+          "op": 1,
+          "x": 597,
+          "y": 837
+        },
+        {
+          "text": "Orbit",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-name",
+          "fs": 21,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.95)",
+          "op": 1,
+          "x": 626,
+          "y": 834
+        },
+        {
+          "text": "IV",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-num",
+          "fs": 10,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.76)",
+          "op": 1,
+          "x": 865,
+          "y": 837
+        },
+        {
+          "text": "Rift",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-name",
+          "fs": 21,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.95)",
+          "op": 1,
+          "x": 887,
+          "y": 834
+        },
+        {
+          "text": "V",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-num",
+          "fs": 10,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.76)",
+          "op": 1,
+          "x": 1133,
+          "y": 837
+        },
+        {
+          "text": "Eternity",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "chapter-name",
+          "fs": 21,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.95)",
+          "op": 1,
+          "x": 1148,
+          "y": 834
+        }
+      ],
+      "desktop_entered_below_9_5": [
+        [
+          8,
+          "M"
+        ],
+        [
+          8,
+          "A"
+        ],
+        [
+          8,
+          "I"
+        ],
+        [
+          8,
+          "F"
+        ],
+        [
+          8.5,
+          "Æ–01 / LIVE"
+        ],
+        [
+          9,
+          "THE IMPOSSIBLE ENGINE"
+        ],
+        [
+          9,
+          "ORBIT VELOCITY"
+        ],
+        [
+          9,
+          "0.248 c"
+        ],
+        [
+          9,
+          "HARMONIC FLUX"
+        ],
+        [
+          9,
+          "80%"
+        ],
+        [
+          9,
+          "ENTROPY"
+        ],
+        [
+          9,
+          "0.19"
+        ],
+        [
+          9,
+          "AZ 35.2° · EL +9.7°"
+        ],
+        [
+          9,
+          "05.34s"
+        ],
+        [
+          9,
+          "THE ORACLE // TRANSMISSION 01"
+        ],
+        [
+          9,
+          "05/22"
+        ]
+      ],
+      "hud_tab_sequence": [
+        {
+          "id": "is-soft is-ready is-entered",
+          "fv": false,
+          "outline": "none 3px rgb(245, 240, 230)"
+        },
+        {
+          "id": "brandLink",
+          "fv": true,
+          "outline": "solid 1px rgb(155, 220, 255)"
+        },
+        {
+          "id": "soundBtn",
+          "fv": true,
+          "outline": "solid 1px rgb(155, 220, 255)"
+        },
+        {
+          "id": "autoBtn",
+          "fv": true,
+          "outline": "solid 1px rgb(155, 220, 255)"
+        }
+      ],
+      "focus.hud_tab_order_and_outline": [
+        {
+          "id": "is-soft is-ready is-entered",
+          "fv": false,
+          "outline": "none 3px rgb(245, 240, 230)"
+        },
+        {
+          "id": "brandLink",
+          "fv": true,
+          "outline": "solid 1px rgb(155, 220, 255)"
+        },
+        {
+          "id": "soundBtn",
+          "fv": true,
+          "outline": "solid 1px rgb(155, 220, 255)"
+        },
+        {
+          "id": "autoBtn",
+          "fv": true,
+          "outline": "solid 1px rgb(155, 220, 255)"
+        }
+      ],
+      "a11y.hidden_ui_only_reveal_tabbable_and_keyboard_restore": {
+        "tab_target": "uiReveal",
+        "restored_by_enter": true
+      },
+      "text_manifesto": [
+        {
+          "text": "THE MANIFESTO",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "eyebrow",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 721,
+          "y": 59
+        },
+        {
+          "text": "CLOSE",
+          "tag": "BUTTON",
+          "id": "aboutClose",
+          "cls": "about-close",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgb(245, 240, 230)",
+          "op": 1,
+          "x": 1291,
+          "y": 44
+        },
+        {
+          "text": "ESC",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.66)",
+          "op": 1,
+          "x": 1348,
+          "y": 57
+        },
+        {
+          "text": "Nothing here was",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "line",
+          "fs": 56,
+          "fw": "400",
+          "color": "rgb(255, 253, 248)",
+          "op": 1,
+          "x": 721,
+          "y": 100
+        },
+        {
+          "text": "downloaded.",
+          "tag": "EM",
+          "id": null,
+          "cls": "",
+          "fs": 56,
+          "fw": "400",
+          "color": "rgba(0, 0, 0, 0)",
+          "op": 1,
+          "x": 721,
+          "y": 156
+        },
+        {
+          "text": "ÆTHERION is a single real-time instrument — five acts of lig",
+          "tag": "P",
+          "id": null,
+          "cls": "about-lead",
+          "fs": 15.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.88)",
+          "op": 1,
+          "x": 721,
+          "y": 227
+        },
+        {
+          "text": "01",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "about-num",
+          "fs": 8.5,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 721,
+          "y": 355
+        },
+        {
+          "text": "THE RENDERER",
+          "tag": "H3",
+          "id": null,
+          "cls": "",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgb(255, 253, 248)",
+          "op": 1,
+          "x": 721,
+          "y": 375
+        },
+        {
+          "text": "Hand-written WebGL2. A procedural cosmic sea and nebula, a p",
+          "tag": "P",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.8)",
+          "op": 1,
+          "x": 721,
+          "y": 398
+        },
+        {
+          "text": "02",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "about-num",
+          "fs": 8.5,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 1070,
+          "y": 355
+        },
+        {
+          "text": "THE SCORE & THE ORACLE",
+          "tag": "H3",
+          "id": null,
+          "cls": "",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgb(255, 253, 248)",
+          "op": 1,
+          "x": 1070,
+          "y": 375
+        },
+        {
+          "text": "Every sound is computed live with the Web Audio API: detuned",
+          "tag": "P",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.8)",
+          "op": 1,
+          "x": 1070,
+          "y": 398
+        },
+        {
+          "text": "03",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "about-num",
+          "fs": 8.5,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 721,
+          "y": 650
+        },
+        {
+          "text": "THE CONTROLS",
+          "tag": "H3",
+          "id": null,
+          "cls": "",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgb(255, 253, 248)",
+          "op": 1,
+          "x": 721,
+          "y": 670
+        },
+        {
+          "text": "DRAG",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 721,
+          "y": 692
+        },
+        {
+          "text": "Orbit the camera",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 793,
+          "y": 693
+        },
+        {
+          "text": "SCROLL",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 1068,
+          "y": 692
+        },
+        {
+          "text": "Move closer / further",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 1140,
+          "y": 693
+        },
+        {
+          "text": "CLICK",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 721,
+          "y": 721
+        },
+        {
+          "text": "Release a gravity surge",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 793,
+          "y": 722
+        },
+        {
+          "text": "1–5",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 1068,
+          "y": 721
+        },
+        {
+          "text": "Jump between acts",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 1140,
+          "y": 722
+        },
+        {
+          "text": "← →",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 721,
+          "y": 750
+        },
+        {
+          "text": "Previous / next act",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 793,
+          "y": 751
+        },
+        {
+          "text": "SPACE",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 1068,
+          "y": 750
+        },
+        {
+          "text": "Surge",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 1140,
+          "y": 751
+        },
+        {
+          "text": "A",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 721,
+          "y": 779
+        },
+        {
+          "text": "Cinematic tour on / off",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 793,
+          "y": 780
+        },
+        {
+          "text": "M",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 1068,
+          "y": 779
+        },
+        {
+          "text": "Sound on / off",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 1140,
+          "y": 780
+        },
+        {
+          "text": "H",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 721,
+          "y": 808
+        },
+        {
+          "text": "Hide / show interface",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 793,
+          "y": 809
+        },
+        {
+          "text": "R",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 1068,
+          "y": 808
+        },
+        {
+          "text": "Reset view",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 1140,
+          "y": 809
+        },
+        {
+          "text": "F",
+          "tag": "KBD",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 721,
+          "y": 837
+        },
+        {
+          "text": "Fullscreen",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 13.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.84)",
+          "op": 1,
+          "x": 793,
+          "y": 838
+        },
+        {
+          "text": "CINEMATIC TOUR",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "micro",
+          "fs": 9.5,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "op": 1,
+          "x": 721,
+          "y": 903
+        },
+        {
+          "text": "AUTO TOUR · ON",
+          "tag": "BUTTON",
+          "id": "aboutAutoBtn",
+          "cls": "about-auto-btn",
+          "fs": 9.5,
+          "fw": "500",
+          "color": "rgb(255, 253, 248)",
+          "op": 1,
+          "x": 1261,
+          "y": 888
+        },
+        {
+          "text": "14",
+          "tag": "B",
+          "id": null,
+          "cls": "",
+          "fs": 34,
+          "fw": "400",
+          "color": "rgb(255, 253, 248)",
+          "op": 1,
+          "x": 721,
+          "y": 969
+        },
+        {
+          "text": "HAND-WRITTEN GL PROGRAMS",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.66)",
+          "op": 1,
+          "x": 721,
+          "y": 1008
+        },
+        {
+          "text": "9,320",
+          "tag": "B",
+          "id": null,
+          "cls": "",
+          "fs": 34,
+          "fw": "400",
+          "color": "rgb(255, 253, 248)",
+          "op": 1,
+          "x": 892,
+          "y": 969
+        },
+        {
+          "text": "LIVE POINTS OF LIGHT",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.66)",
+          "op": 1,
+          "x": 892,
+          "y": 1008
+        },
+        {
+          "text": "150",
+          "tag": "B",
+          "id": null,
+          "cls": "",
+          "fs": 34,
+          "fw": "400",
+          "color": "rgb(255, 253, 248)",
+          "op": 1,
+          "x": 1064,
+          "y": 969
+        },
+        {
+          "text": "INSTANCED OBSIDIAN SHARDS",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.66)",
+          "op": 1,
+          "x": 1064,
+          "y": 1008
+        },
+        {
+          "text": "0",
+          "tag": "B",
+          "id": null,
+          "cls": "",
+          "fs": 34,
+          "fw": "400",
+          "color": "rgb(155, 220, 255)",
+          "op": 1,
+          "x": 1235,
+          "y": 969
+        },
+        {
+          "text": "EXTERNAL REQUESTS",
+          "tag": "SPAN",
+          "id": null,
+          "cls": "",
+          "fs": 8,
+          "fw": "400",
+          "color": "rgba(245, 240, 230, 0.66)",
+          "op": 1,
+          "x": 1235,
+          "y": 1008
+        },
+        {
+          "text": "The rings, sphere, shards, ticks, sea, nebula, glyphs, drums",
+          "tag": "P",
+          "id": null,
+          "cls": "about-foot",
+          "fs": 11.5,
+          "fw": "300",
+          "color": "rgba(245, 240, 230, 0.62)",
+          "op": 1,
+          "x": 721,
+          "y": 1047
+        }
+      ],
+      "desktop_manifesto_below_9_5": [
+        [
+          8,
+          "ESC"
+        ],
+        [
+          8,
+          "DRAG"
+        ],
+        [
+          8,
+          "SCROLL"
+        ],
+        [
+          8,
+          "CLICK"
+        ],
+        [
+          8,
+          "1–5"
+        ],
+        [
+          8,
+          "← →"
+        ],
+        [
+          8,
+          "SPACE"
+        ],
+        [
+          8,
+          "A"
+        ],
+        [
+          8,
+          "M"
+        ],
+        [
+          8,
+          "H"
+        ],
+        [
+          8,
+          "R"
+        ],
+        [
+          8,
+          "F"
+        ],
+        [
+          8,
+          "HAND-WRITTEN GL PROGRAMS"
+        ],
+        [
+          8,
+          "LIVE POINTS OF LIGHT"
+        ],
+        [
+          8,
+          "INSTANCED OBSIDIAN SHARDS"
+        ],
+        [
+          8,
+          "EXTERNAL REQUESTS"
+        ],
+        [
+          8.5,
+          "01"
+        ],
+        [
+          8.5,
+          "02"
+        ],
+        [
+          8.5,
+          "03"
+        ]
+      ],
+      "desktop_min_fs_by_phase": {
+        "intro": 8.5,
+        "entered": 8,
+        "manifesto": 8
+      },
+      "microtype.desktop_floor_9_5_claim_check": {
+        "below_9_5_intro": [
+          [
+            8.5,
+            "AN ORIGINAL WORK · MMXXVI"
+          ],
+          [
+            9,
+            "BEGIN THE RITUAL"
+          ],
+          [
+            9,
+            "SKIP PROLOGUE"
+          ],
+          [
+            9,
+            "RENDERER"
+          ],
+          [
+            9,
+            "GEOMETRY"
+          ],
+          [
+            9,
+            "AUDIO + VOICE"
+          ],
+          [
+            9,
+            "EXTERNAL FILES"
+          ]
+        ],
+        "below_9_5_entered": [
+          [
+            8,
+            "M"
+          ],
+          [
+            8,
+            "A"
+          ],
+          [
+            8,
+            "I"
+          ],
+          [
+            8,
+            "F"
+          ],
+          [
+            8.5,
+            "Æ–01 / LIVE"
+          ],
+          [
+            9,
+            "THE IMPOSSIBLE ENGINE"
+          ],
+          [
+            9,
+            "ORBIT VELOCITY"
+          ],
+          [
+            9,
+            "0.248 c"
+          ],
+          [
+            9,
+            "HARMONIC FLUX"
+          ],
+          [
+            9,
+            "80%"
+          ],
+          [
+            9,
+            "ENTROPY"
+          ],
+          [
+            9,
+            "0.19"
+          ],
+          [
+            9,
+            "AZ 35.2° · EL +9.7°"
+          ],
+          [
+            9,
+            "05.34s"
+          ],
+          [
+            9,
+            "THE ORACLE // TRANSMISSION 01"
+          ],
+          [
+            9,
+            "05/22"
+          ]
+        ],
+        "below_9_5_manifesto": [
+          [
+            8,
+            "ESC"
+          ],
+          [
+            8,
+            "DRAG"
+          ],
+          [
+            8,
+            "SCROLL"
+          ],
+          [
+            8,
+            "CLICK"
+          ],
+          [
+            8,
+            "1–5"
+          ],
+          [
+            8,
+            "← →"
+          ],
+          [
+            8,
+            "SPACE"
+          ],
+          [
+            8,
+            "A"
+          ],
+          [
+            8,
+            "M"
+          ],
+          [
+            8,
+            "H"
+          ],
+          [
+            8,
+            "R"
+          ],
+          [
+            8,
+            "F"
+          ],
+          [
+            8,
+            "HAND-WRITTEN GL PROGRAMS"
+          ],
+          [
+            8,
+            "LIVE POINTS OF LIGHT"
+          ],
+          [
+            8,
+            "INSTANCED OBSIDIAN SHARDS"
+          ],
+          [
+            8,
+            "EXTERNAL REQUESTS"
+          ],
+          [
+            8.5,
+            "01"
+          ],
+          [
+            8.5,
+            "02"
+          ],
+          [
+            8.5,
+            "03"
+          ]
+        ],
+        "minima": {
+          "intro": 8.5,
+          "entered": 8,
+          "manifesto": 8
+        }
+      },
+      "console.clean_local": {
+        "errors": [],
+        "page_errors": []
+      }
+    }
+  },
+  "csp": {
+    "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+    "ready": true,
+    "boot_s": 8.66,
+    "interactive": true,
+    "state": {
+      "ready": true,
+      "act": 2,
+      "about": true,
+      "sc": 1,
+      "surge": 0.6505090947233165
+    },
+    "console": [],
+    "page_errors": [],
+    "csp_violations": []
+  },
+  "fallback": {
+    "state": {
+      "body": "is-fallback is-ready",
+      "fallbackHidden": false,
+      "fallbackDisplay": "flex",
+      "fallbackVis": "visible",
+      "heading": "THE ENGINE NEEDS WEBGL2",
+      "detail": "WebGL2 is not available on this device.",
+      "introDisplay": "none",
+      "bootDisplay": "none",
+      "hasApp": true
+    },
+    "console": [],
+    "page_errors": []
+  },
+  "nojs": {
+    "noscript_visible": true,
+    "text": "ÆTHERION is a live instrument built from JavaScript. Please enable JavaScript to enter the engine.",
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720
+    }
+  }
+}

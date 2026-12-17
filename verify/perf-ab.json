@@ -1,0 +1,1548 @@
+{
+  "generated_at": "2026-12-17 18:54:31",
+  "before_root": "/tmp/aetherion-wip5",
+  "after_root": "/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac",
+  "chrome_args": [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist",
+    "--autoplay-policy=no-user-gesture-required",
+    "--disable-dev-shm-usage",
+    "--disable-background-timer-throttling",
+    "--disable-renderer-backgrounding",
+    "--disable-backgrounding-occluded-windows",
+    "--hide-scrollbars"
+  ],
+  "rounds": 4,
+  "frames": 10,
+  "modes": {
+    "default": {
+      "tag": "default_1440",
+      "query": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": true,
+      "metric": "wall_ms_per_frame (median across rounds)",
+      "before_wall_ms": 711.4,
+      "after_wall_ms": 229.3,
+      "before_fps": 1.41,
+      "after_fps": 4.36,
+      "speedup": 3.1,
+      "improvement_pct": 210.2,
+      "rAF_median_before_ms": 533.4,
+      "rAF_median_after_ms": 216.7,
+      "rAF_median_speedup": 2.46,
+      "per_round_before_wall_ms": [
+        597.9,
+        824.9,
+        467.5,
+        964.9
+      ],
+      "per_round_after_wall_ms": [
+        247.6,
+        305.9,
+        211.0,
+        203.1
+      ],
+      "samples": [
+        {
+          "round": 0,
+          "side": "before",
+          "median_ms": 550.0,
+          "wall_ms": 597.9,
+          "fps": 1.82,
+          "deltas_ms": [
+            2850,
+            2400,
+            67,
+            200,
+            650,
+            567,
+            533,
+            483,
+            567,
+            467
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.42,
+            "scene": [
+              605,
+              378
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 0,
+          "side": "after",
+          "median_ms": 233.3,
+          "wall_ms": 247.6,
+          "fps": 4.29,
+          "deltas_ms": [
+            200,
+            200,
+            317,
+            200,
+            167,
+            333,
+            367,
+            250,
+            233
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.42,
+            "scene": [
+              605,
+              378
+            ],
+            "canvas": [
+              605,
+              378
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 1,
+          "side": "after",
+          "median_ms": 283.3,
+          "wall_ms": 305.9,
+          "fps": 3.53,
+          "deltas_ms": [
+            150,
+            167,
+            300,
+            383,
+            133,
+            283,
+            183,
+            317,
+            483
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.42,
+            "scene": [
+              605,
+              378
+            ],
+            "canvas": [
+              605,
+              378
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 1,
+          "side": "before",
+          "median_ms": 150.1,
+          "wall_ms": 824.9,
+          "fps": 6.66,
+          "deltas_ms": [
+            2500,
+            1267,
+            67,
+            67,
+            150,
+            1633,
+            1617,
+            83,
+            100
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.42,
+            "scene": [
+              605,
+              378
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 2,
+          "side": "before",
+          "median_ms": 516.7,
+          "wall_ms": 467.5,
+          "fps": 1.94,
+          "deltas_ms": [
+            1383,
+            67,
+            367,
+            1767,
+            83,
+            83,
+            500,
+            550,
+            583,
+            533
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.42,
+            "scene": [
+              605,
+              378
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 2,
+          "side": "after",
+          "median_ms": 183.3,
+          "wall_ms": 211.0,
+          "fps": 5.46,
+          "deltas_ms": [
+            317,
+            217,
+            183,
+            183,
+            183,
+            150,
+            200,
+            167,
+            133
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.42,
+            "scene": [
+              605,
+              378
+            ],
+            "canvas": [
+              605,
+              378
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 3,
+          "side": "after",
+          "median_ms": 200,
+          "wall_ms": 203.1,
+          "fps": 5.0,
+          "deltas_ms": [
+            200,
+            283,
+            67,
+            233,
+            117,
+            150,
+            233,
+            350,
+            100
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.42,
+            "scene": [
+              605,
+              378
+            ],
+            "canvas": [
+              605,
+              378
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 3,
+          "side": "before",
+          "median_ms": 783.3,
+          "wall_ms": 964.9,
+          "fps": 1.28,
+          "deltas_ms": [
+            517,
+            1067,
+            2283,
+            1367,
+            100,
+            100,
+            100,
+            783,
+            2516
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.42,
+            "scene": [
+              605,
+              378
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        }
+      ]
+    },
+    "soft_enter": {
+      "tag": "soft_1440_enter",
+      "query": "quality=soft&adaptive=0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": true,
+      "metric": "wall_ms_per_frame (median across rounds)",
+      "before_wall_ms": 841.0,
+      "after_wall_ms": 243.7,
+      "before_fps": 1.19,
+      "after_fps": 4.1,
+      "speedup": 3.45,
+      "improvement_pct": 245.2,
+      "rAF_median_before_ms": 916.5,
+      "rAF_median_after_ms": 216.6,
+      "rAF_median_speedup": 4.23,
+      "per_round_before_wall_ms": [
+        777.4,
+        652.1,
+        904.7,
+        1066.5
+      ],
+      "per_round_after_wall_ms": [
+        226.0,
+        252.5,
+        245.8,
+        241.5
+      ],
+      "samples": [
+        {
+          "round": 0,
+          "side": "before",
+          "median_ms": 833.2,
+          "wall_ms": 777.4,
+          "fps": 1.2,
+          "deltas_ms": [
+            867,
+            700,
+            1150,
+            950,
+            867,
+            617,
+            717,
+            783,
+            833
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 0,
+          "side": "after",
+          "median_ms": 200,
+          "wall_ms": 226.0,
+          "fps": 5.0,
+          "deltas_ms": [
+            317,
+            200,
+            267,
+            200,
+            200,
+            200,
+            217,
+            183,
+            183
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              806,
+              504
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 1,
+          "side": "after",
+          "median_ms": 216.7,
+          "wall_ms": 252.5,
+          "fps": 4.61,
+          "deltas_ms": [
+            217,
+            267,
+            183,
+            317,
+            167,
+            217,
+            283,
+            167,
+            267
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              806,
+              504
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 1,
+          "side": "before",
+          "median_ms": 566.7,
+          "wall_ms": 652.1,
+          "fps": 1.76,
+          "deltas_ms": [
+            533,
+            783,
+            800,
+            550,
+            617,
+            567,
+            617,
+            567,
+            567
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 2,
+          "side": "before",
+          "median_ms": 999.9,
+          "wall_ms": 904.7,
+          "fps": 1.0,
+          "deltas_ms": [
+            1050,
+            550,
+            1050,
+            850,
+            667,
+            1317,
+            1000,
+            1033,
+            800
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 2,
+          "side": "after",
+          "median_ms": 216.6,
+          "wall_ms": 245.8,
+          "fps": 4.62,
+          "deltas_ms": [
+            367,
+            200,
+            367,
+            300,
+            217,
+            167,
+            200,
+            317,
+            167
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              806,
+              504
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 3,
+          "side": "after",
+          "median_ms": 216.7,
+          "wall_ms": 241.5,
+          "fps": 4.61,
+          "deltas_ms": [
+            233,
+            217,
+            300,
+            250,
+            233,
+            217,
+            200,
+            200,
+            217
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              806,
+              504
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 3,
+          "side": "before",
+          "median_ms": 1049.9,
+          "wall_ms": 1066.5,
+          "fps": 0.95,
+          "deltas_ms": [
+            1267,
+            1016,
+            1483,
+            1050,
+            717,
+            750,
+            1550,
+            1883,
+            650
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        }
+      ]
+    },
+    "soft_intro": {
+      "tag": "soft_1440_intro",
+      "query": "quality=soft&adaptive=0&dbg=snap",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": false,
+      "metric": "wall_ms_per_frame (median across rounds)",
+      "before_wall_ms": 570.2,
+      "after_wall_ms": 190.4,
+      "before_fps": 1.75,
+      "after_fps": 5.25,
+      "speedup": 3.0,
+      "improvement_pct": 199.6,
+      "rAF_median_before_ms": 616.7,
+      "rAF_median_after_ms": 150.0,
+      "rAF_median_speedup": 4.11,
+      "per_round_before_wall_ms": [
+        579.7,
+        560.8,
+        539.1,
+        646.6
+      ],
+      "per_round_after_wall_ms": [
+        278.0,
+        183.0,
+        197.3,
+        183.4
+      ],
+      "samples": [
+        {
+          "round": 0,
+          "side": "before",
+          "median_ms": 616.6,
+          "wall_ms": 579.7,
+          "fps": 1.62,
+          "deltas_ms": [
+            767,
+            683,
+            866,
+            567,
+            450,
+            500,
+            617,
+            500,
+            617
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 0,
+          "side": "after",
+          "median_ms": 250.1,
+          "wall_ms": 278.0,
+          "fps": 4.0,
+          "deltas_ms": [
+            350,
+            550,
+            400,
+            500,
+            50,
+            217,
+            167,
+            250,
+            233
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              806,
+              504
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 1,
+          "side": "after",
+          "median_ms": 150,
+          "wall_ms": 183.0,
+          "fps": 6.67,
+          "deltas_ms": [
+            267,
+            150,
+            133,
+            167,
+            117,
+            133,
+            167,
+            167,
+            150
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              806,
+              504
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 1,
+          "side": "before",
+          "median_ms": 566.6,
+          "wall_ms": 560.8,
+          "fps": 1.76,
+          "deltas_ms": [
+            533,
+            533,
+            750,
+            567,
+            500,
+            583,
+            617,
+            566,
+            600
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 2,
+          "side": "before",
+          "median_ms": 616.7,
+          "wall_ms": 539.1,
+          "fps": 1.62,
+          "deltas_ms": [
+            617,
+            767,
+            617,
+            650,
+            950,
+            33,
+            400,
+            517,
+            617
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 2,
+          "side": "after",
+          "median_ms": 133.3,
+          "wall_ms": 197.3,
+          "fps": 7.5,
+          "deltas_ms": [
+            333,
+            217,
+            150,
+            117,
+            117,
+            100,
+            133,
+            117,
+            233
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              806,
+              504
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 3,
+          "side": "after",
+          "median_ms": 150,
+          "wall_ms": 183.4,
+          "fps": 6.67,
+          "deltas_ms": [
+            183,
+            283,
+            200,
+            150,
+            100,
+            150,
+            133,
+            133,
+            150
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              806,
+              504
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 3,
+          "side": "before",
+          "median_ms": 649.9,
+          "wall_ms": 646.6,
+          "fps": 1.54,
+          "deltas_ms": [
+            667,
+            650,
+            617,
+            617,
+            583,
+            733,
+            633,
+            650,
+            733
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "soft",
+            "scale": 0.56,
+            "scene": [
+              806,
+              504
+            ],
+            "canvas": [
+              1440,
+              900
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        }
+      ]
+    },
+    "high_intro": {
+      "tag": "high_1280_intro",
+      "query": "quality=high&adaptive=0&dbg=snap",
+      "viewport": [
+        1280,
+        720
+      ],
+      "enter": false,
+      "metric": "wall_ms_per_frame (median across rounds)",
+      "before_wall_ms": 874.3,
+      "after_wall_ms": 266.4,
+      "before_fps": 1.14,
+      "after_fps": 3.75,
+      "speedup": 3.28,
+      "improvement_pct": 228.2,
+      "rAF_median_before_ms": 833.4,
+      "rAF_median_after_ms": 225.1,
+      "rAF_median_speedup": 3.7,
+      "per_round_before_wall_ms": [
+        665.7,
+        1314.3,
+        691.6,
+        1057.0
+      ],
+      "per_round_after_wall_ms": [
+        240.3,
+        292.8,
+        212.8,
+        292.5
+      ],
+      "samples": [
+        {
+          "round": 0,
+          "side": "before",
+          "median_ms": 700,
+          "wall_ms": 665.7,
+          "fps": 1.43,
+          "deltas_ms": [
+            717,
+            600,
+            666,
+            817,
+            683,
+            733,
+            700,
+            667,
+            800
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 0,
+          "side": "after",
+          "median_ms": 233.5,
+          "wall_ms": 240.3,
+          "fps": 4.28,
+          "deltas_ms": [
+            383,
+            300,
+            183,
+            233,
+            183,
+            183,
+            250,
+            267,
+            234
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 1,
+          "side": "after",
+          "median_ms": 250,
+          "wall_ms": 292.8,
+          "fps": 4.0,
+          "deltas_ms": [
+            433,
+            467,
+            50,
+            200,
+            183,
+            217,
+            250,
+            433,
+            316
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 1,
+          "side": "before",
+          "median_ms": 1350,
+          "wall_ms": 1314.3,
+          "fps": 0.74,
+          "deltas_ms": [
+            817,
+            1350,
+            2100,
+            2317,
+            1350,
+            983,
+            983,
+            1050,
+            1683
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 2,
+          "side": "before",
+          "median_ms": 766.7,
+          "wall_ms": 691.6,
+          "fps": 1.3,
+          "deltas_ms": [
+            233,
+            550,
+            767,
+            900,
+            1133,
+            983,
+            800,
+            717,
+            683
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 2,
+          "side": "after",
+          "median_ms": 200,
+          "wall_ms": 212.8,
+          "fps": 5.0,
+          "deltas_ms": [
+            317,
+            250,
+            167,
+            167,
+            333,
+            33,
+            217,
+            200,
+            150
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 3,
+          "side": "after",
+          "median_ms": 216.7,
+          "wall_ms": 292.5,
+          "fps": 4.61,
+          "deltas_ms": [
+            200,
+            217,
+            183,
+            250,
+            417,
+            433,
+            217,
+            217,
+            217
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 3,
+          "side": "before",
+          "median_ms": 900,
+          "wall_ms": 1057.0,
+          "fps": 1.11,
+          "deltas_ms": [
+            867,
+            950,
+            817,
+            767,
+            783,
+            900,
+            917,
+            1816,
+            2017
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        }
+      ]
+    },
+    "high_enter": {
+      "tag": "high_1280_enter",
+      "query": "quality=high&adaptive=0&dbg=snap",
+      "viewport": [
+        1280,
+        720
+      ],
+      "enter": true,
+      "metric": "wall_ms_per_frame (median across rounds)",
+      "before_wall_ms": 801.3,
+      "after_wall_ms": 299.6,
+      "before_fps": 1.25,
+      "after_fps": 3.34,
+      "speedup": 2.67,
+      "improvement_pct": 167.4,
+      "rAF_median_before_ms": 816.6,
+      "rAF_median_after_ms": 291.6,
+      "rAF_median_speedup": 2.8,
+      "per_round_before_wall_ms": [
+        809.1,
+        934.8,
+        793.5,
+        742.2
+      ],
+      "per_round_after_wall_ms": [
+        315.2,
+        251.7,
+        284.6,
+        314.7
+      ],
+      "samples": [
+        {
+          "round": 0,
+          "side": "before",
+          "median_ms": 783.3,
+          "wall_ms": 809.1,
+          "fps": 1.28,
+          "deltas_ms": [
+            1050,
+            883,
+            1317,
+            867,
+            650,
+            633,
+            700,
+            783,
+            717
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 0,
+          "side": "after",
+          "median_ms": 333.3,
+          "wall_ms": 315.2,
+          "fps": 3.0,
+          "deltas_ms": [
+            483,
+            383,
+            367,
+            333,
+            333,
+            283,
+            283,
+            250,
+            267
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 1,
+          "side": "after",
+          "median_ms": 200,
+          "wall_ms": 251.7,
+          "fps": 5.0,
+          "deltas_ms": [
+            433,
+            267,
+            267,
+            200,
+            400,
+            200,
+            167,
+            167,
+            183
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 1,
+          "side": "before",
+          "median_ms": 849.9,
+          "wall_ms": 934.8,
+          "fps": 1.18,
+          "deltas_ms": [
+            550,
+            800,
+            1017,
+            1133,
+            917,
+            850,
+            850,
+            833,
+            733
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 2,
+          "side": "before",
+          "median_ms": 850,
+          "wall_ms": 793.5,
+          "fps": 1.18,
+          "deltas_ms": [
+            767,
+            933,
+            750,
+            1183,
+            933,
+            783,
+            866,
+            850,
+            733
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        },
+        {
+          "round": 2,
+          "side": "after",
+          "median_ms": 283.4,
+          "wall_ms": 284.6,
+          "fps": 3.53,
+          "deltas_ms": [
+            333,
+            333,
+            333,
+            283,
+            217,
+            367,
+            183,
+            183,
+            233
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 3,
+          "side": "after",
+          "median_ms": 299.9,
+          "wall_ms": 314.7,
+          "fps": 3.33,
+          "deltas_ms": [
+            483,
+            500,
+            583,
+            150,
+            300,
+            233,
+            483,
+            100,
+            200
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 13
+          },
+          "console_errors": []
+        },
+        {
+          "round": 3,
+          "side": "before",
+          "median_ms": 683.3,
+          "wall_ms": 742.2,
+          "fps": 1.46,
+          "deltas_ms": [
+            1067,
+            683,
+            817,
+            867,
+            667,
+            633,
+            667,
+            750,
+            683
+          ],
+          "frames": 10,
+          "meta": {
+            "quality": "high",
+            "scale": 1,
+            "scene": [
+              1280,
+              720
+            ],
+            "canvas": [
+              1280,
+              720
+            ],
+            "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "programs": 14
+          },
+          "console_errors": []
+        }
+      ]
+    }
+  }
+}

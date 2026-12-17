@@ -1,0 +1,22 @@
+{
+  "0": {
+    "path": "/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/technical/data/dry_act0.wav",
+    "seconds": 5.9,
+    "render_s": 2.2
+  },
+  "1": {
+    "path": "/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/technical/data/dry_act1.wav",
+    "seconds": 5.25,
+    "render_s": 1.8
+  },
+  "3": {
+    "path": "/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/technical/data/dry_act3.wav",
+    "seconds": 6.3,
+    "render_s": 2.1
+  },
+  "4": {
+    "path": "/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/technical/data/dry_act4.wav",
+    "seconds": 6.65,
+    "render_s": 2.4
+  }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ÆTHERION · Round-2 independent audio audit harness</title>
+<style>body{background:#080b12;color:#dfe7f7;font-family:monospace;padding:24px}code{color:#7fe3d4}</style>
+</head>
+<body>
+<h1>Round-2 independent audio audit harness</h1>
+<p id="status">loading…</p>
+<script type="module">
+// Independently drives the production js/audio.js WITHOUT modifying it.
+// 1) imports the module exactly as shipped (renderOffline/VOICE_LINES/...)
+// 2) ALSO loads a copy of the source text with extra exports appended (in a Blob module)
+//    so SFX / internals already defined in audio.js can be scheduled into an OfflineAudioContext
+//    for measurement. The production file on disk is untouched.
+import * as shipped from '../../js/audio.js';
+
+const SRC_URL = new URL('../../js/audio.js', import.meta.url).href;
+const src = await (await fetch(SRC_URL)).text();
+const EXTRA = `
+export { buildGraph, createSession, triggerStep, scheduleVoiceDuck, scheduleVoiceLine,
+  playSurge, playTransition, playUiHover, playUiClick, playKick, playSnare, playClap, playHat, playTom,
+  playRiser, playCrash, playImpact, playPadChord, playChoirPad, playBell, playLead, playBass, playAcid,
+  playPluck, playSub, playShimmer, makeReverbIR, ACTS, STEP, BAR, BEAT, VOICE_PLANS, VOICE_SPECS, MASTER_OUT, VOICE_DUCK, BPM };
+`;
+const blobUrl = URL.createObjectURL(new Blob([src + EXTRA], { type: 'text/javascript' }));
+const internals = await import(blobUrl);
+
+const SR = 48000;
+function abToBase64(ab) {
+  const bytes = new Uint8Array(ab);
+  const chunk = 0x8000;
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  return btoa(bin);
+}
+function finishFade(graph, ctx, secs) {
+  const fs = Math.max(0, secs - 0.03);
+  graph.offlineFade.gain.setValueAtTime(1, fs);
+  graph.offlineFade.gain.linearRampToValueAtTime(0.0001, secs - 0.002);
+}
+async function encode(ctx) {
+  const buf = await ctx.startRendering();
+  const wav = shipped.bufferToWav(buf);
+  const ch0 = buf.getChannelData(0), ch1 = buf.getChannelData(1);
+  let peak = 0, rms = 0;
+  for (let i = 0; i < buf.length; i++) { const a = Math.max(Math.abs(ch0[i]), Math.abs(ch1[i])); if (a > peak) peak = a; rms += ch0[i]*ch0[i] + ch1[i]*ch1[i]; }
+  rms = Math.sqrt(rms / (2 * buf.length));
+  return { wav: abToBase64(wav), peak, rms, frames: buf.length };
+}
+
+async function renderSfx(kind, opts = {}) {
+  const secs = opts.seconds || (kind === 'hover' || kind === 'click' ? 1.0 : kind === 'surge' ? 2.6 : 4.0);
+  const ctx = new OfflineAudioContext(2, Math.ceil(secs * SR), SR);
+  const graph = internals.buildGraph(ctx, { voiceFxScale: 1 });
+  const t = 0.02;
+  if (kind === 'surge') internals.playSurge(ctx, graph, opts.act || 0, t);
+  else if (kind === 'transition') internals.playTransition(ctx, graph, opts.from || 0, opts.to || 1, t);
+  else if (kind === 'hover') internals.playUiHover(ctx, graph);
+  else if (kind === 'click') internals.playUiClick(ctx, graph);
+  else if (kind === 'kick') internals.playKick(ctx, internals.createSession(ctx, graph, 2, 0), t, {});
+  else throw new Error('unknown sfx ' + kind);
+  finishFade(graph, ctx, secs);
+  return await encode(ctx);
+}
+
+// Offline render of an act with NO voice audio, but WITH the ducking automation only
+// (to measure how deep the music bed actually drops through the master chain).
+async function renderDuckOnly(act, seconds = 14) {
+  const ctx = new OfflineAudioContext(2, Math.ceil(seconds * SR), SR);
+  const graph = internals.buildGraph(ctx, { voiceFxScale: 1 });
+  const sess = internals.createSession(ctx, graph, act, 0);
+  const horizon = seconds - 0.02;
+  const n = Math.ceil(horizon / internals.STEP);
+  for (let k = 0; k < n; k++) internals.triggerStep(ctx, sess, act, k, k * internals.STEP, { offline: true, horizon });
+  try { sess.padLFO.stop(seconds + 2); } catch (e) {}
+  const line = shipped.VOICE_LINES[act];
+  internals.scheduleVoiceDuck(graph, line.start, line.duration);
+  finishFade(graph, ctx, seconds);
+  return await encode(ctx);
+}
+
+// No-voice render (same as renderOffline includeVoice:false) but arbitrary seconds incl. full act length.
+async function renderNoVoice(act, seconds) {
+  const buf = await shipped.renderOffline({ act, seconds, includeVoice: false, sampleRate: SR });
+  return { wav: abToBase64(shipped.bufferToWav(buf)) };
+}
+
+// Simulates the live setAct transition: act fromAct plays for `switchAt` s, then fades over 1.25 s
+// (dry + sends) while the destination act starts at +0.045 s, transition SFX at switchAt, new voice
+// line at +2.4 s with ducking. Mirrors AudioEngine.setAct.
+async function renderSwitchScene(fromAct, toAct, switchAt = 4.0, seconds = 12.0) {
+  const ctx = new OfflineAudioContext(2, Math.ceil(seconds * SR), SR);
+  const graph = internals.buildGraph(ctx, { voiceFxScale: 1 });
+  const STEP = internals.STEP;
+  // session A
+  const sessA = internals.createSession(ctx, graph, fromAct, 0);
+  const holdA = switchAt;
+  const nA = Math.floor(holdA / STEP);
+  for (let k = 0; k < nA; k++) internals.triggerStep(ctx, sessA, fromAct, k, k * STEP, { offline: true, horizon: seconds });
+  // voice A only if its window fits before switchAt (it does not for switchAt 4.0 with start 2.4? it starts -> cancel fade)
+  const lineA = shipped.VOICE_LINES[fromAct];
+  const vA = internals.scheduleVoiceLine(ctx, graph, fromAct, lineA.start, {});
+  internals.scheduleVoiceDuck(graph, lineA.start, lineA.duration);
+  // at switchAt: cancel voice A, release duck, fade session A dry+rev+del over 1.25 s, stop LFO
+  const now = switchAt;
+  vA.cancel(now);
+  const hold = (param, t) => { if (typeof param.cancelAndHoldAtTime === 'function') { try { param.cancelAndHoldAtTime(t); return; } catch (e) {} } const v = param.value; param.cancelScheduledValues(t); param.setValueAtTime(v, t); };
+  hold(graph.musicDuck.gain, now);
+  graph.musicDuck.gain.linearRampToValueAtTime(1, now + 0.16);
+  hold(sessA.fade.gain, now); sessA.fade.gain.linearRampToValueAtTime(0, now + 1.25);
+  for (const b of [sessA.rev, sessA.del]) { hold(b.gain, now); b.gain.linearRampToValueAtTime(0, now + 1.25); }
+  try { sessA.padLFO.stop(now + 1.4); } catch (e) {}
+  // new session starts at now + 0.045
+  const startB = now + 0.045;
+  const sessB = internals.createSession(ctx, graph, toAct, startB);
+  const nB = Math.ceil((seconds - startB - 0.02) / STEP);
+  for (let k = 0; k < nB; k++) {
+    const tt = startB + k * STEP;
+    if (tt > seconds - 0.06) break;
+    internals.triggerStep(ctx, sessB, toAct, k, tt, { offline: true, horizon: seconds - 0.02 });
+  }
+  try { sessB.padLFO.stop(seconds + 2); } catch (e) {}
+  const lineB = shipped.VOICE_LINES[toAct];
+  const vB = internals.scheduleVoiceLine(ctx, graph, toAct, startB + lineB.start, {});
+  internals.scheduleVoiceDuck(graph, startB + lineB.start, lineB.duration);
+  internals.playTransition(ctx, graph, fromAct, toAct, now);
+  finishFade(graph, ctx, seconds);
+  return await encode(ctx);
+}
+
+// Metadata about the arrangement for independent structural checks
+function arrangementMeta() {
+  return {
+    voiceLines: shipped.VOICE_LINES,
+    bpm: internals.BPM, step: internals.STEP, bar: internals.BAR, beat: internals.BEAT,
+    masterOut: internals.MASTER_OUT, voiceDuck: internals.VOICE_DUCK,
+    acts: internals.ACTS.map((A) => ({
+      name: A.name, seed: A.seed, trim: A.trim, chordBars: A.chordBars,
+      chords: A.chords.map((c) => ({ name: c.name, root: c.root, rootMidi: c.rootMidi, notes: c.notes, arp: c.arp, leadSteps: c.leadSteps, major7: !!c.major7 })),
+      hasKick: !!A.kick, hasBass: !!A.bass, hasAcid: !!A.acid, hasArp: !!A.arp, hasLead: !!A.lead, hasChoir: !!A.choir, hasBells: !!A.bells, hasBoom: !!A.boom,
+      padCutoff: A.pad.cutoff,
+    })),
+  };
+}
+
+window.audit = {
+  ready: false,
+  voiceLines: shipped.VOICE_LINES,
+  renderBase64: async (opts) => abToBase64(shipped.bufferToWav(await shipped.renderOffline(opts))),
+  renderSfx,
+  renderDuckOnly,
+  renderNoVoice,
+  renderSwitchScene,
+  arrangementMeta,
+};
+document.getElementById('status').textContent = 'READY · source sha-256 checked by driver · production module imported';
+window.audit.ready = true;
+</script>
+</body>
+</html>

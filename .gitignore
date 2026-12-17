@@ -1,0 +1,36 @@
+# Local verification artifacts (kept on the server; reproducible via the scripts)
+verify/shots/
+verify/audio/*.wav
+verify/audio/*.png
+verify/audio/*.transcript.md
+review/visual/shots/
+review/visual/crops/
+review/technical/screenshots/
+review/technical/data/*.wav
+review/*/*.png
+review/*/*.jpg
+review/*/*.webm
+
+# OS noise
+.DS_Store
+node_modules/
+review/technical/logs/live-*
+review/*/shots/
+review/*/crops/
+review/*/screenshots/
+review/*/renders/
+review/*/stems/
+review/*/analysis/
+review/*/data/*.wav
+review/*/*.wav
+
+# Python caches and large reviewer media
+__pycache__/
+*.pyc
+review/technical-round2/audio/*.wav
+review/technical-round2/audio/spec/*.png
+review/audio-round2/renders/
+review/audio-round2/stems/
+review/audio-round2/analysis/*.png
+review/*/audio/*.wav
+review/*/raw/*.png

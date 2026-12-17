@@ -1,0 +1,47 @@
+PASS boot.ready_within_60s :: {"boot_s": 8.8, "frames": 3}
+PASS boot.webgl2_hdr :: {"hdr": true, "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+PASS boot.programs_14 :: {"progCount": 14}
+PASS boot.counts :: {"disk": 6800, "dust": 620, "stars": 1900, "streaks": 300, "shards": 150, "ticks": 108}
+PASS boot.quality_low_requested :: {"quality": "low", "softwareGL": true, "scale": 0.62}
+PASS requests.10_same_origin_static :: {"count": 10, "urls": ["https://aetherion.sohail-remote.top/?quality=low&adaptive=0", "https://aetherion.sohail-remote.top/css/style.css", "https://aetherion.sohail-remote.top/js/main.js", "https://aetherion.sohail-remote.top/js/math.js", "https://aetherion.sohail-remote.top/js/gl.js", "https://aeth
+PASS console.clean_on_boot :: {"console": [], "page_errors": []}
+PASS intro.attract_state :: {"bodyClass": "is-intro is-soft is-muted is-ready"}
+PASS intro.hud_inert :: {"uiInert": true, "aboutInert": true, "introInert": false}
+PASS intro.cta_inside_viewport :: {"vis": "visible", "disp": "block", "op": "1", "x": 0, "y": 0, "w": 1440, "h": 900, "fs": "16px"}
+PASS intro.cta_geometry_ok :: {"enter": {"x": 62, "y": 564, "w": 275, "h": 71, "fs": "16px"}, "skip": {"x": 352, "y": 564, "w": 174, "h": 71, "fs": "16px"}, "vw": 1440, "vh": 900}
+PASS title.focus_trap_cycles_inside :: ["enterBtn", "skipBtn", "enterBtn", "skipBtn", "enterBtn"]
+PASS title.hud_inert_confirmed
+PASS skip_enter.keyboard_enters_act3 :: {"attract": false, "actIndex": 2, "heroTitle": "Orbit", "activeId": "BODY"}
+PASS skip_enter.modal_semantics :: {"introInert": true, "uiInert": false, "introAria": "true"}
+PASS audio.running_and_non_silent :: {"ctxState": "running", "level": 0.0335, "bass": 0.3486, "mid": 0.1448, "treble": 0, "audioStarted": true, "soundPressed": "true"}
+PASS audio.not_muted_after_enter :: {"audioMuted": false, "engine": false, "bodyClass": "is-soft is-ready is-entered"}
+PASS caption.orbit_appears_synced :: {"actTime": 2.549900000000002, "wall_since_entry": 0.34, "captionText": "“Every orbit bends the shape of time.”", "captionLabel": "THE ORACLE // TRANSMISSION 03"}
+PASS acts.keys_1_to_5 :: [{"key": "1", "actIndex": 0, "title": "Genesis", "heroKicker": "ACT I — THE VOID", "audioAct": 0, "autoTour": false, "timelineActive": ["0"], "captionLabel": "THE ORACLE // TRANSMISSION 01"}, {"key": "2", "actIndex": 1, "title": "Awakening", "heroKicker": "ACT II — IGNITION", "audioAct": 1, "autoTou
+PASS tour.manual_key_pauses_auto :: {"auto_before": true, "auto_after": false}
+PASS acts.arrows_and_wrap :: {"right_from_4": 0, "left_from_0": 4, "left_from_4": 3}
+PASS acts.timeline_click :: {"actIndex": 1, "title": "Awakening", "autoTour": false}
+PASS tour.key_toggle_A :: {"after_first": true, "after_second": false, "autoState": "AUTO OFF", "toast": "CINEMATIC TOUR — PAUSED · YOU DRIVE"}
+PASS surge.space_key :: {"before": {"sc": 0, "ca": 0, "body": false}, "after": {"sc": 1, "ca": 1, "body": true}, "surge": 1}
+PASS surge.canvas_click :: {"before": {"sc": 1, "ca": 1}, "after": {"sc": 2, "ca": 2, "body": true}, "surge": 0.807, "bodyClass": "is-soft is-ready is-entered is-surging"}
+PASS camera.drag_orbit :: {"yaw": {"before": 0, "after": -0.616}, "pitch": {"before": 0, "after": 0.126}, "surgeAfter": 0.061}
+PASS camera.wheel_zoom :: {"before": 1, "after": 0.7692}
+PASS camera.reset_R :: {"yaw": 0, "pitch": 0, "zoom": 1, "toast": "VIEW RECALIBRATED"}
+PASS camera.doubleclick_reset :: {"draggedYaw": -0.44, "afterDblYaw": 0, "toast": "VIEW RECALIBRATED"}
+PASS audio.mute_key :: {"mutedState": {"audioMuted": true, "engine": true, "pressed": "false", "label": "Enable sound (M)", "level": 0, "bodyClass": "is-soft is-ready is-entered is-muted", "status": "ENGINE ACTIVE // SILENT"}}
+PASS audio.unmute_key :: {"audioMuted": false, "pressed": "true", "levelAfterRestore": 0.1106, "bassAfterRestore": 0.5469, "soundLabel": "Mute sound (M)"}
+PASS audio.mute_button_click :: {"click1": true, "click2": false}
+PASS manifesto.opens_with_inert_bg_and_focus :: {"aboutOpen": true, "uiInert": true, "aboutInert": false, "activeId": "aboutClose", "aboutAria": "false"}
+PASS manifesto.oracle_copy_honest :: {"has_vocalise": true, "has_not_speech_engine": true, "has_no_tts": true, "stats": "14\nHAND-WRITTEN GL PROGRAMS\n9,320\nLIVE POINTS OF LIGHT\n150\nINSTANCED OBSIDIAN SHARDS\n0\nEXTERNAL REQUESTS"}
+PASS manifesto.stats_claims_present :: "14\nHAND-WRITTEN GL PROGRAMS\n9,320\nLIVE POINTS OF LIGHT\n150\nINSTANCED OBSIDIAN SHARDS\n0\nEXTERNAL REQUESTS"
+PASS manifesto.focus_trap :: ["aboutClose", {"id": "aboutAutoBtn", "inside": true}, {"id": "aboutClose", "inside": true}, {"id": "aboutAutoBtn", "inside": true}, {"id": "aboutClose", "inside": true}]
+PASS manifesto.auto_tour_button :: {"pre": false, "on": {"autoTour": true, "text": "AUTO TOUR · ON", "pressed": "true"}, "off": {"autoTour": false, "text": "AUTO TOUR · OFF", "pressed": "false"}}
+PASS manifesto.esc_close_restores_focus :: {"aboutOpen": false, "aria": "true", "aboutInert": true, "uiInert": false, "activeId": "aboutBtn"}
+PASS manifesto.open_close_buttons :: {"opened": true, "afterCloseOpen": false, "activeId": "aboutBtn"}
+PASS manifesto.backdrop_close :: {"aboutOpen": false, "activeId": "aboutBtn"}
+PASS ui.hide_H_after_transition :: {"uiHidden": true, "uiVis": {"vis": "hidden", "disp": "block", "op": "0", "x": 0, "y": 0, "w": 1440, "h": 900, "fs": "16px"}, "revealVis": {"vis": "visible", "disp": "block", "op": "1", "x": 1240, "y": 840, "w": 139, "h": 32, "fs": "8px"}, "revealText": "H · SHOW INTERFACE"}
+PASS ui.show_H_after_transition :: {"uiHidden": false, "uiVis": {"vis": "visible", "disp": "block", "op": "1", "x": 0, "y": 0, "w": 1440, "h": 900, "fs": "16px"}}
+FAIL ui.show_reveal_button :: {"uiHidden": false, "activeId": "BODY"}
+PASS ui.esc_restores :: {"uiHidden": false}
+PASS console.zero_errors_full_run :: {"console_errors": [], "page_errors": [], "failed_requests": [], "console_all": [], "requests_total": 11}
+
+SUMMARY: 44/45 passed

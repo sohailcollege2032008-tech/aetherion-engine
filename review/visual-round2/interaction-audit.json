@@ -1,0 +1,63 @@
+{
+  "boot": {
+    "quality": "soft",
+    "finePointer": true,
+    "autoTour": true,
+    "attract": true,
+    "hasCursor": true
+  },
+  "press3_enter": {
+    "act": 2,
+    "attract": false,
+    "autoTour": true,
+    "title": "Orbit",
+    "body": "is-soft is-ready is-entered is-surging"
+  },
+  "arrowRight": {
+    "act": 3,
+    "title": "Rift",
+    "autoTour": false,
+    "autoLabel": "AUTO OFF",
+    "toast": "CINEMATIC TOUR PAUSED \u00b7 YOU DRIVE \u2014 PRESS A OR USE MANIFESTO TO RESUME",
+    "toastVisible": true
+  },
+  "space_surge": {
+    "surge": 1,
+    "flash": 0.09,
+    "waves": 3,
+    "surgingClass": true
+  },
+  "hide_ui": {
+    "uiHidden": true,
+    "uiOpacity": "0",
+    "uiVisibility": "hidden",
+    "revealDisplay": "block"
+  },
+  "show_ui": {
+    "uiHidden": false,
+    "uiOpacity": "0",
+    "uiVisibility": "hidden"
+  },
+  "manifesto_open": {
+    "aboutOpen": true,
+    "ariaHidden": "false",
+    "focus": "aboutClose",
+    "uiInert": true
+  },
+  "manifesto_close": {
+    "aboutOpen": false,
+    "focus": "",
+    "uiInert": false
+  },
+  "canvas_click_surge": {
+    "surge": 1,
+    "waves": 4,
+    "surgingClass": true
+  },
+  "cursor_css": {
+    "dotBg": "rgb(255, 139, 106)",
+    "ringBorder": "rgba(255, 139, 106, 0.62)",
+    "z": "300",
+    "blend": "normal"
+  }
+}

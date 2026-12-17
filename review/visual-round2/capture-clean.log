@@ -1,0 +1,7 @@
+== mobile 390 844 ==
+shot /home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/visual-round2/shots/mobile-orbit.png {'body': 'is-soft is-ready is-entered', 'act': 2, 'actTime': 10.9, 'dim': False, 'heroOp': '1', 'uiOp': '1'}
+shot /home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/visual-round2/shots/mobile-caption-orbit.png {'body': 'is-soft is-ready is-entered', 'act': 2, 'actTime': 4.42, 'dim': False, 'heroOp': '1', 'capOp': '1', 'capText': '“Every orbit bends the shape of time.”'}
+== landscape 844 390 ==
+shot /home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/visual-round2/shots/landscape-orbit.png {'body': 'is-soft is-ready is-entered', 'act': 2, 'actTime': 10.83, 'dim': False, 'heroOp': '1', 'uiOp': '1'}
+shot /home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/visual-round2/shots/landscape-caption-orbit.png {'body': 'is-soft is-ready is-entered', 'act': 2, 'actTime': 4.35, 'dim': False, 'heroOp': '1', 'capOp': '1', 'capText': '“Every orbit bends the shape of time.”'}
+DONE

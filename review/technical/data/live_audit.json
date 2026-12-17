@@ -1,0 +1,1767 @@
+{
+  "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+  "started_at": "2026-12-17 05:59:45",
+  "checks": {
+    "boot_ready_within_60s_swiftshader": true,
+    "all_requests_same_origin_and_route": true,
+    "zero_external_requests_or_attempts": true,
+    "only_document_stylesheet_script_svg_requests": true,
+    "all_live_responses_http_200": true,
+    "live_content_types_correct": true,
+    "dom_external_references_absent": true,
+    "webgl2_context_active": true,
+    "all_14_gl_programs_linked": true,
+    "geometry_claims_match_code": true,
+    "intro_visible_and_ctas_in_viewport": true,
+    "intro_dialog_semantics": true,
+    "no_audiocontext_before_user_gesture": true,
+    "timeline_has_5_accessible_act_buttons": true,
+    "canvas_intro_rendered_nonblank": true,
+    "enter_cta_starts_genesis": true,
+    "intro_hidden_after_enter": true,
+    "audio_context_running_after_gesture": true,
+    "live_audio_levels_non_silent": true,
+    "act_1_key_reachable_and_synced": true,
+    "act_1_oracle_caption_in_window": true,
+    "act_1_oracle_caption_hides_after_window": true,
+    "act_2_key_reachable_and_synced": true,
+    "act_2_oracle_caption_in_window": true,
+    "act_2_oracle_caption_hides_after_window": true,
+    "act_3_key_reachable_and_synced": true,
+    "act_3_oracle_caption_in_window": true,
+    "act_3_oracle_caption_hides_after_window": true,
+    "act_4_key_reachable_and_synced": true,
+    "act_4_oracle_caption_in_window": true,
+    "act_4_oracle_caption_hides_after_window": true,
+    "act_5_key_reachable_and_synced": true,
+    "act_5_oracle_caption_in_window": true,
+    "act_5_oracle_caption_hides_after_window": true,
+    "timeline_click_navigates_to_act4": true,
+    "arrow_keys_prev_next_acts": true,
+    "auto_tour_on_by_default": true,
+    "auto_tour_advances_at_act_end": true,
+    "auto_tour_button_pauses": true,
+    "auto_tour_paused_does_not_advance": true,
+    "auto_tour_resumes_with_A_and_advances": true,
+    "canvas_click_triggers_surge": true,
+    "space_triggers_surge": true,
+    "drag_orbits_camera": true,
+    "wheel_zooms_in": true,
+    "R_key_resets_camera": true,
+    "double_click_resets_camera": true,
+    "mute_button_mutes_and_relabels": true,
+    "unmute_button_restores_audio": true,
+    "M_key_mutes_and_unmutes": true,
+    "manifesto_opens_and_focuses_close": true,
+    "manifesto_claims_present": true,
+    "manifesto_panel_scrolls_to_bottom": true,
+    "manifesto_escape_closes_and_restores_focus": true,
+    "manifesto_keyboard_I_and_close_button": true,
+    "manifesto_backdrop_click_closes": true,
+    "H_hides_ui_and_shows_reveal": false,
+    "ui_hidden_stage_screenshot_valid": true,
+    "reveal_button_restores_ui": false,
+    "H_key_restores_ui": false,
+    "resize_updates_canvas_and_targets": true,
+    "all_buttons_and_links_have_accessible_names": false,
+    "controls_are_real_buttons_with_pressed_states": true,
+    "canvas_has_img_role_and_description": true,
+    "no_console_errors": true,
+    "no_page_errors": true,
+    "no_failed_requests": true,
+    "no_dialogs": true,
+    "session_total_zero_external_requests": true
+  },
+  "notes": {
+    "boot_ready_within_60s_swiftshader": {
+      "domcontentloaded_s": 0.25,
+      "is_ready_s": 4.9,
+      "after_anim_s": 9.79
+    },
+    "all_requests_same_origin_and_route": {
+      "total": 10,
+      "same_origin": 10,
+      "urls": [
+        "/?quality=low&adaptive=0",
+        "/css/style.css",
+        "/js/main.js",
+        "/js/math.js",
+        "/js/gl.js",
+        "/js/geometry.js",
+        "/js/shaders.js",
+        "/js/acts.js",
+        "/js/audio.js",
+        "/favicon.svg"
+      ]
+    },
+    "zero_external_requests_or_attempts": {
+      "attempted_external": []
+    },
+    "only_document_stylesheet_script_svg_requests": {
+      "types": {
+        "document": 1,
+        "other": 1,
+        "script": 7,
+        "stylesheet": 1
+      },
+      "count": 10,
+      "urls": [
+        "/",
+        "/css/style.css",
+        "/favicon.svg",
+        "/js/acts.js",
+        "/js/audio.js",
+        "/js/geometry.js",
+        "/js/gl.js",
+        "/js/main.js",
+        "/js/math.js",
+        "/js/shaders.js"
+      ]
+    },
+    "all_live_responses_http_200": [
+      {
+        "status": 200,
+        "path": "/",
+        "type": "document"
+      },
+      {
+        "status": 200,
+        "path": "/css/style.css",
+        "type": "stylesheet"
+      },
+      {
+        "status": 200,
+        "path": "/js/main.js",
+        "type": "script"
+      },
+      {
+        "status": 200,
+        "path": "/js/math.js",
+        "type": "script"
+      },
+      {
+        "status": 200,
+        "path": "/js/geometry.js",
+        "type": "script"
+      },
+      {
+        "status": 200,
+        "path": "/js/acts.js",
+        "type": "script"
+      },
+      {
+        "status": 200,
+        "path": "/js/shaders.js",
+        "type": "script"
+      },
+      {
+        "status": 200,
+        "path": "/js/gl.js",
+        "type": "script"
+      },
+      {
+        "status": 200,
+        "path": "/js/audio.js",
+        "type": "script"
+      },
+      {
+        "status": 200,
+        "path": "/favicon.svg",
+        "type": "other"
+      }
+    ],
+    "live_content_types_correct": [],
+    "dom_external_references_absent": [
+      {
+        "tag": "LINK",
+        "attr": "href",
+        "val": "favicon.svg"
+      },
+      {
+        "tag": "LINK",
+        "attr": "href",
+        "val": "css/style.css"
+      },
+      {
+        "tag": "A",
+        "attr": "href",
+        "val": "#"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-sigil"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-wordmark"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-sigil"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-wordmark"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-sigil"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-wordmark"
+      },
+      {
+        "tag": "SCRIPT",
+        "attr": "src",
+        "val": "js/main.js"
+      }
+    ],
+    "webgl2_context_active": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "glError": 0
+    },
+    "all_14_gl_programs_linked": {
+      "count": 14,
+      "progs": [
+        {
+          "k": "bg",
+          "linked": true
+        },
+        {
+          "k": "core",
+          "linked": true
+        },
+        {
+          "k": "ring",
+          "linked": true
+        },
+        {
+          "k": "shard",
+          "linked": true
+        },
+        {
+          "k": "tick",
+          "linked": true
+        },
+        {
+          "k": "halo",
+          "linked": true
+        },
+        {
+          "k": "shock",
+          "linked": true
+        },
+        {
+          "k": "points",
+          "linked": true
+        },
+        {
+          "k": "stars",
+          "linked": true
+        },
+        {
+          "k": "streak",
+          "linked": true
+        },
+        {
+          "k": "bright",
+          "linked": true
+        },
+        {
+          "k": "down",
+          "linked": true
+        },
+        {
+          "k": "blur",
+          "linked": true
+        },
+        {
+          "k": "composite",
+          "linked": true
+        }
+      ]
+    },
+    "geometry_claims_match_code": {
+      "shards": 150,
+      "disk": 6800,
+      "streaks": 300,
+      "stars": 1900,
+      "dust": 620,
+      "points": 9320,
+      "programs": 14
+    },
+    "intro_visible_and_ctas_in_viewport": {
+      "enter": [
+        55.75,
+        452.546875,
+        313.265625,
+        518.859375
+      ],
+      "skip": [
+        327.265625,
+        452.546875,
+        500.984375,
+        518.859375
+      ],
+      "foot": [
+        53.75,
+        650.9375,
+        1226.25,
+        697.6875
+      ],
+      "overflow": [
+        1280,
+        720
+      ],
+      "x": 1280
+    },
+    "intro_dialog_semantics": {
+      "role": "dialog",
+      "modal": "true",
+      "labelledby": "introTitle"
+    },
+    "no_audiocontext_before_user_gesture": {
+      "started": false,
+      "ctx": null
+    },
+    "timeline_has_5_accessible_act_buttons": [
+      "Act I: Genesis",
+      "Act II: Awakening",
+      "Act III: Orbit",
+      "Act IV: Rift",
+      "Act V: Eternity"
+    ],
+    "canvas_intro_rendered_nonblank": {
+      "std_lum": 0.1637,
+      "mean_lum": 0.0861,
+      "p99_lum": 0.8862,
+      "max_rgb": 1.0,
+      "bright_frac_gt_0.5": 0.04177,
+      "nonblack_frac_gt_0.02": 0.5899
+    },
+    "enter_cta_starts_genesis": {
+      "act": 0,
+      "attract": false,
+      "audioStarted": true,
+      "audioMuted": false,
+      "state": "running",
+      "sampleRate": 44100,
+      "title": "Genesis",
+      "kicker": "ACT I — THE VOID",
+      "docTitle": "ÆTHERION — Genesis · The Impossible Engine",
+      "introVis": "hidden",
+      "introAria": "true",
+      "activeEl": "",
+      "soundLabel": "Mute sound (M)",
+      "soundPressed": "true",
+      "soundText": "SOUND ON",
+      "status": "ENGINE ACTIVE // LIVE SYNTHESIS",
+      "auto": true,
+      "autoPressed": "true"
+    },
+    "intro_hidden_after_enter": {
+      "vis": "hidden",
+      "aria": "true"
+    },
+    "audio_context_running_after_gesture": {
+      "state": "running",
+      "sr": 44100,
+      "label": "Mute sound (M)",
+      "pressed": "true"
+    },
+    "live_audio_levels_non_silent": {
+      "level": 0.3379,
+      "bass": 0.7149,
+      "mid": 0.5067,
+      "treble": 0.3771,
+      "binsMax": 190,
+      "binsLen": 48,
+      "samples": 10
+    },
+    "act_1_key_reachable_and_synced": {
+      "act": 0,
+      "title": "Genesis",
+      "kicker": "ACT I — THE VOID",
+      "quote": "In the beginning, there was no light. Only intent.",
+      "tag": "SINGULARITY / COLD START",
+      "index": "I / V",
+      "audioAct": 0,
+      "audioState": "running",
+      "activeChapter": 0,
+      "ariaCurrent": [
+        "true",
+        null,
+        null,
+        null,
+        null
+      ],
+      "docTitle": "ÆTHERION — Genesis · The Impossible Engine",
+      "accent": "#9bdcff"
+    },
+    "act_1_oracle_caption_in_window": {
+      "visible": true,
+      "cls": true,
+      "text": "“Before the first light, there was the engine.”",
+      "label": "THE ORACLE // TRANSMISSION 01",
+      "opacity": "0",
+      "rect": [
+        379.234375,
+        523.015625,
+        900.765625,
+        598
+      ],
+      "vw": 1280,
+      "vh": 720
+    },
+    "act_1_oracle_caption_hides_after_window": {
+      "v": false,
+      "cls": false,
+      "actTime": 8.399999999999999
+    },
+    "act_2_key_reachable_and_synced": {
+      "act": 1,
+      "title": "Awakening",
+      "kicker": "ACT II — IGNITION",
+      "quote": "Ignition is an act of faith.",
+      "tag": "CORE IGNITION / HARMONIC LOCK",
+      "index": "II / V",
+      "audioAct": 1,
+      "audioState": "running",
+      "activeChapter": 1,
+      "ariaCurrent": [
+        null,
+        "true",
+        null,
+        null,
+        null
+      ],
+      "docTitle": "ÆTHERION — Awakening · The Impossible Engine",
+      "accent": "#ffd27a"
+    },
+    "act_2_oracle_caption_in_window": {
+      "visible": true,
+      "cls": true,
+      "text": "“We gave it a heart of fire.”",
+      "label": "THE ORACLE // TRANSMISSION 02",
+      "opacity": "1",
+      "rect": [
+        466.96875,
+        509.015625,
+        813.03125,
+        584
+      ],
+      "vw": 1280,
+      "vh": 720
+    },
+    "act_2_oracle_caption_hides_after_window": {
+      "v": false,
+      "cls": false,
+      "actTime": 7.749999999999999
+    },
+    "act_3_key_reachable_and_synced": {
+      "act": 2,
+      "title": "Orbit",
+      "kicker": "ACT III — ORBIT",
+      "quote": "Every orbit bends the shape of time.",
+      "tag": "ARMILLARY ONLINE / FULL RESONANCE",
+      "index": "III / V",
+      "audioAct": 2,
+      "audioState": "running",
+      "activeChapter": 2,
+      "ariaCurrent": [
+        null,
+        null,
+        "true",
+        null,
+        null
+      ],
+      "docTitle": "ÆTHERION — Orbit · The Impossible Engine",
+      "accent": "#ffd177"
+    },
+    "act_3_oracle_caption_in_window": {
+      "visible": true,
+      "cls": true,
+      "text": "“Every orbit bends the shape of time.”",
+      "label": "THE ORACLE // TRANSMISSION 03",
+      "opacity": "1",
+      "rect": [
+        412.015625,
+        509.015625,
+        867.984375,
+        584
+      ],
+      "vw": 1280,
+      "vh": 720
+    },
+    "act_3_oracle_caption_hides_after_window": {
+      "v": false,
+      "cls": false,
+      "actTime": 8.25
+    },
+    "act_4_key_reachable_and_synced": {
+      "act": 3,
+      "title": "Rift",
+      "kicker": "ACT IV — THE RIFT",
+      "quote": "The closer you look, the less it obeys.",
+      "tag": "HORIZON FRACTURE / EVENT 04",
+      "index": "IV / V",
+      "audioAct": 3,
+      "audioState": "running",
+      "activeChapter": 3,
+      "ariaCurrent": [
+        null,
+        null,
+        null,
+        "true",
+        null
+      ],
+      "docTitle": "ÆTHERION — Rift · The Impossible Engine",
+      "accent": "#ff8b6a"
+    },
+    "act_4_oracle_caption_in_window": {
+      "visible": true,
+      "cls": true,
+      "text": "“Step closer. The horizon is listening.”",
+      "label": "THE ORACLE // TRANSMISSION 04",
+      "opacity": "1",
+      "rect": [
+        411.8828125,
+        509.015625,
+        868.1171875,
+        584
+      ],
+      "vw": 1280,
+      "vh": 720
+    },
+    "act_4_oracle_caption_hides_after_window": {
+      "v": false,
+      "cls": false,
+      "actTime": 8.799999999999999
+    },
+    "act_5_key_reachable_and_synced": {
+      "act": 4,
+      "title": "Eternity",
+      "kicker": "ACT V — ETERNITY",
+      "quote": "Nothing was given. Everything was imagined.",
+      "tag": "ALIGNMENT COMPLETE / OPEN HORIZON",
+      "index": "V / V",
+      "audioAct": 4,
+      "audioState": "running",
+      "activeChapter": 4,
+      "ariaCurrent": [
+        null,
+        null,
+        null,
+        null,
+        "true"
+      ],
+      "docTitle": "ÆTHERION — Eternity · The Impossible Engine",
+      "accent": "#ffe7a9"
+    },
+    "act_5_oracle_caption_in_window": {
+      "visible": true,
+      "cls": true,
+      "text": "“Made of nothing. Built to be remembered.”",
+      "label": "THE ORACLE // TRANSMISSION 05",
+      "opacity": "1",
+      "rect": [
+        382.609375,
+        509.015625,
+        897.390625,
+        584
+      ],
+      "vw": 1280,
+      "vh": 720
+    },
+    "act_5_oracle_caption_hides_after_window": {
+      "v": false,
+      "cls": false,
+      "actTime": 9.149999999999999
+    },
+    "timeline_click_navigates_to_act4": {
+      "title": "Rift",
+      "audioAct": 3,
+      "active": 3
+    },
+    "arrow_keys_prev_next_acts": {
+      "right": {
+        "title": "Eternity",
+        "audioAct": 4
+      },
+      "left": {
+        "title": "Rift",
+        "audioAct": 3
+      }
+    },
+    "auto_tour_on_by_default": {
+      "auto": true,
+      "act": 3,
+      "pressed": "true",
+      "label": "AUTO ON",
+      "dur": 24
+    },
+    "auto_tour_advances_at_act_end": {
+      "act": 4,
+      "title": "Eternity",
+      "audioAct": 4,
+      "auto": true
+    },
+    "auto_tour_button_pauses": {
+      "auto": false,
+      "act": 4,
+      "pressed": "false",
+      "label": "AUTO OFF",
+      "toast": "CINEMATIC TOUR — PAUSED · YOU DRIVE"
+    },
+    "auto_tour_paused_does_not_advance": {
+      "act": 4,
+      "actTime": 27.300000000000004,
+      "title": "Eternity"
+    },
+    "auto_tour_resumes_with_A_and_advances": {
+      "auto": true,
+      "act": 0,
+      "pressed": "true",
+      "label": "AUTO ON",
+      "title": "Genesis"
+    },
+    "canvas_click_triggers_surge": {
+      "surge": 1,
+      "waves": 1,
+      "cls": true,
+      "activeTag": "BODY",
+      "activeId": ""
+    },
+    "space_triggers_surge": {
+      "surge": 1,
+      "waves": 2,
+      "cls": true
+    },
+    "drag_orbits_camera": {
+      "before": {
+        "uYaw": 0,
+        "uPitch": 0,
+        "uZoom": 1,
+        "yaw": 0.8950133521609738,
+        "pitch": 0.19916729848503015
+      },
+      "after": {
+        "uYaw": -0.7919999999999999,
+        "uPitch": 0.16799999999999998,
+        "uZoom": 1,
+        "yaw": 0.4905708463293021,
+        "pitch": 0.3111538395685122,
+        "dragging": false
+      }
+    },
+    "wheel_zooms_in": {
+      "uZoom": 0.7443826960380553,
+      "yaw": 0.33141085709466095,
+      "pitch": 0.3509357304503916
+    },
+    "R_key_resets_camera": {
+      "uYaw": 0,
+      "uPitch": 0,
+      "uZoom": 1,
+      "toast": "VIEW RECALIBRATED"
+    },
+    "double_click_resets_camera": {
+      "uYaw": 0,
+      "uPitch": 0,
+      "uZoom": 1
+    },
+    "mute_button_mutes_and_relabels": {
+      "muted": true,
+      "audioMuted": true,
+      "label": "Enable sound (M)",
+      "pressed": "false",
+      "text": "SOUND OFF",
+      "status": "ENGINE ACTIVE // SILENT",
+      "level": 0,
+      "bass": 0,
+      "binsMax": 0,
+      "ctxState": "running",
+      "toast": "SOUND MUTED"
+    },
+    "unmute_button_restores_audio": {
+      "muted": false,
+      "label": "Mute sound (M)",
+      "pressed": "true",
+      "text": "SOUND ON",
+      "status": "ENGINE ACTIVE // LIVE SYNTHESIS",
+      "level": 0.10888204600350165,
+      "bass": 0.507815294117647,
+      "binsMax": 203,
+      "ctxState": "running",
+      "toast": "SOUND ON"
+    },
+    "M_key_mutes_and_unmutes": "M toggled twice",
+    "manifesto_opens_and_focuses_close": {
+      "open": true,
+      "ariaHidden": "false",
+      "activeEl": "aboutClose",
+      "role": "dialog",
+      "modal": "true",
+      "panel": [
+        1295.4000244140625,
+        0,
+        2065.39990234375,
+        720
+      ],
+      "scroll": [
+        0,
+        720,
+        970
+      ]
+    },
+    "manifesto_claims_present": {
+      "stats": [
+        [
+          "14",
+          "HAND-WRITTEN GL PROGRAMS"
+        ],
+        [
+          "9,320",
+          "LIVE POINTS OF LIGHT"
+        ],
+        [
+          "150",
+          "INSTANCED OBSIDIAN SHARDS"
+        ],
+        [
+          "0",
+          "EXTERNAL REQUESTS"
+        ]
+      ],
+      "title": "Nothing here wasdownloaded."
+    },
+    "manifesto_panel_scrolls_to_bottom": {
+      "scrollTop": 250,
+      "max": 250,
+      "closeRect": [
+        42.234375,
+        76.734375
+      ],
+      "footRect": [
+        625.75,
+        678.203125
+      ],
+      "vh": 720
+    },
+    "manifesto_escape_closes_and_restores_focus": {
+      "open": false,
+      "activeEl": "aboutBtn",
+      "ariaHidden": "true",
+      "toast": "SOUND ON"
+    },
+    "manifesto_keyboard_I_and_close_button": "I opened, close button closed",
+    "manifesto_backdrop_click_closes": "clicked backdrop at (80,400)",
+    "H_hides_ui_and_shows_reveal": {
+      "hidden": true,
+      "uiVis": "visible",
+      "uiOp": "1",
+      "uiPE": "none",
+      "revealVis": "visible",
+      "revealOp": "0",
+      "revealRect": {
+        "x": 1087.0625,
+        "y": 665.6875,
+        "width": 139.1875,
+        "height": 32,
+        "top": 665.6875,
+        "right": 1226.25,
+        "bottom": 697.6875,
+        "left": 1087.0625
+      },
+      "scroll": [
+        1280,
+        1280
+      ]
+    },
+    "ui_hidden_stage_screenshot_valid": {
+      "std_lum": 0.1816,
+      "mean_lum": 0.126,
+      "p99_lum": 0.8481,
+      "max_rgb": 1.0,
+      "bright_frac_gt_0.5": 0.06572,
+      "nonblack_frac_gt_0.02": 0.8214
+    },
+    "reveal_button_restores_ui": {
+      "hidden": false,
+      "uiVis": "visible",
+      "uiOp": "0.94784",
+      "revealVis": "hidden",
+      "activeTag": "BODY",
+      "activeId": ""
+    },
+    "H_key_restores_ui": "opacity restored",
+    "resize_updates_canvas_and_targets": {
+      "before": {
+        "cw": 1280,
+        "ch": 720,
+        "sw": 845,
+        "sh": 475,
+        "rtw": 845,
+        "rth": 475,
+        "cssW": 1280,
+        "cssH": 720
+      },
+      "after": {
+        "cw": 1024,
+        "ch": 600,
+        "sw": 676,
+        "sh": 396,
+        "rtw": 676,
+        "rth": 396,
+        "cssW": 1024,
+        "cssH": 600
+      }
+    },
+    "all_buttons_and_links_have_accessible_names": {
+      "buttons": 13,
+      "links": 1,
+      "unlabeled_buttons": [
+        {
+          "id": "enterBtn",
+          "text": "",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 258,
+          "h": 66,
+          "fontSize": "16px"
+        },
+        {
+          "id": "skipBtn",
+          "text": "",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 174,
+          "h": 66,
+          "fontSize": "16px"
+        }
+      ],
+      "unlabeled_links": []
+    },
+    "controls_are_real_buttons_with_pressed_states": [
+      {
+        "id": "soundBtn",
+        "text": "Mute sound (M)",
+        "visible": true,
+        "pressed": "true",
+        "type": "button",
+        "w": 120,
+        "h": 34,
+        "fontSize": "8.5px"
+      },
+      {
+        "id": "autoBtn",
+        "text": "Toggle cinematic auto tour (A)",
+        "visible": true,
+        "pressed": "false",
+        "type": "button",
+        "w": 98,
+        "h": 34,
+        "fontSize": "8.5px"
+      },
+      {
+        "id": "aboutBtn",
+        "text": "Open manifesto and controls (I)",
+        "visible": true,
+        "pressed": null,
+        "type": "button",
+        "w": 104,
+        "h": 34,
+        "fontSize": "8.5px"
+      },
+      {
+        "id": "fullscreenBtn",
+        "text": "Toggle fullscreen (F)",
+        "visible": true,
+        "pressed": "false",
+        "type": "button",
+        "w": 111,
+        "h": 34,
+        "fontSize": "8.5px"
+      }
+    ],
+    "canvas_has_img_role_and_description": {
+      "role": "img",
+      "label_len": 169
+    },
+    "no_console_errors": [],
+    "no_page_errors": [],
+    "no_failed_requests": [],
+    "no_dialogs": [],
+    "session_total_zero_external_requests": {
+      "total": 11,
+      "types": {
+        "document": 1,
+        "other": 2,
+        "script": 7,
+        "stylesheet": 1
+      },
+      "paths": [
+        "/",
+        "/css/style.css",
+        "/favicon.svg",
+        "/js/acts.js",
+        "/js/audio.js",
+        "/js/geometry.js",
+        "/js/gl.js",
+        "/js/main.js",
+        "/js/math.js",
+        "/js/shaders.js"
+      ]
+    }
+  },
+  "raw": {
+    "boot": {
+      "domcontentloaded_s": 0.25,
+      "is_ready_s": 4.9,
+      "after_anim_s": 9.79
+    },
+    "perf_resources_initial": [
+      {
+        "name": "https://aetherion.sohail-remote.top/css/style.css",
+        "initiatorType": "link",
+        "transferSize": 12307,
+        "encodedBodySize": 12007,
+        "duration": 55
+      },
+      {
+        "name": "https://aetherion.sohail-remote.top/js/main.js",
+        "initiatorType": "script",
+        "transferSize": 17594,
+        "encodedBodySize": 17294,
+        "duration": 63
+      },
+      {
+        "name": "https://aetherion.sohail-remote.top/js/math.js",
+        "initiatorType": "script",
+        "transferSize": 1836,
+        "encodedBodySize": 1536,
+        "duration": 22
+      },
+      {
+        "name": "https://aetherion.sohail-remote.top/js/gl.js",
+        "initiatorType": "script",
+        "transferSize": 2852,
+        "encodedBodySize": 2552,
+        "duration": 46
+      },
+      {
+        "name": "https://aetherion.sohail-remote.top/js/geometry.js",
+        "initiatorType": "script",
+        "transferSize": 2369,
+        "encodedBodySize": 2069,
+        "duration": 28
+      },
+      {
+        "name": "https://aetherion.sohail-remote.top/js/acts.js",
+        "initiatorType": "script",
+        "transferSize": 2361,
+        "encodedBodySize": 2061,
+        "duration": 42
+      },
+      {
+        "name": "https://aetherion.sohail-remote.top/js/shaders.js",
+        "initiatorType": "script",
+        "transferSize": 11581,
+        "encodedBodySize": 11281,
+        "duration": 43
+      },
+      {
+        "name": "https://aetherion.sohail-remote.top/js/audio.js",
+        "initiatorType": "script",
+        "transferSize": 35173,
+        "encodedBodySize": 34873,
+        "duration": 36
+      },
+      {
+        "name": "https://aetherion.sohail-remote.top/favicon.svg",
+        "initiatorType": "other",
+        "transferSize": 726,
+        "encodedBodySize": 426,
+        "duration": 23
+      }
+    ],
+    "dom_refs_initial": [
+      {
+        "tag": "LINK",
+        "attr": "href",
+        "val": "favicon.svg"
+      },
+      {
+        "tag": "LINK",
+        "attr": "href",
+        "val": "css/style.css"
+      },
+      {
+        "tag": "A",
+        "attr": "href",
+        "val": "#"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-sigil"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-wordmark"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-sigil"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-wordmark"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-sigil"
+      },
+      {
+        "tag": "use",
+        "attr": "href",
+        "val": "#i-wordmark"
+      },
+      {
+        "tag": "SCRIPT",
+        "attr": "src",
+        "val": "js/main.js"
+      }
+    ],
+    "initial": {
+      "bodyClass": "is-intro is-muted is-ready",
+      "glIsWebGL2": true,
+      "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "glsl": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "glError": 0,
+      "hdr": true,
+      "hdrExts": {
+        "color_float": true,
+        "color_half_float": true
+      },
+      "canvas": [
+        1280,
+        720
+      ],
+      "canvasCss": [
+        1280,
+        720
+      ],
+      "scene": [
+        845,
+        475
+      ],
+      "renderScale": 0.66,
+      "dpr": 1,
+      "progCount": 14,
+      "progs": [
+        {
+          "k": "bg",
+          "linked": true
+        },
+        {
+          "k": "core",
+          "linked": true
+        },
+        {
+          "k": "ring",
+          "linked": true
+        },
+        {
+          "k": "shard",
+          "linked": true
+        },
+        {
+          "k": "tick",
+          "linked": true
+        },
+        {
+          "k": "halo",
+          "linked": true
+        },
+        {
+          "k": "shock",
+          "linked": true
+        },
+        {
+          "k": "points",
+          "linked": true
+        },
+        {
+          "k": "stars",
+          "linked": true
+        },
+        {
+          "k": "streak",
+          "linked": true
+        },
+        {
+          "k": "bright",
+          "linked": true
+        },
+        {
+          "k": "down",
+          "linked": true
+        },
+        {
+          "k": "blur",
+          "linked": true
+        },
+        {
+          "k": "composite",
+          "linked": true
+        }
+      ],
+      "rings": 5,
+      "ringMeshTris": [
+        34560,
+        23760,
+        28800,
+        29040,
+        20160
+      ],
+      "coreMeshCount": 56448,
+      "shardCount": 150,
+      "shardVerts": 72,
+      "diskCount": 6800,
+      "dustCount": 620,
+      "starsCount": 1900,
+      "streaksCount": 300,
+      "lightsSum": 9320,
+      "tickCount": 108,
+      "tickVertsPerInstance": 36,
+      "timelineButtons": [
+        {
+          "act": "0",
+          "label": "Act I: Genesis",
+          "text": ""
+        },
+        {
+          "act": "1",
+          "label": "Act II: Awakening",
+          "text": ""
+        },
+        {
+          "act": "2",
+          "label": "Act III: Orbit",
+          "text": ""
+        },
+        {
+          "act": "3",
+          "label": "Act IV: Rift",
+          "text": ""
+        },
+        {
+          "act": "4",
+          "label": "Act V: Eternity",
+          "text": ""
+        }
+      ],
+      "voiceLines": "AudioEngine",
+      "frameCount": 8,
+      "quality": "low",
+      "adaptive": false,
+      "bootVis": "hidden",
+      "introVis": "visible",
+      "introOpacity": "1",
+      "enterVisible": true,
+      "skipVisible": true,
+      "introTop": {
+        "x": 53.75,
+        "y": 22.3125,
+        "width": 1172.5,
+        "height": 12.75,
+        "top": 22.3125,
+        "right": 1226.25,
+        "bottom": 35.0625,
+        "left": 53.75
+      },
+      "enterRect": {
+        "x": 55.75,
+        "y": 452.546875,
+        "width": 257.515625,
+        "height": 66.3125,
+        "top": 452.546875,
+        "right": 313.265625,
+        "bottom": 518.859375,
+        "left": 55.75
+      },
+      "skipRect": {
+        "x": 327.265625,
+        "y": 452.546875,
+        "width": 173.71875,
+        "height": 66.3125,
+        "top": 452.546875,
+        "right": 500.984375,
+        "bottom": 518.859375,
+        "left": 327.265625
+      },
+      "titleRect": {
+        "x": 53.75,
+        "y": 197.765625,
+        "width": 499.1875,
+        "height": 89.234375,
+        "top": 197.765625,
+        "right": 552.9375,
+        "bottom": 287,
+        "left": 53.75
+      },
+      "footRect": {
+        "x": 53.75,
+        "y": 650.9375,
+        "width": 1172.5,
+        "height": 46.75,
+        "top": 650.9375,
+        "right": 1226.25,
+        "bottom": 697.6875,
+        "left": 53.75
+      },
+      "docTitle": "ÆTHERION — Orbit · The Impossible Engine",
+      "lang": "en",
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "audioBeforeGesture": false,
+      "ctxBeforeGesture": null,
+      "introAria": {
+        "role": "dialog",
+        "modal": "true",
+        "labelledby": "introTitle"
+      },
+      "stats": {
+        "shards": 150,
+        "disk": 6800,
+        "streaks": 300,
+        "stars": 1900,
+        "dust": 620,
+        "points": 9320,
+        "programs": 14
+      }
+    },
+    "intro_shot_stats": {
+      "std_lum": 0.1637,
+      "mean_lum": 0.0861,
+      "p99_lum": 0.8862,
+      "max_rgb": 1.0,
+      "bright_frac_gt_0.5": 0.04177,
+      "nonblack_frac_gt_0.02": 0.5899
+    },
+    "fps_intro_wall_5s": 0.99,
+    "entered": {
+      "act": 0,
+      "attract": false,
+      "audioStarted": true,
+      "audioMuted": false,
+      "state": "running",
+      "sampleRate": 44100,
+      "title": "Genesis",
+      "kicker": "ACT I — THE VOID",
+      "docTitle": "ÆTHERION — Genesis · The Impossible Engine",
+      "introVis": "hidden",
+      "introAria": "true",
+      "activeEl": "",
+      "soundLabel": "Mute sound (M)",
+      "soundPressed": "true",
+      "soundText": "SOUND ON",
+      "status": "ENGINE ACTIVE // LIVE SYNTHESIS",
+      "auto": true,
+      "autoPressed": "true"
+    },
+    "audio_levels_after_enter": {
+      "level": 0.3379,
+      "bass": 0.7149,
+      "mid": 0.5067,
+      "treble": 0.3771,
+      "binsMax": 190,
+      "binsLen": 48,
+      "samples": 10
+    },
+    "clock_sync_natural": {
+      "actTime": 0.5,
+      "audioTime": 8.730702947845804,
+      "voiceStart": 2.4,
+      "voiceDuration": 4.3,
+      "captionVisible": false,
+      "captionClass": false,
+      "whisper": {
+        "level": 0.2852556690071628,
+        "bass": 0.7393598625510099
+      },
+      "wall_since_enter_s": 8.55,
+      "actTime_lag_vs_audio_s": 8.23
+    },
+    "act0_shot_stats": {
+      "std_lum": 0.1495,
+      "mean_lum": 0.087,
+      "p99_lum": 0.8288,
+      "max_rgb": 1.0,
+      "bright_frac_gt_0.5": 0.03811,
+      "nonblack_frac_gt_0.02": 0.7637
+    },
+    "manifesto": {
+      "open": true,
+      "ariaHidden": "false",
+      "role": "dialog",
+      "modal": "true",
+      "labelledby": "aboutTitle",
+      "activeEl": "aboutClose",
+      "panelRect": [
+        1295.4000244140625,
+        0,
+        2065.39990234375,
+        720
+      ],
+      "scrollH": 970,
+      "clientH": 720,
+      "scrollTop": 0,
+      "lead": "ÆTHERION is a single real-time instrument — five acts of light, gravity and sound — written by hand in plain HTML, CSS and JavaScript. No engine, no images, no models, no samples, no fonts, no network calls.",
+      "title": "Nothing here wasdownloaded.",
+      "stats": [
+        "14",
+        "9,320",
+        "150",
+        "0"
+      ],
+      "statLabels": [
+        "HAND-WRITTEN GL PROGRAMS",
+        "LIVE POINTS OF LIGHT",
+        "INSTANCED OBSIDIAN SHARDS",
+        "EXTERNAL REQUESTS"
+      ],
+      "foot": "The rings, sphere, shards, ticks, sea, nebula, glyphs, drums, pads, reverb impulse and every phoneme of the Oracle are generated at runtime from the code in this folder. No Three.js. No libraries. No images. No textures. No 3D models. No audio samples. No web fonts. No network calls. Built with restraint, obsession and zero dependencies.",
+      "aboutOpen": true,
+      "bodyClass": "is-ready is-entered about-open"
+    },
+    "ui_hidden_shot_stats": {
+      "std_lum": 0.1816,
+      "mean_lum": 0.126,
+      "p99_lum": 0.8481,
+      "max_rgb": 1.0,
+      "bright_frac_gt_0.5": 0.06572,
+      "nonblack_frac_gt_0.02": 0.8214
+    },
+    "a11y": {
+      "buttons": [
+        {
+          "id": "soundBtn",
+          "text": "Mute sound (M)",
+          "visible": true,
+          "pressed": "true",
+          "type": "button",
+          "w": 120,
+          "h": 34,
+          "fontSize": "8.5px"
+        },
+        {
+          "id": "autoBtn",
+          "text": "Toggle cinematic auto tour (A)",
+          "visible": true,
+          "pressed": "false",
+          "type": "button",
+          "w": 98,
+          "h": 34,
+          "fontSize": "8.5px"
+        },
+        {
+          "id": "aboutBtn",
+          "text": "Open manifesto and controls (I)",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 104,
+          "h": 34,
+          "fontSize": "8.5px"
+        },
+        {
+          "id": "fullscreenBtn",
+          "text": "Toggle fullscreen (F)",
+          "visible": true,
+          "pressed": "false",
+          "type": "button",
+          "w": 111,
+          "h": 34,
+          "fontSize": "8.5px"
+        },
+        {
+          "id": null,
+          "text": "Act I: Genesis",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 219,
+          "h": 43,
+          "fontSize": "16px"
+        },
+        {
+          "id": null,
+          "text": "Act II: Awakening",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 219,
+          "h": 43,
+          "fontSize": "16px"
+        },
+        {
+          "id": null,
+          "text": "Act III: Orbit",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 219,
+          "h": 43,
+          "fontSize": "16px"
+        },
+        {
+          "id": null,
+          "text": "Act IV: Rift",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 219,
+          "h": 43,
+          "fontSize": "16px"
+        },
+        {
+          "id": null,
+          "text": "Act V: Eternity",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 219,
+          "h": 43,
+          "fontSize": "16px"
+        },
+        {
+          "id": "uiReveal",
+          "text": "Show interface",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 139,
+          "h": 32,
+          "fontSize": "8px"
+        },
+        {
+          "id": "enterBtn",
+          "text": "",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 258,
+          "h": 66,
+          "fontSize": "16px"
+        },
+        {
+          "id": "skipBtn",
+          "text": "",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 174,
+          "h": 66,
+          "fontSize": "16px"
+        },
+        {
+          "id": "aboutClose",
+          "text": "Close manifesto",
+          "visible": true,
+          "pressed": null,
+          "type": "button",
+          "w": 92,
+          "h": 35,
+          "fontSize": "8.5px"
+        }
+      ],
+      "links": [
+        {
+          "id": "brandLink",
+          "text": "ÆTHERION — restart engine",
+          "href": "#",
+          "visible": true
+        }
+      ],
+      "landmarks": {
+        "header": 1,
+        "nav": 1,
+        "main": 0,
+        "footer": 1
+      },
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Orbit",
+          "vis": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "H1",
+          "text": "",
+          "vis": "hidden",
+          "display": "block"
+        },
+        {
+          "tag": "H2",
+          "text": "",
+          "vis": "hidden",
+          "display": "block"
+        },
+        {
+          "tag": "H3",
+          "text": "",
+          "vis": "hidden",
+          "display": "block"
+        },
+        {
+          "tag": "H3",
+          "text": "",
+          "vis": "hidden",
+          "display": "block"
+        },
+        {
+          "tag": "H3",
+          "text": "",
+          "vis": "hidden",
+          "display": "block"
+        },
+        {
+          "tag": "H2",
+          "text": "THE ENGINE NEEDS WEBGL2",
+          "vis": "visible",
+          "display": "block"
+        }
+      ],
+      "htmlLang": "en",
+      "canvasLabel": "ÆTHERION: a luminous cosmic engine — a plasma core encircled by five engraved armillary rings, obsidian shards and a spinning accretion disk above a dark reflecting sea.",
+      "canvasRole": "img",
+      "focusOutline": "none",
+      "reduceMotionQuery": false,
+      "ctlSizes": [
+        {
+          "id": "soundBtn",
+          "w": 120,
+          "h": 34,
+          "font": "8.5px"
+        },
+        {
+          "id": "autoBtn",
+          "w": 98,
+          "h": 34,
+          "font": "8.5px"
+        },
+        {
+          "id": "aboutBtn",
+          "w": 104,
+          "h": 34,
+          "font": "8.5px"
+        },
+        {
+          "id": "fullscreenBtn",
+          "w": 111,
+          "h": 34,
+          "font": "8.5px"
+        }
+      ]
+    },
+    "console": [],
+    "pageerrors": [],
+    "dialogs": [],
+    "failed_requests": [],
+    "requests": [
+      {
+        "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+        "method": "GET",
+        "type": "document",
+        "is_navigation": true
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/css/style.css",
+        "method": "GET",
+        "type": "stylesheet",
+        "is_navigation": false
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/main.js",
+        "method": "GET",
+        "type": "script",
+        "is_navigation": false
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/math.js",
+        "method": "GET",
+        "type": "script",
+        "is_navigation": false
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/gl.js",
+        "method": "GET",
+        "type": "script",
+        "is_navigation": false
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/geometry.js",
+        "method": "GET",
+        "type": "script",
+        "is_navigation": false
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/shaders.js",
+        "method": "GET",
+        "type": "script",
+        "is_navigation": false
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/acts.js",
+        "method": "GET",
+        "type": "script",
+        "is_navigation": false
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/audio.js",
+        "method": "GET",
+        "type": "script",
+        "is_navigation": false
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/favicon.svg",
+        "method": "GET",
+        "type": "other",
+        "is_navigation": false
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/favicon.svg",
+        "method": "GET",
+        "type": "other",
+        "is_navigation": false
+      }
+    ],
+    "responses": [
+      {
+        "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+        "status": 200,
+        "type": "document",
+        "ct": "text/html; charset=utf-8",
+        "len": null,
+        "enc": "zstd"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/css/style.css",
+        "status": 200,
+        "type": "stylesheet",
+        "ct": "text/css; charset=utf-8",
+        "len": null,
+        "enc": "zstd"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/main.js",
+        "status": 200,
+        "type": "script",
+        "ct": "text/javascript; charset=utf-8",
+        "len": null,
+        "enc": "zstd"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/math.js",
+        "status": 200,
+        "type": "script",
+        "ct": "text/javascript; charset=utf-8",
+        "len": "1536",
+        "enc": "zstd"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/geometry.js",
+        "status": 200,
+        "type": "script",
+        "ct": "text/javascript; charset=utf-8",
+        "len": "2069",
+        "enc": "zstd"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/acts.js",
+        "status": 200,
+        "type": "script",
+        "ct": "text/javascript; charset=utf-8",
+        "len": "2061",
+        "enc": "zstd"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/shaders.js",
+        "status": 200,
+        "type": "script",
+        "ct": "text/javascript; charset=utf-8",
+        "len": null,
+        "enc": "zstd"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/gl.js",
+        "status": 200,
+        "type": "script",
+        "ct": "text/javascript; charset=utf-8",
+        "len": "2552",
+        "enc": "zstd"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/js/audio.js",
+        "status": 200,
+        "type": "script",
+        "ct": "text/javascript; charset=utf-8",
+        "len": null,
+        "enc": "zstd"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/favicon.svg",
+        "status": 200,
+        "type": "other",
+        "ct": "image/svg+xml",
+        "len": "426",
+        "enc": "zstd"
+      },
+      {
+        "url": "https://aetherion.sohail-remote.top/favicon.svg",
+        "status": 200,
+        "type": "other",
+        "ct": "image/svg+xml",
+        "len": "426",
+        "enc": "zstd"
+      }
+    ],
+    "external_attempts": []
+  },
+  "summary": {
+    "passed": 65,
+    "total": 69,
+    "failed": [
+      "H_hides_ui_and_shows_reveal",
+      "reveal_button_restores_ui",
+      "H_key_restores_ui",
+      "all_buttons_and_links_have_accessible_names"
+    ]
+  },
+  "finished_at": "2026-12-17 06:03:18"
+}

@@ -1,0 +1,520 @@
+{
+  "generated_at": "2026-12-17T00:55:58.644336+00:00",
+  "git": {
+    "head": "5070a85028d8195665011864374ba2526eeea8a9",
+    "head_short": "5070a85",
+    "branch": "feat/aetherion-engine",
+    "origin_branch": "5070a85028d8195665011864374ba2526eeea8a9\trefs/heads/feat/aetherion-engine",
+    "status": "## feat/aetherion-engine...origin/feat/aetherion-engine\n M .gitignore\n?? review/audio-round2/\n?? review/technical-round2/\n?? review/visual-round2/\n?? review/visual/capture.log\n?? review/visual/probe.log\n?? verify/__pycache__/",
+    "upstream": "origin/feat/aetherion-engine",
+    "ahead_behind": "0\t0",
+    "tracked_count": 89,
+    "head_time": "2026-12-17T08:29:16+08:00"
+  },
+  "manifests_present": {
+    "package.json": false,
+    "package-lock.json": false,
+    "yarn.lock": false,
+    "pnpm-lock.yaml": false,
+    "bun.lockb": false,
+    "node_modules": false,
+    "vendor": false,
+    "bower.json": false,
+    "deno.json": false,
+    "importmap.json": false
+  },
+  "production_files": {
+    "index.html": {
+      "bytes": 17221,
+      "sha256": "d7a0de0d6cb300c8373b221e25600a4acd1986cd585261b4d222ecc392c5dfb4"
+    },
+    "css/style.css": {
+      "bytes": 56139,
+      "sha256": "1e42b7243ff48382744ca59ea09059a9f520cb2a7c1470ca48cfe2a4b0bd7648"
+    },
+    "js/math.js": {
+      "bytes": 4185,
+      "sha256": "3daa37bcccf0cb7e720b828e6b2cf7d1842212e5c09ad47223e50dc56301344a"
+    },
+    "js/gl.js": {
+      "bytes": 7669,
+      "sha256": "26af200a0ca68b0f2aed1a4bb877f4206241a6e86b6bb6e8816889e4edc53855"
+    },
+    "js/geometry.js": {
+      "bytes": 7187,
+      "sha256": "065ca1eeb389db401fb069b2155f039af9023dbf9b962c763b19e4a73d764e5c"
+    },
+    "js/shaders.js": {
+      "bytes": 44047,
+      "sha256": "ebd67a543faedb48ba7c12fc30c624025e81ac41c812eadecfde2eea9d59dcfe"
+    },
+    "js/acts.js": {
+      "bytes": 6866,
+      "sha256": "1dc4698727d330f8af3ca02ce7961aca1d534d80a2b0dc2fcf74167ba87f7374"
+    },
+    "js/audio.js": {
+      "bytes": 124598,
+      "sha256": "d0c8461e1b2c2e8883d158b950d4bc63b9b65c4a52a24518717bd0148b615640"
+    },
+    "js/main.js": {
+      "bytes": 63615,
+      "sha256": "00f8b406e7651a7a5d3d8ff0cbd683041c3f635507e3594463b995a8a3dc89af"
+    },
+    "favicon.svg": {
+      "bytes": 855,
+      "sha256": "ab9bad4ac82a7bb803b9fda90e36f86c6cc91dfcab588fc189d01b1f0fa4fe92"
+    }
+  },
+  "scan_code_only": {
+    "remote_url_any": [
+      {
+        "file": "index.html",
+        "line": 12,
+        "match": "https://aetherion.sohail-remote.top/",
+        "snip": "te\">   <meta property=\"og:url\" content=\"https://aetherion.sohail-remote.top/\">   <meta property=\"og:image\" content=\"https://aetherion.so"
+      },
+      {
+        "file": "index.html",
+        "line": 13,
+        "match": "https://aetherion.sohail-remote.top/og-cover.jpg",
+        "snip": "\">   <meta property=\"og:image\" content=\"https://aetherion.sohail-remote.top/og-cover.jpg\">   <meta property=\"og:image:width\" content=\"1200\">   <meta"
+      },
+      {
+        "file": "index.html",
+        "line": 20,
+        "match": "https://aetherion.sohail-remote.top/og-cover.jpg",
+        "snip": ">   <meta name=\"twitter:image\" content=\"https://aetherion.sohail-remote.top/og-cover.jpg\">   <title>ÆTHERION — The Impossible Engine</title>   <link"
+      },
+      {
+        "file": "favicon.svg",
+        "line": 1,
+        "match": "http://www.w3.org/2000/svg",
+        "snip": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\">   <defs>     <radialGradient id=\"g\" c"
+      }
+    ],
+    "fetch": [],
+    "xhr": [],
+    "websocket": [],
+    "eventsource": [],
+    "sendbeacon": [],
+    "importscripts": [],
+    "new_worker": [],
+    "dynamic_import": [
+      {
+        "file": "js/main.js",
+        "line": 36,
+        "match": "import(",
+        "snip": "on: 5.6 }, ]; try {   const mod = await import('./audio.js');   if (mod && typeof mod.AudioEngine === 'func"
+      }
+    ],
+    "script_src_external": [],
+    "link_href_external": [],
+    "threejs_ref": [
+      {
+        "file": "index.html",
+        "line": 255,
+        "match": "three",
+        "snip": " 6,800 particles and 300 light streaks, three-tier bloom, anamorphic flare, chromatic aberration and ACES"
+      },
+      {
+        "file": "index.html",
+        "line": 291,
+        "match": "Three",
+        "snip": "ons are written out in the captions. No Three.js. No libraries. No images. No textures. No 3D models. No "
+      }
+    ],
+    "speechSynthesis": [],
+    "eval_or_newfunc": [],
+    "innerHTML": [
+      {
+        "file": "js/main.js",
+        "line": 272,
+        "match": "innerHTML",
+        "snip": "act.numeral}: ${act.title}`);       btn.innerHTML = `         <span class=\"chapter-top\">           <span clas"
+      }
+    ],
+    "data_uri": [],
+    "audio_element": [],
+    "decodeAudioData": [],
+    "audioworklet": [],
+    "base64_calls": [],
+    "url_func_css": [
+      {
+        "file": "favicon.svg",
+        "line": 12,
+        "match": "url(",
+        "snip": "   <circle cx=\"40\" cy=\"40\" r=\"19\" fill=\"url(#g)\"/>   <g fill=\"none\" stroke=\"#ffd177\" stroke-linecap=\"rou"
+      }
+    ],
+    "font_face": [],
+    "img_tag": [],
+    "localStorage": [],
+    "external_font_import": []
+  },
+  "raw_http_urls_in_prod": [
+    {
+      "file": "index.html",
+      "url": "https://aetherion.sohail-remote.top/"
+    },
+    {
+      "file": "index.html",
+      "url": "https://aetherion.sohail-remote.top/og-cover.jpg"
+    },
+    {
+      "file": "index.html",
+      "url": "https://aetherion.sohail-remote.top/og-cover.jpg"
+    },
+    {
+      "file": "favicon.svg",
+      "url": "http://www.w3.org/2000/svg"
+    }
+  ],
+  "js_imports": [
+    {
+      "file": "js/geometry.js",
+      "specifier": "./math.js"
+    },
+    {
+      "file": "js/main.js",
+      "specifier": "./math.js"
+    },
+    {
+      "file": "js/main.js",
+      "specifier": "./gl.js"
+    },
+    {
+      "file": "js/main.js",
+      "specifier": "./geometry.js"
+    },
+    {
+      "file": "js/main.js",
+      "specifier": "./shaders.js"
+    },
+    {
+      "file": "js/main.js",
+      "specifier": "./acts.js"
+    },
+    {
+      "file": "js/main.js",
+      "specifier": "./audio.js"
+    }
+  ],
+  "imports_all_relative_local": true,
+  "counts": {
+    "gl_programs_in_main": 14,
+    "shader_exports": 24,
+    "shader_export_names": [
+      "NOISE",
+      "FS_VS",
+      "BG_FS",
+      "CORE_VS",
+      "CORE_FS",
+      "RING_VS",
+      "RING_FS",
+      "SHARD_VS",
+      "SHARD_FS",
+      "TICK_VS",
+      "TICK_FS",
+      "HALO_VS",
+      "HALO_FS",
+      "SHOCK_FS",
+      "POINTS_VS",
+      "POINTS_FS",
+      "STARS_VS",
+      "STARS_FS",
+      "STREAK_VS",
+      "STREAK_FS",
+      "BRIGHT_FS",
+      "DOWNSAMPLE_FS",
+      "BLUR_FS",
+      "COMPOSITE_FS"
+    ],
+    "acts_defined": 5,
+    "voice_specs": 5,
+    "voice_targets": [
+      "4.30",
+      "3.65",
+      "4.15",
+      "4.70",
+      "5.05"
+    ],
+    "voice_lines_static": [
+      "Before the first light, there was the engine.",
+      "We gave it a heart of fire.",
+      "Every orbit bends the shape of time.",
+      "Step closer. The horizon is listening.",
+      "Made of nothing. Built to be remembered."
+    ],
+    "VOICE_DUCK": "VOICE_DUCK = 0.50",
+    "DEFAULT_VOICE_START": "DEFAULT_VOICE_START = 2.4",
+    "disk_seed_call": [
+      "6800, 0xa37e"
+    ],
+    "dust_seed_call": [
+      "620, 0xd057"
+    ],
+    "star_seed_call": [
+      "1900, 0x57a2"
+    ],
+    "streak_seed_call": [
+      "300, 0x57ea"
+    ],
+    "shard_seed_call": [
+      "150, 0x5a4d"
+    ],
+    "tick_seed_call": [
+      "108, 0x71c4"
+    ],
+    "ring_count": 5
+  },
+  "css_px_font_size_values": [
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    15.0,
+    15.5,
+    16.0,
+    17.0,
+    18.0,
+    18.5,
+    19.0,
+    21.0,
+    24.0,
+    32.0,
+    42.0,
+    46.0
+  ],
+  "css_below_9_5px_decl_count": 33,
+  "css_below_8_5px_decl_count": 8,
+  "reports": {
+    "functional": {
+      "generated_at": "2026-12-17 08:26:08",
+      "passed": 70,
+      "total": 70,
+      "all_passed": true,
+      "failed_keys": []
+    },
+    "live": {
+      "generated_at": "2026-12-17T00:27:33+00:00",
+      "passed": 29,
+      "total": 29,
+      "all_passed": true,
+      "failed_keys": []
+    },
+    "audio": {
+      "generated_at": "2026-12-17 07:50:39",
+      "passed": 33,
+      "total": 33,
+      "all_passed": true,
+      "failed_keys": [],
+      "voice_lines": [
+        {
+          "act": 0,
+          "start": 2.4,
+          "duration": 4.3,
+          "text": "Before the first light, there was the engine."
+        },
+        {
+          "act": 1,
+          "start": 2.4,
+          "duration": 3.65,
+          "text": "We gave it a heart of fire."
+        },
+        {
+          "act": 2,
+          "start": 2.4,
+          "duration": 4.15,
+          "text": "Every orbit bends the shape of time."
+        },
+        {
+          "act": 3,
+          "start": 2.4,
+          "duration": 4.7,
+          "text": "Step closer. The horizon is listening."
+        },
+        {
+          "act": 4,
+          "start": 2.4,
+          "duration": 5.05,
+          "text": "Made of nothing. Built to be remembered."
+        }
+      ],
+      "voice_stems_durations": {
+        "0": 6.1,
+        "1": 5.45,
+        "2": 5.95,
+        "3": 6.5,
+        "4": 6.85,
+        "2_dry": 5.75
+      }
+    }
+  },
+  "readme_claims": {
+    "mentions_70_of_70": true,
+    "mentions_33_of_33": true,
+    "mentions_29_of_29": true,
+    "mentions_word_for_word": true,
+    "mentions_no_word_for_word_claim": true,
+    "says_floor_no_info_below_8_5_phone_9_5_desktop": true,
+    "says_five_oracle_stems_4_3_to_5_1": true,
+    "says_default_high_or_soft_software": true,
+    "says_no_CSP_disclosed": true
+  },
+  "review_dirs_present": {
+    "technical": true,
+    "visual": true,
+    "audio": true,
+    "visual-round2": true,
+    "audio-round2": true,
+    "technical-round2": true
+  },
+  "readme_script_time_checks": {
+    "functional_report_mtime_gt_latest_prod": true
+  },
+  "prod_mtimes": {
+    "index.html": "2026-12-17T06:54:55.856599",
+    "css/style.css": "2026-12-17T08:01:56.426014",
+    "js/math.js": "2026-12-17T04:21:43.474178",
+    "js/gl.js": "2026-12-17T04:28:48.757891",
+    "js/geometry.js": "2026-12-17T04:22:04.859804",
+    "js/shaders.js": "2026-12-17T08:04:49.222420",
+    "js/acts.js": "2026-12-17T07:43:05.531739",
+    "js/audio.js": "2026-12-17T07:24:19.102509",
+    "js/main.js": "2026-12-17T08:04:49.222420",
+    "favicon.svg": "2026-12-17T04:27:10.027901"
+  },
+  "secret_pattern_hits_tracked": [],
+  "live_files": {
+    "index.html": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 17221,
+      "sha256": "d7a0de0d6cb300c8373b221e25600a4acd1986cd585261b4d222ecc392c5dfb4",
+      "matches_repo": true,
+      "matches_deploy": true
+    },
+    "css/style.css": {
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 56139,
+      "sha256": "1e42b7243ff48382744ca59ea09059a9f520cb2a7c1470ca48cfe2a4b0bd7648",
+      "matches_repo": true,
+      "matches_deploy": true
+    },
+    "js/math.js": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 4185,
+      "sha256": "3daa37bcccf0cb7e720b828e6b2cf7d1842212e5c09ad47223e50dc56301344a",
+      "matches_repo": true,
+      "matches_deploy": true
+    },
+    "js/gl.js": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 7669,
+      "sha256": "26af200a0ca68b0f2aed1a4bb877f4206241a6e86b6bb6e8816889e4edc53855",
+      "matches_repo": true,
+      "matches_deploy": true
+    },
+    "js/geometry.js": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 7187,
+      "sha256": "065ca1eeb389db401fb069b2155f039af9023dbf9b962c763b19e4a73d764e5c",
+      "matches_repo": true,
+      "matches_deploy": true
+    },
+    "js/shaders.js": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 44047,
+      "sha256": "ebd67a543faedb48ba7c12fc30c624025e81ac41c812eadecfde2eea9d59dcfe",
+      "matches_repo": true,
+      "matches_deploy": true
+    },
+    "js/acts.js": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 6866,
+      "sha256": "1dc4698727d330f8af3ca02ce7961aca1d534d80a2b0dc2fcf74167ba87f7374",
+      "matches_repo": true,
+      "matches_deploy": true
+    },
+    "js/audio.js": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 124598,
+      "sha256": "d0c8461e1b2c2e8883d158b950d4bc63b9b65c4a52a24518717bd0148b615640",
+      "matches_repo": true,
+      "matches_deploy": true
+    },
+    "js/main.js": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 63615,
+      "sha256": "00f8b406e7651a7a5d3d8ff0cbd683041c3f635507e3594463b995a8a3dc89af",
+      "matches_repo": true,
+      "matches_deploy": true
+    },
+    "favicon.svg": {
+      "status": 200,
+      "content_type": "image/svg+xml",
+      "bytes": 855,
+      "sha256": "ab9bad4ac82a7bb803b9fda90e36f86c6cc91dfcab588fc189d01b1f0fa4fe92",
+      "matches_repo": true,
+      "matches_deploy": true
+    },
+    "og-cover.jpg": {
+      "status": 200,
+      "content_type": "image/jpeg",
+      "bytes": 142693,
+      "sha256": "11988fd1fdfbfd3fa17fb933f8673343e392b1bba15765a3a48ed6b85d47107d",
+      "matches_repo": true,
+      "matches_deploy": true
+    }
+  },
+  "live_headers_index": {
+    "accept-ranges": "bytes",
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "cache-control": "public, max-age=300",
+    "content-length": "17221",
+    "content-type": "text/html; charset=utf-8",
+    "etag": "\"dnmizrkjbh67-dad\"",
+    "last-modified": "Wed, 16 Dec 2026 22:54:55 GMT",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "x-content-type-options": "nosniff",
+    "date": "Thu, 17 Dec 2026 00:56:00 GMT",
+    "connection": "close"
+  },
+  "security_header_presence": {
+    "strict-transport-security": true,
+    "x-content-type-options": true,
+    "referrer-policy": true,
+    "permissions-policy": true,
+    "cache-control": true,
+    "content-security-policy": false,
+    "x-frame-options": false,
+    "cross-origin-opener-policy": false,
+    "server": false
+  },
+  "gzip": {
+    "status": 200,
+    "content_encoding": "gzip",
+    "compressed_bytes": 17919,
+    "vary": "Accept-Encoding"
+  }
+}

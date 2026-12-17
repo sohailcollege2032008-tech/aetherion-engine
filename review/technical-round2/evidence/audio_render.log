@@ -1,0 +1,13 @@
+offline_act0_genesis.wav 2688044 sha f3427411d9f1 identical False t 9.27
+offline_act1_awakening.wav 2688044 sha 4d82984ca2c4 identical False t 18.78
+offline_act2_orbit.wav 2688044 sha 973f6b4f3536 identical False t 29.96
+offline_act3_rift.wav 2688044 sha c8789368f68c identical False t 33.38
+offline_act4_eternity.wav 2688044 sha a7fd07dac8e6 identical False t 24.33
+offline_voice_act0_genesis.wav 1171244 sha 01d2e483d455 identical False t 1.9
+offline_voice_act1_awakening.wav 1046444 sha bf8c59d68c77 identical False t 1.81
+offline_voice_act2_orbit.wav 1142444 sha d0c513a00d9c identical False t 1.73
+offline_voice_act3_rift.wav 1248044 sha 8118610aa830 identical False t 2.32
+offline_voice_act4_eternity.wav 1315244 sha 9e37f0b29ed1 identical False t 2.08
+offline_voice_act2_orbit_dry.wav 1104044 sha 0d25864d7875 identical False t 1.51
+offline_act2_orbit_novoice.wav 2688044 sha 36d9e44f4ab9 identical False t 35.51
+done; console: [] errs: []

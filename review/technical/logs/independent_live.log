@@ -1,0 +1,74 @@
+PASS boot_ready_within_60s_swiftshader | {'domcontentloaded_s': 0.25, 'is_ready_s': 4.9, 'after_anim_s': 9.79}
+PASS all_requests_same_origin_and_route | {'total': 10, 'same_origin': 10, 'urls': ['/?quality=low&adaptive=0', '/css/style.css', '/js/main.js', '/js/math.js', '/js/gl.js', '/js/geometry.js', '/js/shaders.js', '/js/acts.js', '/js/audio.js', '/favicon.svg']}
+PASS zero_external_requests_or_attempts | {'attempted_external': []}
+PASS only_document_stylesheet_script_svg_requests | {'types': {'document': 1, 'other': 1, 'script': 7, 'stylesheet': 1}, 'count': 10, 'urls': ['/', '/css/style.css', '/favicon.svg', '/js/acts.js', '/js/audio.js', '/js/geometry.js', '/js/gl.js', '/js/main.js', '/js/math.js', '/js/shaders.js']}
+PASS all_live_responses_http_200 | [{'status': 200, 'path': '/', 'type': 'document'}, {'status': 200, 'path': '/css/style.css', 'type': 'stylesheet'}, {'status': 200, 'path': '/js/main.js', 'type': 'script'}, {'status': 200, 'path': '/js/math.js', 'type': 'script'}, {'status': 200, 'path': '/js/geometry.js', 'type': 'script'}, {'status': 200, 'path': '/js/acts.js', 'type': 'script'}, {'status': 200, 'path': '/js/shaders.js', 'type': 'script'}, {'status': 200, 'path': '/js/gl.js', 'type': 'script'}, {'status': 200, 'path': '/js/audio.js', 'type': 'script'}, {'status': 200, 'path': '/favicon.svg', 'type': 'other'}]
+PASS live_content_types_correct | []
+PASS dom_external_references_absent | [{'tag': 'LINK', 'attr': 'href', 'val': 'favicon.svg'}, {'tag': 'LINK', 'attr': 'href', 'val': 'css/style.css'}, {'tag': 'A', 'attr': 'href', 'val': '#'}, {'tag': 'use', 'attr': 'href', 'val': '#i-sigil'}, {'tag': 'use', 'attr': 'href', 'val': '#i-wordmark'}, {'tag': 'use', 'attr': 'href', 'val': '#i-sigil'}, {'tag': 'use', 'attr': 'href', 'val': '#i-wordmark'}, {'tag': 'use', 'attr': 'href', 'val': '#i-sigil'}, {'tag': 'use', 'attr': 'href', 'val': '#i-wordmark'}, {'tag': 'SCRIPT', 'attr': 'src', 'val': 'js/main.js'}]
+PASS webgl2_context_active | {'version': 'WebGL 2.0 (OpenGL ES 3.0 Chromium)', 'renderer': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'glError': 0}
+PASS all_14_gl_programs_linked | {'count': 14, 'progs': [{'k': 'bg', 'linked': True}, {'k': 'core', 'linked': True}, {'k': 'ring', 'linked': True}, {'k': 'shard', 'linked': True}, {'k': 'tick', 'linked': True}, {'k': 'halo', 'linked': True}, {'k': 'shock', 'linked': True}, {'k': 'points', 'linked': True}, {'k': 'stars', 'linked': True}, {'k': 'streak', 'linked': True}, {'k': 'bright', 'linked': True}, {'k': 'down', 'linked': True}, {'k': 'blur', 'linked': True}, {'k': 'composite', 'linked': True}]}
+PASS geometry_claims_match_code | {'shards': 150, 'disk': 6800, 'streaks': 300, 'stars': 1900, 'dust': 620, 'points': 9320, 'programs': 14}
+PASS intro_visible_and_ctas_in_viewport | {'enter': [55.75, 452.546875, 313.265625, 518.859375], 'skip': [327.265625, 452.546875, 500.984375, 518.859375], 'foot': [53.75, 650.9375, 1226.25, 697.6875], 'overflow': [1280, 720], 'x': 1280}
+PASS intro_dialog_semantics | {'role': 'dialog', 'modal': 'true', 'labelledby': 'introTitle'}
+PASS no_audiocontext_before_user_gesture | {'started': False, 'ctx': None}
+PASS timeline_has_5_accessible_act_buttons | ['Act I: Genesis', 'Act II: Awakening', 'Act III: Orbit', 'Act IV: Rift', 'Act V: Eternity']
+PASS canvas_intro_rendered_nonblank | {'std_lum': 0.1637, 'mean_lum': 0.0861, 'p99_lum': 0.8862, 'max_rgb': 1.0, 'bright_frac_gt_0.5': 0.04177, 'nonblack_frac_gt_0.02': 0.5899}
+FPS at 1280x720 low (intro, 5s wall): 0.99
+PASS enter_cta_starts_genesis | {'act': 0, 'attract': False, 'audioStarted': True, 'audioMuted': False, 'state': 'running', 'sampleRate': 44100, 'title': 'Genesis', 'kicker': 'ACT I — THE VOID', 'docTitle': 'ÆTHERION — Genesis · The Impossible Engine', 'introVis': 'hidden', 'introAria': 'true', 'activeEl': '', 'soundLabel': 'Mute sound (M)', 'soundPressed': 'true', 'soundText': 'SOUND ON', 'status': 'ENGINE ACTIVE // LIVE SYNTHESIS', 'auto': True, 'autoPressed': 'true'}
+PASS intro_hidden_after_enter | {'vis': 'hidden', 'aria': 'true'}
+PASS audio_context_running_after_gesture | {'state': 'running', 'sr': 44100, 'label': 'Mute sound (M)', 'pressed': 'true'}
+PASS live_audio_levels_non_silent | {'level': 0.3379, 'bass': 0.7149, 'mid': 0.5067, 'treble': 0.3771, 'binsMax': 190, 'binsLen': 48, 'samples': 10}
+natural clock sync: {'actTime': 0.5, 'audioTime': 8.730702947845804, 'voiceStart': 2.4, 'voiceDuration': 4.3, 'captionVisible': False, 'captionClass': False, 'whisper': {'level': 0.2852556690071628, 'bass': 0.7393598625510099}, 'wall_since_enter_s': 8.55, 'actTime_lag_vs_audio_s': 8.23}
+PASS act_1_key_reachable_and_synced | {'act': 0, 'title': 'Genesis', 'kicker': 'ACT I — THE VOID', 'quote': 'In the beginning, there was no light. Only intent.', 'tag': 'SINGULARITY / COLD START', 'index': 'I / V', 'audioAct': 0, 'audioState': 'running', 'activeChapter': 0, 'ariaCurrent': ['true', None, None, None, None], 'docTitle': 'ÆTHERION — Genesis · The Impossible Engine', 'accent': '#9bdcff'}
+PASS act_1_oracle_caption_in_window | {'visible': True, 'cls': True, 'text': '“Before the first light, there was the engine.”', 'label': 'THE ORACLE // TRANSMISSION 01', 'opacity': '0', 'rect': [379.234375, 523.015625, 900.765625, 598], 'vw': 1280, 'vh': 720}
+PASS act_1_oracle_caption_hides_after_window | {'v': False, 'cls': False, 'actTime': 8.399999999999999}
+PASS act_2_key_reachable_and_synced | {'act': 1, 'title': 'Awakening', 'kicker': 'ACT II — IGNITION', 'quote': 'Ignition is an act of faith.', 'tag': 'CORE IGNITION / HARMONIC LOCK', 'index': 'II / V', 'audioAct': 1, 'audioState': 'running', 'activeChapter': 1, 'ariaCurrent': [None, 'true', None, None, None], 'docTitle': 'ÆTHERION — Awakening · The Impossible Engine', 'accent': '#ffd27a'}
+PASS act_2_oracle_caption_in_window | {'visible': True, 'cls': True, 'text': '“We gave it a heart of fire.”', 'label': 'THE ORACLE // TRANSMISSION 02', 'opacity': '1', 'rect': [466.96875, 509.015625, 813.03125, 584], 'vw': 1280, 'vh': 720}
+PASS act_2_oracle_caption_hides_after_window | {'v': False, 'cls': False, 'actTime': 7.749999999999999}
+PASS act_3_key_reachable_and_synced | {'act': 2, 'title': 'Orbit', 'kicker': 'ACT III — ORBIT', 'quote': 'Every orbit bends the shape of time.', 'tag': 'ARMILLARY ONLINE / FULL RESONANCE', 'index': 'III / V', 'audioAct': 2, 'audioState': 'running', 'activeChapter': 2, 'ariaCurrent': [None, None, 'true', None, None], 'docTitle': 'ÆTHERION — Orbit · The Impossible Engine', 'accent': '#ffd177'}
+PASS act_3_oracle_caption_in_window | {'visible': True, 'cls': True, 'text': '“Every orbit bends the shape of time.”', 'label': 'THE ORACLE // TRANSMISSION 03', 'opacity': '1', 'rect': [412.015625, 509.015625, 867.984375, 584], 'vw': 1280, 'vh': 720}
+PASS act_3_oracle_caption_hides_after_window | {'v': False, 'cls': False, 'actTime': 8.25}
+PASS act_4_key_reachable_and_synced | {'act': 3, 'title': 'Rift', 'kicker': 'ACT IV — THE RIFT', 'quote': 'The closer you look, the less it obeys.', 'tag': 'HORIZON FRACTURE / EVENT 04', 'index': 'IV / V', 'audioAct': 3, 'audioState': 'running', 'activeChapter': 3, 'ariaCurrent': [None, None, None, 'true', None], 'docTitle': 'ÆTHERION — Rift · The Impossible Engine', 'accent': '#ff8b6a'}
+PASS act_4_oracle_caption_in_window | {'visible': True, 'cls': True, 'text': '“Step closer. The horizon is listening.”', 'label': 'THE ORACLE // TRANSMISSION 04', 'opacity': '1', 'rect': [411.8828125, 509.015625, 868.1171875, 584], 'vw': 1280, 'vh': 720}
+PASS act_4_oracle_caption_hides_after_window | {'v': False, 'cls': False, 'actTime': 8.799999999999999}
+PASS act_5_key_reachable_and_synced | {'act': 4, 'title': 'Eternity', 'kicker': 'ACT V — ETERNITY', 'quote': 'Nothing was given. Everything was imagined.', 'tag': 'ALIGNMENT COMPLETE / OPEN HORIZON', 'index': 'V / V', 'audioAct': 4, 'audioState': 'running', 'activeChapter': 4, 'ariaCurrent': [None, None, None, None, 'true'], 'docTitle': 'ÆTHERION — Eternity · The Impossible Engine', 'accent': '#ffe7a9'}
+PASS act_5_oracle_caption_in_window | {'visible': True, 'cls': True, 'text': '“Made of nothing. Built to be remembered.”', 'label': 'THE ORACLE // TRANSMISSION 05', 'opacity': '1', 'rect': [382.609375, 509.015625, 897.390625, 584], 'vw': 1280, 'vh': 720}
+PASS act_5_oracle_caption_hides_after_window | {'v': False, 'cls': False, 'actTime': 9.149999999999999}
+PASS timeline_click_navigates_to_act4 | {'title': 'Rift', 'audioAct': 3, 'active': 3}
+PASS arrow_keys_prev_next_acts | {'right': {'title': 'Eternity', 'audioAct': 4}, 'left': {'title': 'Rift', 'audioAct': 3}}
+PASS auto_tour_on_by_default | {'auto': True, 'act': 3, 'pressed': 'true', 'label': 'AUTO ON', 'dur': 24}
+PASS auto_tour_advances_at_act_end | {'act': 4, 'title': 'Eternity', 'audioAct': 4, 'auto': True}
+PASS auto_tour_button_pauses | {'auto': False, 'act': 4, 'pressed': 'false', 'label': 'AUTO OFF', 'toast': 'CINEMATIC TOUR — PAUSED · YOU DRIVE'}
+PASS auto_tour_paused_does_not_advance | {'act': 4, 'actTime': 27.300000000000004, 'title': 'Eternity'}
+PASS auto_tour_resumes_with_A_and_advances | {'auto': True, 'act': 0, 'pressed': 'true', 'label': 'AUTO ON', 'title': 'Genesis'}
+PASS canvas_click_triggers_surge | {'surge': 1, 'waves': 1, 'cls': True, 'activeTag': 'BODY', 'activeId': ''}
+PASS space_triggers_surge | {'surge': 1, 'waves': 2, 'cls': True}
+PASS drag_orbits_camera | {'before': {'uYaw': 0, 'uPitch': 0, 'uZoom': 1, 'yaw': 0.8950133521609738, 'pitch': 0.19916729848503015}, 'after': {'uYaw': -0.7919999999999999, 'uPitch': 0.16799999999999998, 'uZoom': 1, 'yaw': 0.4905708463293021, 'pitch': 0.3111538395685122, 'dragging': False}}
+PASS wheel_zooms_in | {'uZoom': 0.7443826960380553, 'yaw': 0.33141085709466095, 'pitch': 0.3509357304503916}
+PASS R_key_resets_camera | {'uYaw': 0, 'uPitch': 0, 'uZoom': 1, 'toast': 'VIEW RECALIBRATED'}
+PASS double_click_resets_camera | {'uYaw': 0, 'uPitch': 0, 'uZoom': 1}
+PASS mute_button_mutes_and_relabels | {'muted': True, 'audioMuted': True, 'label': 'Enable sound (M)', 'pressed': 'false', 'text': 'SOUND OFF', 'status': 'ENGINE ACTIVE // SILENT', 'level': 0, 'bass': 0, 'binsMax': 0, 'ctxState': 'running', 'toast': 'SOUND MUTED'}
+PASS unmute_button_restores_audio | {'muted': False, 'label': 'Mute sound (M)', 'pressed': 'true', 'text': 'SOUND ON', 'status': 'ENGINE ACTIVE // LIVE SYNTHESIS', 'level': 0.10888204600350165, 'bass': 0.507815294117647, 'binsMax': 203, 'ctxState': 'running', 'toast': 'SOUND ON'}
+PASS M_key_mutes_and_unmutes | M toggled twice
+PASS manifesto_opens_and_focuses_close | {'open': True, 'ariaHidden': 'false', 'activeEl': 'aboutClose', 'role': 'dialog', 'modal': 'true', 'panel': [1295.4000244140625, 0, 2065.39990234375, 720], 'scroll': [0, 720, 970]}
+PASS manifesto_claims_present | {'stats': [('14', 'HAND-WRITTEN GL PROGRAMS'), ('9,320', 'LIVE POINTS OF LIGHT'), ('150', 'INSTANCED OBSIDIAN SHARDS'), ('0', 'EXTERNAL REQUESTS')], 'title': 'Nothing here wasdownloaded.'}
+PASS manifesto_panel_scrolls_to_bottom | {'scrollTop': 250, 'max': 250, 'closeRect': [42.234375, 76.734375], 'footRect': [625.75, 678.203125], 'vh': 720}
+PASS manifesto_escape_closes_and_restores_focus | {'open': False, 'activeEl': 'aboutBtn', 'ariaHidden': 'true', 'toast': 'SOUND ON'}
+PASS manifesto_keyboard_I_and_close_button | I opened, close button closed
+PASS manifesto_backdrop_click_closes | clicked backdrop at (80,400)
+FAIL H_hides_ui_and_shows_reveal | {'hidden': True, 'uiVis': 'visible', 'uiOp': '1', 'uiPE': 'none', 'revealVis': 'visible', 'revealOp': '0', 'revealRect': {'x': 1087.0625, 'y': 665.6875, 'width': 139.1875, 'height': 32, 'top': 665.6875, 'right': 1226.25, 'bottom': 697.6875, 'left': 1087.0625}, 'scroll': [1280, 1280]}
+PASS ui_hidden_stage_screenshot_valid | {'std_lum': 0.1816, 'mean_lum': 0.126, 'p99_lum': 0.8481, 'max_rgb': 1.0, 'bright_frac_gt_0.5': 0.06572, 'nonblack_frac_gt_0.02': 0.8214}
+FAIL reveal_button_restores_ui | {'hidden': False, 'uiVis': 'visible', 'uiOp': '0.94784', 'revealVis': 'hidden', 'activeTag': 'BODY', 'activeId': ''}
+FAIL H_key_restores_ui | opacity restored
+PASS resize_updates_canvas_and_targets | {'before': {'cw': 1280, 'ch': 720, 'sw': 845, 'sh': 475, 'rtw': 845, 'rth': 475, 'cssW': 1280, 'cssH': 720}, 'after': {'cw': 1024, 'ch': 600, 'sw': 676, 'sh': 396, 'rtw': 676, 'rth': 396, 'cssW': 1024, 'cssH': 600}}
+FAIL all_buttons_and_links_have_accessible_names | {'buttons': 13, 'links': 1, 'unlabeled_buttons': [{'id': 'enterBtn', 'text': '', 'visible': True, 'pressed': None, 'type': 'button', 'w': 258, 'h': 66, 'fontSize': '16px'}, {'id': 'skipBtn', 'text': '', 'visible': True, 'pressed': None, 'type': 'button', 'w': 174, 'h': 66, 'fontSize': '16px'}], 'unlabeled_links': []}
+PASS controls_are_real_buttons_with_pressed_states | [{'id': 'soundBtn', 'text': 'Mute sound (M)', 'visible': True, 'pressed': 'true', 'type': 'button', 'w': 120, 'h': 34, 'fontSize': '8.5px'}, {'id': 'autoBtn', 'text': 'Toggle cinematic auto tour (A)', 'visible': True, 'pressed': 'false', 'type': 'button', 'w': 98, 'h': 34, 'fontSize': '8.5px'}, {'id': 'aboutBtn', 'text': 'Open manifesto and controls (I)', 'visible': True, 'pressed': None, 'type': 'button', 'w': 104, 'h': 34, 'fontSize': '8.5px'}, {'id': 'fullscreenBtn', 'text': 'Toggle fullscreen (F)', 'visible': True, 'pressed': 'false', 'type': 'button', 'w': 111, 'h': 34, 'fontSize': '8.5px'}]
+PASS canvas_has_img_role_and_description | {'role': 'img', 'label_len': 169}
+PASS no_console_errors | []
+PASS no_page_errors | []
+PASS no_failed_requests | []
+PASS no_dialogs | []
+console warnings: []
+PASS session_total_zero_external_requests | {'total': 11, 'types': {'document': 1, 'other': 2, 'script': 7, 'stylesheet': 1}, 'paths': ['/', '/css/style.css', '/favicon.svg', '/js/acts.js', '/js/audio.js', '/js/geometry.js', '/js/gl.js', '/js/main.js', '/js/math.js', '/js/shaders.js']}
+
+SUMMARY: 65/69 checks passed; failed=['H_hides_ui_and_shows_reveal', 'reveal_button_restores_ui', 'H_key_restores_ui', 'all_buttons_and_links_have_accessible_names']

@@ -1,0 +1,6 @@
+ENV {'url': 'https://aetherion.sohail-remote.top/', 'quality': 'soft', 'softwareGL': True, 'glRenderer': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'renderScale': 0.56, 'sceneW': 806, 'sceneH': 504, 'canvasW': 1440, 'canvasH': 900, 'cls': 'is-intro is-soft is-muted is-ready', 'introOpacity': '1', 'titleOpacity': '1', 'font': '"Bodoni 72", Didot, "Bodoni MT", "Playfair Display", "Nimbus Roman", "Times New Roman", Georgia, serif', 'fontCheck': {'bodoni72': True, 'didot': True, 'bodoniMT': True, 'playfair': True, 'nimbus': True, 'helveticaNeue': True}}
+SHOT live-default-intro 11.78
+HOVER {'ring': {'cx': 205.6, 'cy': 584, 'w': 56, 'h': 56, 'opacity': '1', 'blend': 'difference', 'bg': 'rgba(255, 255, 255, 0.18)', 'border': 'rgb(255, 255, 255)', 'cls': 'cursor-ring is-hover is-active'}, 'dot': {'cx': 205.6, 'cy': 584, 'opacity': '1', 'blend': 'difference', 'bg': 'rgb(255, 255, 255)', 'cls': 'cursor-dot is-active'}, 'btn': {'x': 62.5, 'y': 546.3, 'w': 275.2, 'h': 71.3}, 'hover': True, 'bodyCls': 'is-intro is-soft is-muted is-ready'}
+SHOT live-default-intro-cta-hover 10.15
+errors [] console [] external []
+REDUCED {'autoTour': False, 'reducedMotion': True, 'introTitleAnim': '0.01s', 'heroSwapBtnBefore': 'none', 'uiTransition': '0.01s'}

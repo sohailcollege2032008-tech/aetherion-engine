@@ -1,0 +1,101 @@
+{
+  "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+  "checks": {
+    "boots_under_strict_csp_no_bypass": true,
+    "enter_and_audio_work_under_csp": true,
+    "keyboard_act_switch_works_under_csp": true,
+    "manifesto_opens_under_csp": true,
+    "zero_console_errors_under_csp": true,
+    "all_requests_same_origin": false
+  },
+  "console": [],
+  "pageerrors": [],
+  "requests": [
+    {
+      "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+      "type": "document"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/css/style.css",
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/main.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/math.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/gl.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/geometry.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/shaders.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/acts.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/js/audio.js",
+      "type": "script"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/favicon.svg",
+      "type": "other"
+    },
+    {
+      "url": "https://aetherion.sohail-remote.top/favicon.svg",
+      "type": "other"
+    }
+  ],
+  "failed": [],
+  "state": {
+    "initial": {
+      "cls": "is-intro is-muted is-ready",
+      "ready": true,
+      "gl": true,
+      "intro": "visible",
+      "audioCtx": null,
+      "progs": 14
+    },
+    "entered": {
+      "act": 0,
+      "title": "Genesis",
+      "audioStarted": true,
+      "ctx": "running",
+      "level": 0.03090654539053727,
+      "bass": 0.3878505882352941,
+      "binsMax": 175,
+      "activeEl": "BODY"
+    },
+    "after_3": {
+      "act": 2,
+      "title": "Orbit",
+      "audioAct": 2
+    },
+    "about": {
+      "aboutOpen": true,
+      "aria": "false"
+    }
+  },
+  "summary": {
+    "passed": 5,
+    "total": 6,
+    "errors": [],
+    "warnings": [],
+    "types": {
+      "document": 1,
+      "other": 2,
+      "script": 7,
+      "stylesheet": 1
+    }
+  }
+}

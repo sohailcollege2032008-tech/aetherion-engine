@@ -1,0 +1,4 @@
+#skipBtn Space {'focus_before': 'skipBtn', 'attract': False, 'actIndex': 2, 'title': 'Orbit', 'audioStarted': True, 'active': 'BODY', 'introInert': True, 'uiInert': False, 'passed': True, 'errs': []}
+#skipBtn Enter {'focus_before': 'skipBtn', 'attract': False, 'actIndex': 2, 'title': 'Orbit', 'audioStarted': True, 'active': 'BODY', 'introInert': True, 'uiInert': False, 'passed': True, 'errs': []}
+#enterBtn Space {'focus_before': 'enterBtn', 'attract': False, 'actIndex': 0, 'title': 'Genesis', 'audioStarted': True, 'active': 'BODY', 'introInert': True, 'uiInert': False, 'passed': True, 'errs': []}
+#enterBtn Enter {'focus_before': 'enterBtn', 'attract': False, 'actIndex': 0, 'title': 'Genesis', 'audioStarted': True, 'active': 'BODY', 'introInert': True, 'uiInert': False, 'passed': True, 'errs': []}

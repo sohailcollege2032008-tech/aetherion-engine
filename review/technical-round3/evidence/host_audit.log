@@ -1,0 +1,54 @@
+FILES:
+  index.html         HTTP/2 200   sha_ok=True ct=text/html; charset=utf-8 gzip=False id_len=17747/17747 server=None cache=public, max-age=300
+  favicon.svg        HTTP/2 200   sha_ok=True ct=image/svg+xml gzip=False id_len=855/855 server=None cache=public, max-age=300
+  og-cover.jpg       HTTP/2 200   sha_ok=True ct=image/jpeg gzip=False id_len=126948/126948 server=None cache=public, max-age=300
+  css/style.css      HTTP/2 200   sha_ok=True ct=text/css; charset=utf-8 gzip=False id_len=57564/57564 server=None cache=public, max-age=300
+  js/acts.js         HTTP/2 200   sha_ok=True ct=text/javascript; charset=utf-8 gzip=False id_len=6866/6866 server=None cache=public, max-age=300
+  js/audio.js        HTTP/2 200   sha_ok=True ct=text/javascript; charset=utf-8 gzip=False id_len=128682/128682 server=None cache=public, max-age=300
+  js/geometry.js     HTTP/2 200   sha_ok=True ct=text/javascript; charset=utf-8 gzip=False id_len=7187/7187 server=None cache=public, max-age=300
+  js/gl.js           HTTP/2 200   sha_ok=True ct=text/javascript; charset=utf-8 gzip=False id_len=7669/7669 server=None cache=public, max-age=300
+  js/main.js         HTTP/2 200   sha_ok=True ct=text/javascript; charset=utf-8 gzip=False id_len=64984/64984 server=None cache=public, max-age=300
+  js/math.js         HTTP/2 200   sha_ok=True ct=text/javascript; charset=utf-8 gzip=False id_len=4185/4185 server=None cache=public, max-age=300
+  js/shaders.js      HTTP/2 200   sha_ok=True ct=text/javascript; charset=utf-8 gzip=False id_len=47108/47108 server=None cache=public, max-age=300
+CSP: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+HSTS: max-age=31536000 | nosniff: nosniff | xfo: DENY | ref: strict-origin-when-cross-origin | perm: camera=(), microphone=(), geolocation=()
+index gzip resp: HTTP/2 200  gzip Accept-Encoding
+HTTP redirect: HTTP/1.1 308 Permanent Redirect | Connection: close | Location: https://aetherion.sohail-remote.top/ | Server: Caddy | Date: Thu, 17 Dec 2026 02:53:04 GMT | Content-Length: 0 |  | 
+OPTIONS: HTTP/2 405  | allow: GET, HEAD | alt-svc: h3=":443"; ma=2592000 | server: Caddy | vary: Accept-Encoding | content-length: 0 | date: Thu, 17 Dec 2026 02:53:04 GMT |  | 
+TLS: {
+  "subject": "CN = aetherion.sohail-remote.top",
+  "issuer": "C = US, O = Let's Encrypt, CN = YE2",
+  "verify_returncode": 0,
+  "x509": [
+    "notBefore=Dec 16 20:42:37 2026 GMT",
+    "notAfter=Mar 16 20:42:36 2027 GMT",
+    "subject=CN = aetherion.sohail-remote.top",
+    "issuer=C = US, O = Let's Encrypt, CN = YE2"
+  ],
+  "versions": "tls1_2: New, TLSv1.2, Cipher is ECDHE-ECDSA-AES128-GCM-SHA256\ntls1_3: New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256"
+}
+manifests: []
+source facts: {'gl_programs_in_prog_obj': 14, 'shards_buildShardSeeds': '150', 'ticks_buildTickSeeds': '108', 'disk_buildDiskSeeds': '6800', 'dust_buildDustSeeds': '620', 'stars_buildStarData': '1900', 'streaks_buildStreakSeeds': '300', 'points_sum': 9320, 'acts_count': 5, 'oracle_lines_count': 5, 'bpm': '96', 'js_modules': 7, 'rings_count': 5}
+css <9.5px: [] count 0
+purity scan counts: {'http_url': 4, 'fetch': 0, 'xhr': 0, 'websocket': 0, 'eventsource': 0, 'sendbeacon': 0, 'dynamic_import_any': 1, 'speechSynthesis': 0, 'audio_element': 0, 'font_face': 0, 'binary_assets': 10, 'base64': 0, 'three': 2, 'other_libs': 17, 'eval': 0}
+    http_url ('index.html', 12, '<meta property="og:url" content="https://aetherion.sohail-remote.top/">')
+    http_url ('index.html', 13, '<meta property="og:image" content="https://aetherion.sohail-remote.top/og-cover.jpg">')
+    http_url ('index.html', 20, '<meta name="twitter:image" content="https://aetherion.sohail-remote.top/og-cover.jpg">')
+    http_url ('favicon.svg', 1, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">')
+    binary_assets ('index.html', 13, '<meta property="og:image" content="https://aetherion.sohail-remote.top/og-cover.jpg">')
+    binary_assets ('index.html', 20, '<meta name="twitter:image" content="https://aetherion.sohail-remote.top/og-cover.jpg">')
+    binary_assets ('js/gl.js', 102, 'this.hdr = hdr;')
+    binary_assets ('js/gl.js', 122, 'const internal = this.hdr ? gl.RGBA16F : gl.RGBA8;')
+    binary_assets ('js/gl.js', 123, 'const type = this.hdr ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;')
+    binary_assets ('js/main.js', 65, 'this.hdr = this.ctx.hdr;')
+    dynamic_import_any ('js/main.js', 37, "const mod = await import('./audio.js');")
+    three ('index.html', 299, '<p class="about-foot">The rings, sphere, shards, ticks, sea, nebula, glyphs, drums, pads, reverb impulse and the Oracle vocalise are generated at runtime from t')
+    three ('js/main.js', 3, '// No Three.js. No libraries. No textures. No models. No samples.')
+    other_libs ('js/audio.js', 402, "name: 'Dm(add9)', root: 'D2', notes: ['D2', 'A2', 'D3', 'F3', 'A3', 'E4'],")
+    other_libs ('js/audio.js', 407, "name: 'Bbmaj7#11', root: 'Bb1', notes: ['Bb1', 'F2', 'Bb2', 'D3', 'A3', 'E4'],")
+    other_libs ('js/audio.js', 417, "name: 'A7sus4(b13)', root: 'A1', notes: ['A1', 'E2', 'A2', 'D3', 'G3', 'F4'],")
+    other_libs ('js/audio.js', 442, "name: 'Dm9', root: 'D2', notes: ['D2', 'A2', 'D3', 'F3', 'A3', 'C4', 'E4'],")
+    other_libs ('js/audio.js', 446, "name: 'Bbmaj7', root: 'Bb1', notes: ['Bb1', 'F2', 'Bb2', 'D3', 'F3', 'A3', 'D4'],")
+    other_libs ('js/audio.js', 477, "name: 'Dm(add9)', root: 'D2', notes: ['D2', 'A2', 'D3', 'F3', 'A3', 'C4', 'E4', 'A4'],")
+secret hits: []
+issues: []

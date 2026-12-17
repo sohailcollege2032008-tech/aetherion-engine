@@ -1,0 +1,2193 @@
+{
+  "tag": "after",
+  "root": "/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac",
+  "generated_at": "2026-12-17 19:33:04",
+  "chrome_args": [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist",
+    "--autoplay-policy=no-user-gesture-required",
+    "--disable-dev-shm-usage",
+    "--disable-background-timer-throttling",
+    "--disable-renderer-backgrounding",
+    "--disable-backgrounding-occluded-windows",
+    "--hide-scrollbars"
+  ],
+  "modes": {
+    "default_1440": {
+      "name": "default_1440",
+      "query": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": true,
+      "n": 2,
+      "quality": "soft",
+      "scene": [
+        605,
+        378
+      ],
+      "canvas": [
+        605,
+        378
+      ],
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "programs": 13,
+      "rt_mb": 1.04,
+      "rts": [
+        [
+          "rtScene",
+          605,
+          378,
+          4
+        ],
+        [
+          "rtBgQ",
+          151,
+          95,
+          4
+        ],
+        [
+          "rtBright",
+          151,
+          95,
+          4
+        ],
+        [
+          "rtBloom",
+          151,
+          95,
+          4
+        ]
+      ],
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "scale": 0.42,
+      "scale_end": 0.42,
+      "fps": 4.838,
+      "raf_fps": 4.756,
+      "frame_ms_mean": 233.9,
+      "frame_ms_p50": 208.3,
+      "frame_ms_p95": 391.65,
+      "frame_ms_max": 391.65,
+      "cpu_ms_per_frame": 981.55,
+      "cpu_util_pct": 429.4,
+      "draws_per_frame": 16.55,
+      "tris_per_frame": 42642.5,
+      "points_per_frame": 8802.0,
+      "shade_mpix_per_frame": 1.58,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 2.0,
+      "loop_lag_max_ms": 8.75,
+      "sync_render_ms_median": 126.05,
+      "ready_s": 6.62,
+      "input_latency_ms": 274.7,
+      "js_heap_mb": 5.55,
+      "raw": [
+        {
+          "name": "default_1440",
+          "query": "",
+          "viewport": [
+            1440,
+            900
+          ],
+          "enter": true,
+          "ready_s": 6.72,
+          "frames": 8,
+          "wall_s": 2.67,
+          "fps": 2.995,
+          "raf_fps": 3.243,
+          "frame_ms_mean": 308.3,
+          "frame_ms_p50": 250,
+          "frame_ms_p95": 583.3,
+          "frame_ms_max": 583.3,
+          "longtasks_n": 0,
+          "longtasks_sum_s": 0.0,
+          "loop_lag_mean_ms": 3.1,
+          "loop_lag_max_ms": 11.9,
+          "cpu_ms_per_frame": 1228.7,
+          "cpu_util_pct": 368.0,
+          "draws_per_frame": 18.0,
+          "tris_per_frame": 45152.0,
+          "points_per_frame": 9320.0,
+          "shade_mpix_per_frame": 1.73,
+          "quality": "soft",
+          "software": true,
+          "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "hdr_scene": true,
+          "scale": 0.42,
+          "scale_end": 0.42,
+          "scene": [
+            605,
+            378
+          ],
+          "scene_end": [
+            605,
+            378
+          ],
+          "canvas": [
+            605,
+            378
+          ],
+          "programs": 13,
+          "rts": [
+            [
+              "rtScene",
+              605,
+              378,
+              4
+            ],
+            [
+              "rtBgQ",
+              151,
+              95,
+              4
+            ],
+            [
+              "rtBright",
+              151,
+              95,
+              4
+            ],
+            [
+              "rtBloom",
+              151,
+              95,
+              4
+            ]
+          ],
+          "rt_mb": 1.04,
+          "counts": {
+            "shards": 150,
+            "ticks": 108,
+            "disk": 6800,
+            "dust": 620,
+            "stars": 1900,
+            "streaks": 1800
+          },
+          "js_heap_mb": 5.57,
+          "js_listeners": 57,
+          "dom_nodes": 1362,
+          "sync_render_ms_median": 133.7,
+          "input_latency_ms": 305.6,
+          "console_errors": [],
+          "rep": 0
+        },
+        {
+          "name": "default_1440",
+          "query": "",
+          "viewport": [
+            1440,
+            900
+          ],
+          "enter": true,
+          "ready_s": 6.52,
+          "frames": 9,
+          "wall_s": 1.35,
+          "fps": 6.682,
+          "raf_fps": 6.269,
+          "frame_ms_mean": 159.5,
+          "frame_ms_p50": 166.6,
+          "frame_ms_p95": 200,
+          "frame_ms_max": 200,
+          "longtasks_n": 0,
+          "longtasks_sum_s": 0.0,
+          "loop_lag_mean_ms": 0.9,
+          "loop_lag_max_ms": 5.6,
+          "cpu_ms_per_frame": 734.4,
+          "cpu_util_pct": 490.8,
+          "draws_per_frame": 15.1,
+          "tris_per_frame": 40133.0,
+          "points_per_frame": 8284.0,
+          "shade_mpix_per_frame": 1.43,
+          "quality": "soft",
+          "software": true,
+          "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "hdr_scene": true,
+          "scale": 0.42,
+          "scale_end": 0.42,
+          "scene": [
+            605,
+            378
+          ],
+          "scene_end": [
+            605,
+            378
+          ],
+          "canvas": [
+            605,
+            378
+          ],
+          "programs": 13,
+          "rts": [
+            [
+              "rtScene",
+              605,
+              378,
+              4
+            ],
+            [
+              "rtBgQ",
+              151,
+              95,
+              4
+            ],
+            [
+              "rtBright",
+              151,
+              95,
+              4
+            ],
+            [
+              "rtBloom",
+              151,
+              95,
+              4
+            ]
+          ],
+          "rt_mb": 1.04,
+          "counts": {
+            "shards": 150,
+            "ticks": 108,
+            "disk": 6800,
+            "dust": 620,
+            "stars": 1900,
+            "streaks": 1800
+          },
+          "js_heap_mb": 5.53,
+          "js_listeners": 57,
+          "dom_nodes": 1422,
+          "sync_render_ms_median": 118.4,
+          "input_latency_ms": 243.8,
+          "console_errors": [],
+          "rep": 1
+        }
+      ]
+    },
+    "soft_1440_enter": {
+      "name": "soft_1440_enter",
+      "query": "quality=soft&adaptive=0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": true,
+      "n": 2,
+      "quality": "soft",
+      "scene": [
+        806,
+        504
+      ],
+      "canvas": [
+        806,
+        504
+      ],
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "programs": 13,
+      "rt_mb": 1.84,
+      "rts": [
+        [
+          "rtScene",
+          806,
+          504,
+          4
+        ],
+        [
+          "rtBgQ",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBright",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBloom",
+          202,
+          126,
+          4
+        ]
+      ],
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "scale": 0.56,
+      "scale_end": 0.56,
+      "fps": 5.258,
+      "raf_fps": 4.721,
+      "frame_ms_mean": 218.0,
+      "frame_ms_p50": 191.7,
+      "frame_ms_p95": 400.05,
+      "frame_ms_max": 400.05,
+      "cpu_ms_per_frame": 874.15,
+      "cpu_util_pct": 449.5,
+      "draws_per_frame": 15.45,
+      "tris_per_frame": 40384.5,
+      "points_per_frame": 8336.0,
+      "shade_mpix_per_frame": 2.395,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 1.2,
+      "loop_lag_max_ms": 4.4,
+      "sync_render_ms_median": 148.3,
+      "ready_s": 5.465,
+      "input_latency_ms": 262.1,
+      "js_heap_mb": 5.63,
+      "raw": [
+        {
+          "name": "soft_1440_enter",
+          "query": "quality=soft&adaptive=0",
+          "viewport": [
+            1440,
+            900
+          ],
+          "enter": true,
+          "ready_s": 6.44,
+          "frames": 9,
+          "wall_s": 2.13,
+          "fps": 4.235,
+          "raf_fps": 3.925,
+          "frame_ms_mean": 254.8,
+          "frame_ms_p50": 250,
+          "frame_ms_p95": 316.7,
+          "frame_ms_max": 316.7,
+          "longtasks_n": 0,
+          "longtasks_sum_s": 0.0,
+          "loop_lag_mean_ms": 1.7,
+          "loop_lag_max_ms": 6.6,
+          "cpu_ms_per_frame": 973.3,
+          "cpu_util_pct": 412.2,
+          "draws_per_frame": 15.6,
+          "tris_per_frame": 40134.0,
+          "points_per_frame": 8284.0,
+          "shade_mpix_per_frame": 2.43,
+          "quality": "soft",
+          "software": true,
+          "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "hdr_scene": true,
+          "scale": 0.56,
+          "scale_end": 0.56,
+          "scene": [
+            806,
+            504
+          ],
+          "scene_end": [
+            806,
+            504
+          ],
+          "canvas": [
+            806,
+            504
+          ],
+          "programs": 13,
+          "rts": [
+            [
+              "rtScene",
+              806,
+              504,
+              4
+            ],
+            [
+              "rtBgQ",
+              202,
+              126,
+              4
+            ],
+            [
+              "rtBright",
+              202,
+              126,
+              4
+            ],
+            [
+              "rtBloom",
+              202,
+              126,
+              4
+            ]
+          ],
+          "rt_mb": 1.84,
+          "counts": {
+            "shards": 150,
+            "ticks": 108,
+            "disk": 6800,
+            "dust": 620,
+            "stars": 1900,
+            "streaks": 1800
+          },
+          "js_heap_mb": 6.1,
+          "js_listeners": 57,
+          "dom_nodes": 1451,
+          "sync_render_ms_median": 169.2,
+          "input_latency_ms": 304.8,
+          "console_errors": [],
+          "rep": 0
+        },
+        {
+          "name": "soft_1440_enter",
+          "query": "quality=soft&adaptive=0",
+          "viewport": [
+            1440,
+            900
+          ],
+          "enter": true,
+          "ready_s": 4.49,
+          "frames": 10,
+          "wall_s": 1.59,
+          "fps": 6.281,
+          "raf_fps": 5.518,
+          "frame_ms_mean": 181.2,
+          "frame_ms_p50": 133.4,
+          "frame_ms_p95": 483.4,
+          "frame_ms_max": 483.4,
+          "longtasks_n": 0,
+          "longtasks_sum_s": 0.0,
+          "loop_lag_mean_ms": 0.7,
+          "loop_lag_max_ms": 2.2,
+          "cpu_ms_per_frame": 775.0,
+          "cpu_util_pct": 486.8,
+          "draws_per_frame": 15.3,
+          "tris_per_frame": 40635.0,
+          "points_per_frame": 8388.0,
+          "shade_mpix_per_frame": 2.36,
+          "quality": "soft",
+          "software": true,
+          "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "hdr_scene": true,
+          "scale": 0.56,
+          "scale_end": 0.56,
+          "scene": [
+            806,
+            504
+          ],
+          "scene_end": [
+            806,
+            504
+          ],
+          "canvas": [
+            806,
+            504
+          ],
+          "programs": 13,
+          "rts": [
+            [
+              "rtScene",
+              806,
+              504,
+              4
+            ],
+            [
+              "rtBgQ",
+              202,
+              126,
+              4
+            ],
+            [
+              "rtBright",
+              202,
+              126,
+              4
+            ],
+            [
+              "rtBloom",
+              202,
+              126,
+              4
+            ]
+          ],
+          "rt_mb": 1.84,
+          "counts": {
+            "shards": 150,
+            "ticks": 108,
+            "disk": 6800,
+            "dust": 620,
+            "stars": 1900,
+            "streaks": 1800
+          },
+          "js_heap_mb": 5.16,
+          "js_listeners": 57,
+          "dom_nodes": 1434,
+          "sync_render_ms_median": 127.4,
+          "input_latency_ms": 219.4,
+          "console_errors": [],
+          "rep": 1
+        }
+      ]
+    },
+    "soft_1440_intro": {
+      "name": "soft_1440_intro",
+      "query": "quality=soft&adaptive=0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": false,
+      "n": 2,
+      "quality": "soft",
+      "scene": [
+        806,
+        504
+      ],
+      "canvas": [
+        806,
+        504
+      ],
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "programs": 13,
+      "rt_mb": 1.84,
+      "rts": [
+        [
+          "rtScene",
+          806,
+          504,
+          4
+        ],
+        [
+          "rtBgQ",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBright",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBloom",
+          202,
+          126,
+          4
+        ]
+      ],
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "scale": 0.56,
+      "scale_end": 0.56,
+      "fps": 4.845,
+      "raf_fps": 5.113,
+      "frame_ms_mean": 242.85,
+      "frame_ms_p50": 191.65,
+      "frame_ms_p95": 483.3,
+      "frame_ms_max": 483.3,
+      "cpu_ms_per_frame": 912.9,
+      "cpu_util_pct": 416.4,
+      "draws_per_frame": 17.0,
+      "tris_per_frame": 45150.0,
+      "points_per_frame": 9320.0,
+      "shade_mpix_per_frame": 2.63,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 2.8,
+      "loop_lag_max_ms": 12.85,
+      "sync_render_ms_median": 145.3,
+      "ready_s": 5.59,
+      "input_latency_ms": null,
+      "js_heap_mb": 4.655,
+      "raw": [
+        {
+          "name": "soft_1440_intro",
+          "query": "quality=soft&adaptive=0",
+          "viewport": [
+            1440,
+            900
+          ],
+          "enter": false,
+          "ready_s": 6.33,
+          "frames": 8,
+          "wall_s": 2.81,
+          "fps": 2.843,
+          "raf_fps": 2.857,
+          "frame_ms_mean": 350.0,
+          "frame_ms_p50": 250.1,
+          "frame_ms_p95": 666.6,
+          "frame_ms_max": 666.6,
+          "longtasks_n": 0,
+          "longtasks_sum_s": 0.0,
+          "loop_lag_mean_ms": 3.4,
+          "loop_lag_max_ms": 15.8,
+          "cpu_ms_per_frame": 1042.5,
+          "cpu_util_pct": 296.4,
+          "draws_per_frame": 17.0,
+          "tris_per_frame": 45150.0,
+          "points_per_frame": 9320.0,
+          "shade_mpix_per_frame": 2.63,
+          "quality": "soft",
+          "software": true,
+          "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "hdr_scene": true,
+          "scale": 0.56,
+          "scale_end": 0.56,
+          "scene": [
+            806,
+            504
+          ],
+          "scene_end": [
+            806,
+            504
+          ],
+          "canvas": [
+            806,
+            504
+          ],
+          "programs": 13,
+          "rts": [
+            [
+              "rtScene",
+              806,
+              504,
+              4
+            ],
+            [
+              "rtBgQ",
+              202,
+              126,
+              4
+            ],
+            [
+              "rtBright",
+              202,
+              126,
+              4
+            ],
+            [
+              "rtBloom",
+              202,
+              126,
+              4
+            ]
+          ],
+          "rt_mb": 1.84,
+          "counts": {
+            "shards": 150,
+            "ticks": 108,
+            "disk": 6800,
+            "dust": 620,
+            "stars": 1900,
+            "streaks": 1800
+          },
+          "js_heap_mb": 4.47,
+          "js_listeners": 44,
+          "dom_nodes": 1264,
+          "sync_render_ms_median": 187.4,
+          "console_errors": [],
+          "rep": 0
+        },
+        {
+          "name": "soft_1440_intro",
+          "query": "quality=soft&adaptive=0",
+          "viewport": [
+            1440,
+            900
+          ],
+          "enter": false,
+          "ready_s": 4.85,
+          "frames": 9,
+          "wall_s": 1.31,
+          "fps": 6.848,
+          "raf_fps": 7.368,
+          "frame_ms_mean": 135.7,
+          "frame_ms_p50": 133.2,
+          "frame_ms_p95": 300,
+          "frame_ms_max": 300,
+          "longtasks_n": 0,
+          "longtasks_sum_s": 0.0,
+          "loop_lag_mean_ms": 2.2,
+          "loop_lag_max_ms": 9.9,
+          "cpu_ms_per_frame": 783.3,
+          "cpu_util_pct": 536.4,
+          "draws_per_frame": 17.0,
+          "tris_per_frame": 45150.0,
+          "points_per_frame": 9320.0,
+          "shade_mpix_per_frame": 2.63,
+          "quality": "soft",
+          "software": true,
+          "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "hdr_scene": true,
+          "scale": 0.56,
+          "scale_end": 0.56,
+          "scene": [
+            806,
+            504
+          ],
+          "scene_end": [
+            806,
+            504
+          ],
+          "canvas": [
+            806,
+            504
+          ],
+          "programs": 13,
+          "rts": [
+            [
+              "rtScene",
+              806,
+              504,
+              4
+            ],
+            [
+              "rtBgQ",
+              202,
+              126,
+              4
+            ],
+            [
+              "rtBright",
+              202,
+              126,
+              4
+            ],
+            [
+              "rtBloom",
+              202,
+              126,
+              4
+            ]
+          ],
+          "rt_mb": 1.84,
+          "counts": {
+            "shards": 150,
+            "ticks": 108,
+            "disk": 6800,
+            "dust": 620,
+            "stars": 1900,
+            "streaks": 1800
+          },
+          "js_heap_mb": 4.84,
+          "js_listeners": 44,
+          "dom_nodes": 1252,
+          "sync_render_ms_median": 103.2,
+          "console_errors": [],
+          "rep": 1
+        }
+      ]
+    },
+    "high_1280_intro": {
+      "name": "high_1280_intro",
+      "query": "quality=high&adaptive=0",
+      "viewport": [
+        1280,
+        720
+      ],
+      "enter": false,
+      "n": 2,
+      "quality": "high",
+      "scene": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "programs": 13,
+      "rt_mb": 4.17,
+      "rts": [
+        [
+          "rtScene",
+          1280,
+          720,
+          4
+        ],
+        [
+          "rtBgQ",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBright",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBloom",
+          320,
+          180,
+          4
+        ]
+      ],
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "scale": 1,
+      "scale_end": 1,
+      "fps": 4.685,
+      "raf_fps": 4.545,
+      "frame_ms_mean": 225.0,
+      "frame_ms_p50": 233.3,
+      "frame_ms_p95": 300.0,
+      "frame_ms_max": 300.0,
+      "cpu_ms_per_frame": 1107.5,
+      "cpu_util_pct": 507.35,
+      "draws_per_frame": 17.0,
+      "tris_per_frame": 45150.0,
+      "points_per_frame": 9320.0,
+      "shade_mpix_per_frame": 5.53,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 2.9,
+      "loop_lag_max_ms": 20.15,
+      "sync_render_ms_median": 173.35,
+      "ready_s": 5.47,
+      "input_latency_ms": null,
+      "js_heap_mb": 5.26,
+      "raw": [
+        {
+          "name": "high_1280_intro",
+          "query": "quality=high&adaptive=0",
+          "viewport": [
+            1280,
+            720
+          ],
+          "enter": false,
+          "ready_s": 6.72,
+          "frames": 6,
+          "wall_s": 1.05,
+          "fps": 5.69,
+          "raf_fps": 5.218,
+          "frame_ms_mean": 191.7,
+          "frame_ms_p50": 200,
+          "frame_ms_p95": 233.4,
+          "frame_ms_max": 233.4,
+          "longtasks_n": 0,
+          "longtasks_sum_s": 0.0,
+          "loop_lag_mean_ms": 1.8,
+          "loop_lag_max_ms": 7.3,
+          "cpu_ms_per_frame": 993.3,
+          "cpu_util_pct": 565.2,
+          "draws_per_frame": 17.0,
+          "tris_per_frame": 45150.0,
+          "points_per_frame": 9320.0,
+          "shade_mpix_per_frame": 5.53,
+          "quality": "high",
+          "software": true,
+          "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "hdr_scene": true,
+          "scale": 1,
+          "scale_end": 1,
+          "scene": [
+            1280,
+            720
+          ],
+          "scene_end": [
+            1280,
+            720
+          ],
+          "canvas": [
+            1280,
+            720
+          ],
+          "programs": 13,
+          "rts": [
+            [
+              "rtScene",
+              1280,
+              720,
+              4
+            ],
+            [
+              "rtBgQ",
+              320,
+              180,
+              4
+            ],
+            [
+              "rtBright",
+              320,
+              180,
+              4
+            ],
+            [
+              "rtBloom",
+              320,
+              180,
+              4
+            ]
+          ],
+          "rt_mb": 4.17,
+          "counts": {
+            "shards": 150,
+            "ticks": 108,
+            "disk": 6800,
+            "dust": 620,
+            "stars": 1900,
+            "streaks": 1800
+          },
+          "js_heap_mb": 5.3,
+          "js_listeners": 44,
+          "dom_nodes": 1264,
+          "sync_render_ms_median": 174,
+          "console_errors": [],
+          "rep": 0
+        },
+        {
+          "name": "high_1280_intro",
+          "query": "quality=high&adaptive=0",
+          "viewport": [
+            1280,
+            720
+          ],
+          "enter": false,
+          "ready_s": 4.22,
+          "frames": 6,
+          "wall_s": 1.63,
+          "fps": 3.68,
+          "raf_fps": 3.871,
+          "frame_ms_mean": 258.3,
+          "frame_ms_p50": 266.6,
+          "frame_ms_p95": 366.6,
+          "frame_ms_max": 366.6,
+          "longtasks_n": 0,
+          "longtasks_sum_s": 0.0,
+          "loop_lag_mean_ms": 4.0,
+          "loop_lag_max_ms": 33,
+          "cpu_ms_per_frame": 1221.7,
+          "cpu_util_pct": 449.5,
+          "draws_per_frame": 17.0,
+          "tris_per_frame": 45150.0,
+          "points_per_frame": 9320.0,
+          "shade_mpix_per_frame": 5.53,
+          "quality": "high",
+          "software": true,
+          "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "hdr_scene": true,
+          "scale": 1,
+          "scale_end": 1,
+          "scene": [
+            1280,
+            720
+          ],
+          "scene_end": [
+            1280,
+            720
+          ],
+          "canvas": [
+            1280,
+            720
+          ],
+          "programs": 13,
+          "rts": [
+            [
+              "rtScene",
+              1280,
+              720,
+              4
+            ],
+            [
+              "rtBgQ",
+              320,
+              180,
+              4
+            ],
+            [
+              "rtBright",
+              320,
+              180,
+              4
+            ],
+            [
+              "rtBloom",
+              320,
+              180,
+              4
+            ]
+          ],
+          "rt_mb": 4.17,
+          "counts": {
+            "shards": 150,
+            "ticks": 108,
+            "disk": 6800,
+            "dust": 620,
+            "stars": 1900,
+            "streaks": 1800
+          },
+          "js_heap_mb": 5.22,
+          "js_listeners": 44,
+          "dom_nodes": 1276,
+          "sync_render_ms_median": 172.7,
+          "console_errors": [],
+          "rep": 1
+        }
+      ]
+    },
+    "high_1280_enter": {
+      "name": "high_1280_enter",
+      "query": "quality=high&adaptive=0",
+      "viewport": [
+        1280,
+        720
+      ],
+      "enter": true,
+      "n": 2,
+      "quality": "high",
+      "scene": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "programs": 13,
+      "rt_mb": 4.17,
+      "rts": [
+        [
+          "rtScene",
+          1280,
+          720,
+          4
+        ],
+        [
+          "rtBgQ",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBright",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBloom",
+          320,
+          180,
+          4
+        ]
+      ],
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "scale": 1,
+      "scale_end": 1,
+      "fps": 3.72,
+      "raf_fps": 3.506,
+      "frame_ms_mean": 288.75,
+      "frame_ms_p50": 308.3,
+      "frame_ms_p95": 350.0,
+      "frame_ms_max": 350.0,
+      "cpu_ms_per_frame": 1156.2,
+      "cpu_util_pct": 430.15,
+      "draws_per_frame": 17.1,
+      "tris_per_frame": 45150.0,
+      "points_per_frame": 9320.0,
+      "shade_mpix_per_frame": 5.575,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 4.25,
+      "loop_lag_max_ms": 26.4,
+      "sync_render_ms_median": 276.2,
+      "ready_s": 4.25,
+      "input_latency_ms": 378.15,
+      "js_heap_mb": 6.74,
+      "raw": [
+        {
+          "name": "high_1280_enter",
+          "query": "quality=high&adaptive=0",
+          "viewport": [
+            1280,
+            720
+          ],
+          "enter": true,
+          "ready_s": 4.07,
+          "frames": 6,
+          "wall_s": 1.62,
+          "fps": 3.711,
+          "raf_fps": 3.117,
+          "frame_ms_mean": 320.8,
+          "frame_ms_p50": 333.3,
+          "frame_ms_p95": 400,
+          "frame_ms_max": 400,
+          "longtasks_n": 0,
+          "longtasks_sum_s": 0.0,
+          "loop_lag_mean_ms": 4.2,
+          "loop_lag_max_ms": 29.6,
+          "cpu_ms_per_frame": 1166.7,
+          "cpu_util_pct": 432.9,
+          "draws_per_frame": 17.2,
+          "tris_per_frame": 45150.0,
+          "points_per_frame": 9320.0,
+          "shade_mpix_per_frame": 5.62,
+          "quality": "high",
+          "software": true,
+          "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "hdr_scene": true,
+          "scale": 1,
+          "scale_end": 1,
+          "scene": [
+            1280,
+            720
+          ],
+          "scene_end": [
+            1280,
+            720
+          ],
+          "canvas": [
+            1280,
+            720
+          ],
+          "programs": 13,
+          "rts": [
+            [
+              "rtScene",
+              1280,
+              720,
+              4
+            ],
+            [
+              "rtBgQ",
+              320,
+              180,
+              4
+            ],
+            [
+              "rtBright",
+              320,
+              180,
+              4
+            ],
+            [
+              "rtBloom",
+              320,
+              180,
+              4
+            ]
+          ],
+          "rt_mb": 4.17,
+          "counts": {
+            "shards": 150,
+            "ticks": 108,
+            "disk": 6800,
+            "dust": 620,
+            "stars": 1900,
+            "streaks": 1800
+          },
+          "js_heap_mb": 5.33,
+          "js_listeners": 57,
+          "dom_nodes": 1422,
+          "sync_render_ms_median": 359.6,
+          "input_latency_ms": 276.6,
+          "console_errors": [],
+          "rep": 0
+        },
+        {
+          "name": "high_1280_enter",
+          "query": "quality=high&adaptive=0",
+          "viewport": [
+            1280,
+            720
+          ],
+          "enter": true,
+          "ready_s": 4.43,
+          "frames": 7,
+          "wall_s": 1.88,
+          "fps": 3.73,
+          "raf_fps": 3.896,
+          "frame_ms_mean": 256.7,
+          "frame_ms_p50": 283.3,
+          "frame_ms_p95": 300,
+          "frame_ms_max": 300,
+          "longtasks_n": 0,
+          "longtasks_sum_s": 0.0,
+          "loop_lag_mean_ms": 4.3,
+          "loop_lag_max_ms": 23.2,
+          "cpu_ms_per_frame": 1145.7,
+          "cpu_util_pct": 427.4,
+          "draws_per_frame": 17.0,
+          "tris_per_frame": 45150.0,
+          "points_per_frame": 9320.0,
+          "shade_mpix_per_frame": 5.53,
+          "quality": "high",
+          "software": true,
+          "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "hdr_scene": true,
+          "scale": 1,
+          "scale_end": 1,
+          "scene": [
+            1280,
+            720
+          ],
+          "scene_end": [
+            1280,
+            720
+          ],
+          "canvas": [
+            1280,
+            720
+          ],
+          "programs": 13,
+          "rts": [
+            [
+              "rtScene",
+              1280,
+              720,
+              4
+            ],
+            [
+              "rtBgQ",
+              320,
+              180,
+              4
+            ],
+            [
+              "rtBright",
+              320,
+              180,
+              4
+            ],
+            [
+              "rtBloom",
+              320,
+              180,
+              4
+            ]
+          ],
+          "rt_mb": 4.17,
+          "counts": {
+            "shards": 150,
+            "ticks": 108,
+            "disk": 6800,
+            "dust": 620,
+            "stars": 1900,
+            "streaks": 1800
+          },
+          "js_heap_mb": 8.15,
+          "js_listeners": 57,
+          "dom_nodes": 1547,
+          "sync_render_ms_median": 192.8,
+          "input_latency_ms": 479.7,
+          "console_errors": [],
+          "rep": 1
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "name": "default_1440",
+      "query": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": true,
+      "ready_s": 6.72,
+      "frames": 8,
+      "wall_s": 2.67,
+      "fps": 2.995,
+      "raf_fps": 3.243,
+      "frame_ms_mean": 308.3,
+      "frame_ms_p50": 250,
+      "frame_ms_p95": 583.3,
+      "frame_ms_max": 583.3,
+      "longtasks_n": 0,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 3.1,
+      "loop_lag_max_ms": 11.9,
+      "cpu_ms_per_frame": 1228.7,
+      "cpu_util_pct": 368.0,
+      "draws_per_frame": 18.0,
+      "tris_per_frame": 45152.0,
+      "points_per_frame": 9320.0,
+      "shade_mpix_per_frame": 1.73,
+      "quality": "soft",
+      "software": true,
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "scale": 0.42,
+      "scale_end": 0.42,
+      "scene": [
+        605,
+        378
+      ],
+      "scene_end": [
+        605,
+        378
+      ],
+      "canvas": [
+        605,
+        378
+      ],
+      "programs": 13,
+      "rts": [
+        [
+          "rtScene",
+          605,
+          378,
+          4
+        ],
+        [
+          "rtBgQ",
+          151,
+          95,
+          4
+        ],
+        [
+          "rtBright",
+          151,
+          95,
+          4
+        ],
+        [
+          "rtBloom",
+          151,
+          95,
+          4
+        ]
+      ],
+      "rt_mb": 1.04,
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "js_heap_mb": 5.57,
+      "js_listeners": 57,
+      "dom_nodes": 1362,
+      "sync_render_ms_median": 133.7,
+      "input_latency_ms": 305.6,
+      "console_errors": [],
+      "rep": 0
+    },
+    {
+      "name": "soft_1440_enter",
+      "query": "quality=soft&adaptive=0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": true,
+      "ready_s": 6.44,
+      "frames": 9,
+      "wall_s": 2.13,
+      "fps": 4.235,
+      "raf_fps": 3.925,
+      "frame_ms_mean": 254.8,
+      "frame_ms_p50": 250,
+      "frame_ms_p95": 316.7,
+      "frame_ms_max": 316.7,
+      "longtasks_n": 0,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 1.7,
+      "loop_lag_max_ms": 6.6,
+      "cpu_ms_per_frame": 973.3,
+      "cpu_util_pct": 412.2,
+      "draws_per_frame": 15.6,
+      "tris_per_frame": 40134.0,
+      "points_per_frame": 8284.0,
+      "shade_mpix_per_frame": 2.43,
+      "quality": "soft",
+      "software": true,
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "scale": 0.56,
+      "scale_end": 0.56,
+      "scene": [
+        806,
+        504
+      ],
+      "scene_end": [
+        806,
+        504
+      ],
+      "canvas": [
+        806,
+        504
+      ],
+      "programs": 13,
+      "rts": [
+        [
+          "rtScene",
+          806,
+          504,
+          4
+        ],
+        [
+          "rtBgQ",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBright",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBloom",
+          202,
+          126,
+          4
+        ]
+      ],
+      "rt_mb": 1.84,
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "js_heap_mb": 6.1,
+      "js_listeners": 57,
+      "dom_nodes": 1451,
+      "sync_render_ms_median": 169.2,
+      "input_latency_ms": 304.8,
+      "console_errors": [],
+      "rep": 0
+    },
+    {
+      "name": "soft_1440_intro",
+      "query": "quality=soft&adaptive=0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": false,
+      "ready_s": 6.33,
+      "frames": 8,
+      "wall_s": 2.81,
+      "fps": 2.843,
+      "raf_fps": 2.857,
+      "frame_ms_mean": 350.0,
+      "frame_ms_p50": 250.1,
+      "frame_ms_p95": 666.6,
+      "frame_ms_max": 666.6,
+      "longtasks_n": 0,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 3.4,
+      "loop_lag_max_ms": 15.8,
+      "cpu_ms_per_frame": 1042.5,
+      "cpu_util_pct": 296.4,
+      "draws_per_frame": 17.0,
+      "tris_per_frame": 45150.0,
+      "points_per_frame": 9320.0,
+      "shade_mpix_per_frame": 2.63,
+      "quality": "soft",
+      "software": true,
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "scale": 0.56,
+      "scale_end": 0.56,
+      "scene": [
+        806,
+        504
+      ],
+      "scene_end": [
+        806,
+        504
+      ],
+      "canvas": [
+        806,
+        504
+      ],
+      "programs": 13,
+      "rts": [
+        [
+          "rtScene",
+          806,
+          504,
+          4
+        ],
+        [
+          "rtBgQ",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBright",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBloom",
+          202,
+          126,
+          4
+        ]
+      ],
+      "rt_mb": 1.84,
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "js_heap_mb": 4.47,
+      "js_listeners": 44,
+      "dom_nodes": 1264,
+      "sync_render_ms_median": 187.4,
+      "console_errors": [],
+      "rep": 0
+    },
+    {
+      "name": "high_1280_intro",
+      "query": "quality=high&adaptive=0",
+      "viewport": [
+        1280,
+        720
+      ],
+      "enter": false,
+      "ready_s": 6.72,
+      "frames": 6,
+      "wall_s": 1.05,
+      "fps": 5.69,
+      "raf_fps": 5.218,
+      "frame_ms_mean": 191.7,
+      "frame_ms_p50": 200,
+      "frame_ms_p95": 233.4,
+      "frame_ms_max": 233.4,
+      "longtasks_n": 0,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 1.8,
+      "loop_lag_max_ms": 7.3,
+      "cpu_ms_per_frame": 993.3,
+      "cpu_util_pct": 565.2,
+      "draws_per_frame": 17.0,
+      "tris_per_frame": 45150.0,
+      "points_per_frame": 9320.0,
+      "shade_mpix_per_frame": 5.53,
+      "quality": "high",
+      "software": true,
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "scale": 1,
+      "scale_end": 1,
+      "scene": [
+        1280,
+        720
+      ],
+      "scene_end": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "programs": 13,
+      "rts": [
+        [
+          "rtScene",
+          1280,
+          720,
+          4
+        ],
+        [
+          "rtBgQ",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBright",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBloom",
+          320,
+          180,
+          4
+        ]
+      ],
+      "rt_mb": 4.17,
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "js_heap_mb": 5.3,
+      "js_listeners": 44,
+      "dom_nodes": 1264,
+      "sync_render_ms_median": 174,
+      "console_errors": [],
+      "rep": 0
+    },
+    {
+      "name": "high_1280_enter",
+      "query": "quality=high&adaptive=0",
+      "viewport": [
+        1280,
+        720
+      ],
+      "enter": true,
+      "ready_s": 4.07,
+      "frames": 6,
+      "wall_s": 1.62,
+      "fps": 3.711,
+      "raf_fps": 3.117,
+      "frame_ms_mean": 320.8,
+      "frame_ms_p50": 333.3,
+      "frame_ms_p95": 400,
+      "frame_ms_max": 400,
+      "longtasks_n": 0,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 4.2,
+      "loop_lag_max_ms": 29.6,
+      "cpu_ms_per_frame": 1166.7,
+      "cpu_util_pct": 432.9,
+      "draws_per_frame": 17.2,
+      "tris_per_frame": 45150.0,
+      "points_per_frame": 9320.0,
+      "shade_mpix_per_frame": 5.62,
+      "quality": "high",
+      "software": true,
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "scale": 1,
+      "scale_end": 1,
+      "scene": [
+        1280,
+        720
+      ],
+      "scene_end": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "programs": 13,
+      "rts": [
+        [
+          "rtScene",
+          1280,
+          720,
+          4
+        ],
+        [
+          "rtBgQ",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBright",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBloom",
+          320,
+          180,
+          4
+        ]
+      ],
+      "rt_mb": 4.17,
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "js_heap_mb": 5.33,
+      "js_listeners": 57,
+      "dom_nodes": 1422,
+      "sync_render_ms_median": 359.6,
+      "input_latency_ms": 276.6,
+      "console_errors": [],
+      "rep": 0
+    },
+    {
+      "name": "default_1440",
+      "query": "",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": true,
+      "ready_s": 6.52,
+      "frames": 9,
+      "wall_s": 1.35,
+      "fps": 6.682,
+      "raf_fps": 6.269,
+      "frame_ms_mean": 159.5,
+      "frame_ms_p50": 166.6,
+      "frame_ms_p95": 200,
+      "frame_ms_max": 200,
+      "longtasks_n": 0,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 0.9,
+      "loop_lag_max_ms": 5.6,
+      "cpu_ms_per_frame": 734.4,
+      "cpu_util_pct": 490.8,
+      "draws_per_frame": 15.1,
+      "tris_per_frame": 40133.0,
+      "points_per_frame": 8284.0,
+      "shade_mpix_per_frame": 1.43,
+      "quality": "soft",
+      "software": true,
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "scale": 0.42,
+      "scale_end": 0.42,
+      "scene": [
+        605,
+        378
+      ],
+      "scene_end": [
+        605,
+        378
+      ],
+      "canvas": [
+        605,
+        378
+      ],
+      "programs": 13,
+      "rts": [
+        [
+          "rtScene",
+          605,
+          378,
+          4
+        ],
+        [
+          "rtBgQ",
+          151,
+          95,
+          4
+        ],
+        [
+          "rtBright",
+          151,
+          95,
+          4
+        ],
+        [
+          "rtBloom",
+          151,
+          95,
+          4
+        ]
+      ],
+      "rt_mb": 1.04,
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "js_heap_mb": 5.53,
+      "js_listeners": 57,
+      "dom_nodes": 1422,
+      "sync_render_ms_median": 118.4,
+      "input_latency_ms": 243.8,
+      "console_errors": [],
+      "rep": 1
+    },
+    {
+      "name": "soft_1440_enter",
+      "query": "quality=soft&adaptive=0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": true,
+      "ready_s": 4.49,
+      "frames": 10,
+      "wall_s": 1.59,
+      "fps": 6.281,
+      "raf_fps": 5.518,
+      "frame_ms_mean": 181.2,
+      "frame_ms_p50": 133.4,
+      "frame_ms_p95": 483.4,
+      "frame_ms_max": 483.4,
+      "longtasks_n": 0,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 0.7,
+      "loop_lag_max_ms": 2.2,
+      "cpu_ms_per_frame": 775.0,
+      "cpu_util_pct": 486.8,
+      "draws_per_frame": 15.3,
+      "tris_per_frame": 40635.0,
+      "points_per_frame": 8388.0,
+      "shade_mpix_per_frame": 2.36,
+      "quality": "soft",
+      "software": true,
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "scale": 0.56,
+      "scale_end": 0.56,
+      "scene": [
+        806,
+        504
+      ],
+      "scene_end": [
+        806,
+        504
+      ],
+      "canvas": [
+        806,
+        504
+      ],
+      "programs": 13,
+      "rts": [
+        [
+          "rtScene",
+          806,
+          504,
+          4
+        ],
+        [
+          "rtBgQ",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBright",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBloom",
+          202,
+          126,
+          4
+        ]
+      ],
+      "rt_mb": 1.84,
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "js_heap_mb": 5.16,
+      "js_listeners": 57,
+      "dom_nodes": 1434,
+      "sync_render_ms_median": 127.4,
+      "input_latency_ms": 219.4,
+      "console_errors": [],
+      "rep": 1
+    },
+    {
+      "name": "soft_1440_intro",
+      "query": "quality=soft&adaptive=0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "enter": false,
+      "ready_s": 4.85,
+      "frames": 9,
+      "wall_s": 1.31,
+      "fps": 6.848,
+      "raf_fps": 7.368,
+      "frame_ms_mean": 135.7,
+      "frame_ms_p50": 133.2,
+      "frame_ms_p95": 300,
+      "frame_ms_max": 300,
+      "longtasks_n": 0,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 2.2,
+      "loop_lag_max_ms": 9.9,
+      "cpu_ms_per_frame": 783.3,
+      "cpu_util_pct": 536.4,
+      "draws_per_frame": 17.0,
+      "tris_per_frame": 45150.0,
+      "points_per_frame": 9320.0,
+      "shade_mpix_per_frame": 2.63,
+      "quality": "soft",
+      "software": true,
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "scale": 0.56,
+      "scale_end": 0.56,
+      "scene": [
+        806,
+        504
+      ],
+      "scene_end": [
+        806,
+        504
+      ],
+      "canvas": [
+        806,
+        504
+      ],
+      "programs": 13,
+      "rts": [
+        [
+          "rtScene",
+          806,
+          504,
+          4
+        ],
+        [
+          "rtBgQ",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBright",
+          202,
+          126,
+          4
+        ],
+        [
+          "rtBloom",
+          202,
+          126,
+          4
+        ]
+      ],
+      "rt_mb": 1.84,
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "js_heap_mb": 4.84,
+      "js_listeners": 44,
+      "dom_nodes": 1252,
+      "sync_render_ms_median": 103.2,
+      "console_errors": [],
+      "rep": 1
+    },
+    {
+      "name": "high_1280_intro",
+      "query": "quality=high&adaptive=0",
+      "viewport": [
+        1280,
+        720
+      ],
+      "enter": false,
+      "ready_s": 4.22,
+      "frames": 6,
+      "wall_s": 1.63,
+      "fps": 3.68,
+      "raf_fps": 3.871,
+      "frame_ms_mean": 258.3,
+      "frame_ms_p50": 266.6,
+      "frame_ms_p95": 366.6,
+      "frame_ms_max": 366.6,
+      "longtasks_n": 0,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 4.0,
+      "loop_lag_max_ms": 33,
+      "cpu_ms_per_frame": 1221.7,
+      "cpu_util_pct": 449.5,
+      "draws_per_frame": 17.0,
+      "tris_per_frame": 45150.0,
+      "points_per_frame": 9320.0,
+      "shade_mpix_per_frame": 5.53,
+      "quality": "high",
+      "software": true,
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "scale": 1,
+      "scale_end": 1,
+      "scene": [
+        1280,
+        720
+      ],
+      "scene_end": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "programs": 13,
+      "rts": [
+        [
+          "rtScene",
+          1280,
+          720,
+          4
+        ],
+        [
+          "rtBgQ",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBright",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBloom",
+          320,
+          180,
+          4
+        ]
+      ],
+      "rt_mb": 4.17,
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "js_heap_mb": 5.22,
+      "js_listeners": 44,
+      "dom_nodes": 1276,
+      "sync_render_ms_median": 172.7,
+      "console_errors": [],
+      "rep": 1
+    },
+    {
+      "name": "high_1280_enter",
+      "query": "quality=high&adaptive=0",
+      "viewport": [
+        1280,
+        720
+      ],
+      "enter": true,
+      "ready_s": 4.43,
+      "frames": 7,
+      "wall_s": 1.88,
+      "fps": 3.73,
+      "raf_fps": 3.896,
+      "frame_ms_mean": 256.7,
+      "frame_ms_p50": 283.3,
+      "frame_ms_p95": 300,
+      "frame_ms_max": 300,
+      "longtasks_n": 0,
+      "longtasks_sum_s": 0.0,
+      "loop_lag_mean_ms": 4.3,
+      "loop_lag_max_ms": 23.2,
+      "cpu_ms_per_frame": 1145.7,
+      "cpu_util_pct": 427.4,
+      "draws_per_frame": 17.0,
+      "tris_per_frame": 45150.0,
+      "points_per_frame": 9320.0,
+      "shade_mpix_per_frame": 5.53,
+      "quality": "high",
+      "software": true,
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "hdr_scene": true,
+      "scale": 1,
+      "scale_end": 1,
+      "scene": [
+        1280,
+        720
+      ],
+      "scene_end": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "programs": 13,
+      "rts": [
+        [
+          "rtScene",
+          1280,
+          720,
+          4
+        ],
+        [
+          "rtBgQ",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBright",
+          320,
+          180,
+          4
+        ],
+        [
+          "rtBloom",
+          320,
+          180,
+          4
+        ]
+      ],
+      "rt_mb": 4.17,
+      "counts": {
+        "shards": 150,
+        "ticks": 108,
+        "disk": 6800,
+        "dust": 620,
+        "stars": 1900,
+        "streaks": 1800
+      },
+      "js_heap_mb": 8.15,
+      "js_listeners": 57,
+      "dom_nodes": 1547,
+      "sync_render_ms_median": 192.8,
+      "input_latency_ms": 479.7,
+      "console_errors": [],
+      "rep": 1
+    }
+  ]
+}

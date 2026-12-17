@@ -1,0 +1,9 @@
+== MOBILE 390x844 DPR2 high dbg=snap ==
+  ready in 10.5 s
+[shot] mobile-intro 28.3s frame=5 fps=138.08 act=2 t=3.6 ui=0 titleOp=1 cap=0 surge=0
+[shot] mobile-orbit 32.62s frame=23 fps=47.66 act=2 t=10.3 ui=1 titleOp=1 cap=0 surge=0
+[shot] mobile-caption-orbit 26.55s frame=35 fps=24.73 act=2 t=3.7 ui=1 titleOp=1 cap=1 surge=0
+[shot] mobile-manifesto-top 20.32s frame=47 fps=15.3 act=2 t=4.45 ui=1 titleOp=1 cap=0 surge=0
+[shot] mobile-manifesto-bottom 13.07s frame=53 fps=11.5 act=2 t=4.45 ui=1 titleOp=1 cap=0 surge=0
+mobile about scroll {'top': 737, 'h': 1581, 'ch': 844}
+DONE total 243.5 s

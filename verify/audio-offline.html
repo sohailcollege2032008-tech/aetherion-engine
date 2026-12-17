@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ÆTHERION · Audio Lab (offline render + live engine verification)</title>
+<style>
+  :root { color-scheme: dark; --bg:#06080f; --panel:#0d1322; --line:#22304d; --ink:#e8eefc; --dim:#8ea0c2; --cyan:#4de8dc; --gold:#ffd36e; --violet:#9f8cff; --red:#ff5a7a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(1100px 600px at 15% -10%, #15203a 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #24152f 0%, transparent 55%), var(--bg); color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; min-height: 100vh; }
+  header { padding: 26px 28px 18px; border-bottom: 1px solid var(--line); display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  h1 { margin:0; font-size: clamp(22px, 3.2vw, 34px); letter-spacing: .14em; font-weight: 600; background: linear-gradient(90deg, var(--cyan), var(--gold) 55%, var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color: var(--dim); font-size: 12px; letter-spacing: .08em; margin-top: 6px; }
+  #ready { font-size: 11px; letter-spacing: .14em; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--gold); }
+  main { display:grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; padding: 18px 28px 36px; max-width: 1420px; margin: 0 auto; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  section { background: linear-gradient(180deg, rgba(19,27,46,.86), rgba(9,13,24,.9)); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  h2 { margin: 0 0 4px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); font-weight: 600; }
+  p.note { color: var(--dim); font-size: 11.5px; line-height: 1.55; margin: 6px 0 14px; }
+  .row { display:flex; flex-wrap:wrap; gap: 8px; margin: 10px 0; align-items:center; }
+  button { font: inherit; color: var(--ink); background: #121b30; border: 1px solid #2b3d62; border-radius: 9px; padding: 9px 12px; font-size: 12px; cursor: pointer; transition: transform .08s ease, border-color .15s, background .15s; letter-spacing: .04em; }
+  button:hover { border-color: var(--cyan); background: #17243f; }
+  button:active { transform: translateY(1px); }
+  button.primary { background: linear-gradient(135deg, #1b5660, #173b5c); border-color: #3c9ca4; }
+  button.gold { background: linear-gradient(135deg, #4b3a18, #332b19); border-color: #81652c; }
+  button.red { background: linear-gradient(135deg, #4a1d2c, #321926); border-color: #8a3b55; }
+  button[data-act="0"] { border-color: #35506b; } button[data-act="1"] { border-color: #5b4a2a; } button[data-act="2"] { border-color: #7a5c22; }
+  button[data-act="3"] { border-color: #6b2a44; } button[data-act="4"] { border-color: #51408c; }
+  button:disabled { opacity: .45; cursor: progress; }
+  #liveCanvas { width: 100%; height: 168px; display:block; border-radius: 12px; border: 1px solid var(--line); background: #050810; margin: 10px 0 6px; }
+  .stats { display:grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 2px; }
+  .stat { background:#080d19; border:1px solid #1c2942; border-radius: 10px; padding: 8px 10px; }
+  .stat b { display:block; font-size: 17px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 10px; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; }
+  #liveStatus, #offlineStatus { color: var(--dim); font-size: 11.5px; line-height: 1.5; margin-top: 8px; white-space: pre-wrap; min-height: 1.5em; }
+  table { width:100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
+  th, td { text-align:left; padding: 7px 6px; border-bottom: 1px solid #1a2740; vertical-align: top; }
+  th { color: var(--dim); font-weight: 500; letter-spacing: .09em; text-transform: uppercase; font-size: 10px; }
+  td.text { color: #cfdcf5; font-family: Georgia, "Times New Roman", serif; font-size: 13px; line-height: 1.3; }
+  audio { height: 30px; width: 100%; max-width: 230px; }
+  #phono { width:100%; border-collapse: collapse; margin-top: 8px; font-size: 10.5px; }
+  #phono td { color: #9db0d4; padding: 4px 6px; border-bottom: 1px dashed #17233a; }
+  #phono td:first-child { color: var(--cyan); width: 54px; }
+  .badge { display:inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); margin-right: 6px; }
+  .ok { color: #67f0bf !important; border-color: #24614f !important; }
+  .warn { color: var(--gold) !important; }
+  .split { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 600px) { .split { grid-template-columns: 1fr; } header, main { padding-left: 14px; padding-right: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>ÆTHERION · AUDIO LAB</h1>
+    <div class="sub">IMPOSSIBLE ENGINE — OFFLINE RENDERER + LIVE AUDIOENGINE HARNESS · PURE WEB AUDIO / ZERO ASSETS</div>
+  </div>
+  <div id="ready">LOADING MODULE…</div>
+</header>
+<main>
+  <section id="live-panel">
+    <h2>01 · Live AudioEngine</h2>
+    <p class="note">Engine constructed at page load without creating an AudioContext. Press <b>START ENGINE</b> inside a click to create the context and begin Act 0. Buttons call the exact API the main app uses. A muted/autoplay-blocked context stays silent until resumed.</p>
+    <div class="row">
+      <button id="btn-start" class="primary">▶ START ENGINE (ACT 0)</button>
+      <button id="btn-surge" class="gold">✦ SURGE</button>
+      <button id="btn-hover">UI HOVER</button>
+      <button id="btn-click">UI CLICK</button>
+    </div>
+    <div class="row" id="act-row">
+      <button data-act="0">1 · GENESIS</button>
+      <button data-act="1">2 · AWAKENING</button>
+      <button data-act="2">3 · ORBIT</button>
+      <button data-act="3">4 · RIFT</button>
+      <button data-act="4">5 · ETERNITY</button>
+    </div>
+    <div class="row">
+      <button id="btn-mute">MUTE / UNMUTE</button>
+      <button id="btn-suspend">SUSPEND / RESUME</button>
+      <button id="btn-dispose" class="red">DISPOSE</button>
+      <span id="liveBadges"></span>
+    </div>
+    <canvas id="liveCanvas" width="900" height="336" aria-label="Live analyser spectrum"></canvas>
+    <div class="stats">
+      <div class="stat"><b id="lvLevel">0.000</b><span>level</span></div>
+      <div class="stat"><b id="lvBass">0.000</b><span>bass 20–165 Hz</span></div>
+      <div class="stat"><b id="lvMid">0.000</b><span>mid</span></div>
+      <div class="stat"><b id="lvTreble">0.000</b><span>treble</span></div>
+    </div>
+    <div id="liveStatus">Engine idle (no AudioContext yet).</div>
+  </section>
+
+  <section id="offline-panel">
+    <h2>02 · Offline Verification Renders</h2>
+    <p class="note"><code>renderOffline()</code> drives an OfflineAudioContext through the same graph, scheduler, and oracle formant synth. Use the buttons to render and download WAVs in-browser, or drive <code>window.verify.renderBase64(opts)</code> from Playwright.</p>
+    <div class="row">
+      <button id="btn-render-acts" class="primary">RENDER ALL 5 ACTS · 14 s</button>
+      <button id="btn-render-voices">RENDER 5 VOICE-ONLY STEMS</button>
+      <button id="btn-render-dry" class="gold">RENDER ACT 2 VOICE-DRY</button>
+    </div>
+    <div id="offlineStatus">Idle. Renders are stereo 48 kHz 16-bit WAV.</div>
+    <div id="players"></div>
+  </section>
+
+  <section id="voice-panel" style="grid-column: 1 / -1;">
+    <h2>03 · The Oracle — VOICE_LINES</h2>
+    <p class="note">Five exact captions. Each line starts 2.4 s after its act begins and is voiced through a phoneme-driven vocal tract (saw + mellow triangle glottal body + detuned halo + minimal sub octave → four parallel F1–F4 bandpass formants + low-passed shaped frication/breath noise → highpass 115 Hz → low-mid cut + presence shaping + compressor → dry + long procedural vocal reverb + ping-pong delay, entering after the music master EQ). Music ducks to 48% (42% in Eternity) with a keyed presence dip while she speaks. Renders are repeatable but not bit-exact (offline summing/compressor residual ≈ −39…−112 dBFS depending on run).</p>
+    <table id="voiceTable">
+      <thead><tr><th>Act</th><th>Start</th><th>Duration</th><th>Caption</th><th>Phonemes (ARPAbet + pauses)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<script type="module">
+import { AudioEngine, VOICE_LINES, renderOffline, renderOfflineSfx, bufferToWav } from '../js/audio.js';
+
+const ACT_NAMES = ['GENESIS', 'AWAKENING', 'ORBIT', 'RIFT', 'ETERNITY'];
+const ACT_FNAMES = ['act0_genesis', 'act1_awakening', 'act2_orbit', 'act3_rift', 'act4_eternity'];
+const $ = (id) => document.getElementById(id);
+const ready = $('ready');
+
+// Engine is intentionally constructed BEFORE any user gesture (no AudioContext is created by the constructor).
+const engine = new AudioEngine();
+
+function abToBase64(ab) {
+  const bytes = new Uint8Array(ab);
+  const chunk = 0x8000;
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+function liveSnapshot() {
+  const lv = engine.getLevels();
+  return {
+    started: engine.started, act: engine.act, muted: engine.muted,
+    state: engine._ctx ? engine._ctx.state : 'none',
+    sampleRate: engine._ctx ? engine._ctx.sampleRate : 0,
+    level: lv.level, bass: lv.bass, mid: lv.mid, treble: lv.treble,
+    binsLen: lv.bins.length, binsMax: lv.bins.reduce((m, v) => Math.max(m, v), 0),
+    bins: Array.from(lv.bins),
+  };
+}
+
+function setLiveBadges() {
+  const snap = { started: engine.started, muted: engine.muted, act: engine.act };
+  const cls = engine.muted ? 'badge warn' : engine.started ? 'badge ok' : 'badge';
+  $('liveBadges').innerHTML = `<span class="${cls}">${engine.started ? 'RUNNING' : 'IDLE'}</span><span class="badge">ACT ${snap.act + 1} · ${ACT_NAMES[snap.act]}</span><span class="badge">${engine.muted ? 'MUTED' : 'UNMUTED'}</span>`;
+}
+
+async function ensureLive(act = 0) {
+  if (!engine.started) {
+    $('liveStatus').textContent = 'Starting AudioContext…';
+    const ok = await engine.start(act);
+    $('liveStatus').textContent = ok ? `AudioContext started (${engine._ctx.state}). Score playing.` : 'Web Audio unavailable in this browser.';
+  }
+  setLiveBadges();
+  return engine.started;
+}
+
+$('btn-start').addEventListener('click', async () => {
+  await ensureLive(0);
+  engine.uiClick();
+  setLiveBadges();
+});
+
+document.querySelectorAll('#act-row button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (!engine.started) { ensureLive(Number(btn.dataset.act)); return; }
+    engine.uiClick();
+    engine.setAct(Number(btn.dataset.act));
+    setLiveBadges();
+    $('liveStatus').textContent = `setAct(${btn.dataset.act}) → ${ACT_NAMES[engine.act]}. Transition FX + crossfade; oracle enters at +2.4 s.`;
+  });
+});
+
+$('btn-surge').addEventListener('click', () => { if (engine.started) engine.surge(); });
+$('btn-hover').addEventListener('click', () => { if (engine.started) engine.uiHover(); });
+$('btn-click').addEventListener('click', () => { if (engine.started) engine.uiClick(); });
+$('btn-mute').addEventListener('click', () => {
+  engine.setMuted(!engine.muted);
+  setLiveBadges();
+  $('liveStatus').textContent = engine.muted ? 'setMuted(true) — master output ramped to 0; getLevels() returns zeros.' : 'setMuted(false) — master output restored.';
+});
+$('btn-suspend').addEventListener('click', async () => {
+  if (!engine._ctx) return;
+  if (engine._ctx.state === 'running') { await engine.suspend(); $('liveStatus').textContent = 'suspend() — AudioContext suspended; getLevels() returns zeros.'; }
+  else { await engine.resume(); $('liveStatus').textContent = 'resume() — AudioContext running again; scheduler continues.'; }
+  setLiveBadges();
+});
+$('btn-dispose').addEventListener('click', () => {
+  engine.dispose();
+  setLiveBadges();
+  $('liveStatus').textContent = 'dispose() — scheduler stopped, AudioContext closed. Safe to reload.';
+});
+
+// live meter drawing
+const cvs = $('liveCanvas');
+const cctx = cvs.getContext('2d');
+function drawMeter() {
+  const w = cvs.width, h = cvs.height;
+  cctx.clearRect(0, 0, w, h);
+  const bg = cctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#070c18'); bg.addColorStop(1, '#04060c');
+  cctx.fillStyle = bg; cctx.fillRect(0, 0, w, h);
+  cctx.strokeStyle = 'rgba(90,120,170,.14)'; cctx.lineWidth = 1;
+  for (let i = 1; i < 5; i++) { const y = (h * i) / 5; cctx.beginPath(); cctx.moveTo(0, y); cctx.lineTo(w, y); cctx.stroke(); }
+  const lv = engine.getLevels();
+  const bins = lv.bins;
+  const n = bins.length;
+  const pad = 18, bw = (w - pad * 2) / n;
+  for (let i = 0; i < n; i++) {
+    const v = engine.started && !engine.muted ? Math.pow(bins[i] / 255, 1.15) : 0.02;
+    const bh = Math.max(3, v * (h - 42));
+    const x = pad + i * bw + 2;
+    const hue = 172 - (i / n) * 95;
+    const grad = cctx.createLinearGradient(0, h - 16 - bh, 0, h - 16);
+    grad.addColorStop(0, `hsla(${hue + 50}, 95%, 72%, .96)`);
+    grad.addColorStop(1, `hsla(${hue}, 85%, 52%, .68)`);
+    cctx.fillStyle = grad;
+    cctx.fillRect(x, h - 16 - bh, Math.max(2, bw - 4), bh);
+    cctx.fillStyle = 'rgba(255,255,255,.08)';
+    cctx.fillRect(x, h - 16 - bh - 2, Math.max(2, bw - 4), 2);
+  }
+  $('lvLevel').textContent = lv.level.toFixed(3);
+  $('lvBass').textContent = lv.bass.toFixed(3);
+  $('lvMid').textContent = lv.mid.toFixed(3);
+  $('lvTreble').textContent = lv.treble.toFixed(3);
+  requestAnimationFrame(drawMeter);
+}
+requestAnimationFrame(drawMeter);
+
+// offline renders + downloadable players
+const players = $('players');
+function addPlayer(name, wavBuffer) {
+  const blob = new Blob([wavBuffer], { type: 'audio/wav' });
+  const url = URL.createObjectURL(blob);
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap;';
+  const a = document.createElement('a');
+  a.href = url; a.download = `${name}.wav`; a.textContent = `↓ ${name}.wav`;
+  a.style.cssText = 'color:var(--cyan);font-size:11px;min-width:150px;text-decoration:none;';
+  const audio = document.createElement('audio');
+  audio.controls = true; audio.src = url; audio.preload = 'metadata';
+  row.appendChild(a); row.appendChild(audio);
+  players.appendChild(row);
+}
+
+async function renderAndOffer(opts, name) {
+  $('offlineStatus').textContent = `Rendering ${name}… (${opts.seconds}s, act ${opts.act}, ${opts.voiceOnly ? 'voice only' : 'full mix'})`;
+  const t0 = performance.now();
+  const buf = await renderOffline(opts);
+  const wav = bufferToWav(buf);
+  addPlayer(name, wav);
+  const ms = Math.round(performance.now() - t0);
+  $('offlineStatus').textContent = `Rendered ${name}: ${buf.duration.toFixed(2)} s stereo ${buf.sampleRate} Hz · ${(wav.byteLength / 1048576).toFixed(2)} MB · ${ms} ms`;
+  return { name, buffer: buf, wav };
+}
+
+$('btn-render-acts').addEventListener('click', async (e) => {
+  e.target.disabled = true;
+  try {
+    for (let a = 0; a < 5; a++) await renderAndOffer({ act: a, seconds: 14, includeVoice: true }, ACT_FNAMES[a]);
+    $('offlineStatus').textContent += '\nAll 5 acts rendered.';
+  } catch (err) { $('offlineStatus').textContent = `Render failed: ${err && err.message}`; }
+  e.target.disabled = false;
+});
+
+$('btn-render-voices').addEventListener('click', async (e) => {
+  e.target.disabled = true;
+  try {
+    for (const line of VOICE_LINES) {
+      await renderAndOffer({ act: line.act, seconds: line.duration + 1.8, includeVoice: true, voiceOnly: true }, `voice_${ACT_FNAMES[line.act]}`);
+    }
+    $('offlineStatus').textContent += '\nAll 5 voice stems rendered.';
+  } catch (err) { $('offlineStatus').textContent = `Render failed: ${err && err.message}`; }
+  e.target.disabled = false;
+});
+
+$('btn-render-dry').addEventListener('click', async (e) => {
+  e.target.disabled = true;
+  try { await renderAndOffer({ act: 2, seconds: 10, includeVoice: true, voiceOnly: true, voiceDry: true }, 'voice_act2_orbit_dry'); }
+  catch (err) { $('offlineStatus').textContent = `Render failed: ${err && err.message}`; }
+  e.target.disabled = false;
+});
+
+// caption + phoneme table
+const tbody = document.querySelector('#voiceTable tbody');
+for (const line of VOICE_LINES) {
+  const tr = document.createElement('tr');
+  const a = ACT_NAMES[line.act] || `ACT ${line.act}`;
+  tr.innerHTML = `<td>${line.act} · ${a}</td><td>${line.start.toFixed(2)} s</td><td>${line.duration.toFixed(2)} s</td><td class="text">“${line.text}”</td><td style="font-size:10.5px;color:#9db0d4;line-height:1.5">${line.phonemes.join(' ')}</td>`;
+  tbody.appendChild(tr);
+}
+
+// ---- verification bridge ----
+window.verify = {
+  ready: false,
+  module: { AudioEngine, renderOffline, bufferToWav },
+  voiceLines: VOICE_LINES,
+  actNames: ACT_NAMES,
+  engine,
+  liveSnapshot,
+  async renderBase64(opts) {
+    const buf = await renderOffline(opts);
+    const ab = bufferToWav(buf);
+    return abToBase64(ab);
+  },
+  async renderVoiceDryBase64(act = 2, seconds = 10) {
+    const buf = await renderOffline({ act, seconds, includeVoice: true, voiceOnly: true, voiceDry: true });
+    return abToBase64(bufferToWav(buf));
+  },
+  async renderSfxBase64(opts) {
+    const buf = await renderOfflineSfx(opts);
+    return abToBase64(bufferToWav(buf));
+  },
+  liveStart(act = 0) { return engine.start(act); },
+  liveSetAct(act) { engine.setAct(act); },
+  liveSurge() { engine.surge(); },
+  liveUiHover() { engine.uiHover(); },
+  liveUiClick() { engine.uiClick(); },
+  liveMute(flag) { engine.setMuted(!!flag); },
+  liveSuspend() { return engine.suspend(); },
+  liveResume() { return engine.resume(); },
+  liveDispose() { engine.dispose(); },
+};
+ready.textContent = 'MODULE READY · NO AUDIOCTX YET';
+ready.classList.add('ok');
+window.verify.ready = true;
+setLiveBadges();
+window.dispatchEvent(new CustomEvent('verify-ready'));
+</script>
+</body>
+</html>

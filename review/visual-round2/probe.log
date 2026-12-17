@@ -1,0 +1,17 @@
+goto 0.26
+ready 7.04
+{
+  "q": "high",
+  "sw": true,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "frame": 3,
+  "fps": 155.91629514643236,
+  "scale": 1,
+  "sceneW": 1440,
+  "sceneH": 900,
+  "body": "is-intro is-soft is-muted is-ready",
+  "introOp": "1",
+  "titleOp": "0"
+}
+screenshot intro took 7.61 total 17.66
+{"frame": 11, "fps": 100.66372402287627, "scale": 1, "sceneW": 1440, "sceneH": 900}

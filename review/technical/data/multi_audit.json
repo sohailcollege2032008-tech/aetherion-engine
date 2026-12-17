@@ -1,0 +1,1882 @@
+{
+  "url": "https://aetherion.sohail-remote.top/?quality=low&adaptive=0",
+  "started_at": "2026-12-17 06:06:50",
+  "checks": {
+    "mobile_intro_no_overflow_and_all_cta_in_view": true,
+    "mobile_intro_touch_targets_44px": true,
+    "mobile_intro_legibility_fonts": false,
+    "mobile_skip_enters_orbit_with_audio_running": true,
+    "mobile_hud_no_horizontal_overflow_and_in_viewport": true,
+    "mobile_hides_desktop_only_chrome": true,
+    "mobile_titles_and_timeline_legible": true,
+    "mobile_topbar_controls_44px_touch_font": false,
+    "mobile_one_finger_touch_drag_orbits": true,
+    "mobile_tap_canvas_triggers_surge": true,
+    "mobile_eternity_visible_and_timeline_tap_works": true,
+    "mobile_caption_fits_viewport_above_timeline": true,
+    "mobile_manifesto_fullwidth_visible_scrollable": true,
+    "mobile_manifesto_close_button_tap_works": true,
+    "mobile_no_console_or_page_errors": true,
+    "mobile_requests_same_origin_only": true,
+    "landscape_intro_fits_without_overflow": true,
+    "landscape_hud_fits_without_overflow": true,
+    "landscape_hides_secondary_controls_and_keeps_sound_manifesto": true,
+    "landscape_caption_visible_fits_above_deck": true,
+    "landscape_no_console_or_page_errors": true,
+    "fallback_shown_when_webgl2_unavailable": false,
+    "fallback_hides_intro_boot_ui_and_fits": true,
+    "fallback_no_webgl_console_clean": true,
+    "shader_compile_failure_route_to_fallback_with_message": true,
+    "shader_compile_failure_is_logged_to_console": true,
+    "webgl_context_loss_flagged_and_toast_shown": true,
+    "rendering_paused_after_context_loss_no_errors": true,
+    "local_repo_boots_enters_audio_and_acts": false,
+    "local_repo_requests_same_origin_only": true,
+    "local_repo_no_console_or_page_errors": true
+  },
+  "notes": {
+    "mobile_intro_no_overflow_and_all_cta_in_view": {
+      "meta": {
+        "vw": 390,
+        "vh": 844,
+        "dpr": 2,
+        "scrollW": 390,
+        "scrollH": 844,
+        "innerW": 390,
+        "bodyScrollW": 390,
+        "touch": true,
+        "maxTouch": 1
+      },
+      "rects": {
+        "#enterBtn": [
+          20,
+          457.1,
+          370,
+          521.1
+        ],
+        "#skipBtn": [
+          20,
+          530.1,
+          370,
+          574.1
+        ],
+        ".intro-title": [
+          20,
+          236.6,
+          363.2,
+          297.9
+        ],
+        ".intro-sub": [
+          24,
+          312.9,
+          370,
+          326.4
+        ],
+        ".intro-desc": [
+          24,
+          342.4,
+          370,
+          434.1
+        ],
+        ".intro-actions": [
+          20,
+          457.1,
+          370,
+          574.1
+        ],
+        ".intro-note": [
+          24,
+          590.1,
+          370,
+          603.1
+        ],
+        ".intro-foot": [
+          20,
+          749.5,
+          370,
+          827
+        ],
+        ".intro-top": [
+          20,
+          18,
+          370,
+          28.5
+        ],
+        ".intro-sigil": [
+          20,
+          187.6,
+          370,
+          225.6
+        ]
+      }
+    },
+    "mobile_intro_touch_targets_44px": {
+      "enter_h": 64,
+      "skip_h": 44
+    },
+    "mobile_intro_legibility_fonts": {
+      "desc": "14.5px",
+      "note": "6.8px",
+      "sub": "9px",
+      "eyebrow_display": "16px"
+    },
+    "mobile_skip_enters_orbit_with_audio_running": {
+      "act": 2,
+      "title": "Orbit",
+      "audioAct": 2,
+      "audioStarted": true,
+      "ctxState": "running"
+    },
+    "mobile_hud_no_horizontal_overflow_and_in_viewport": {
+      "scrollW": 390,
+      "brand": {
+        "x": 18,
+        "y": 19.5,
+        "r": 149,
+        "b": 42.5,
+        "w": 131,
+        "h": 23,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      "sound": {
+        "x": 223.2,
+        "y": 15,
+        "r": 301.9,
+        "b": 47,
+        "w": 78.7,
+        "h": 32,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "7.5px",
+        "color": "rgba(245, 240, 230, 0.82)"
+      },
+      "about": {
+        "x": 305.9,
+        "y": 15,
+        "r": 372,
+        "b": 47,
+        "w": 66.1,
+        "h": 32,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "7.5px",
+        "color": "rgba(245, 240, 230, 0.82)"
+      },
+      "title": {
+        "x": 17.8,
+        "y": 110.8,
+        "r": 370,
+        "b": 173.1,
+        "w": 352.3,
+        "h": 62.4,
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "font": "64.35px",
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      "quote": {
+        "x": 23,
+        "y": 188.1,
+        "r": 333,
+        "b": 222.1,
+        "w": 310,
+        "h": 34,
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "font": "14px",
+        "color": "rgba(245, 240, 230, 0.9)"
+      },
+      "timeline": {
+        "x": 16,
+        "y": 784,
+        "r": 374,
+        "b": 830,
+        "w": 358,
+        "h": 46,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      }
+    },
+    "mobile_hides_desktop_only_chrome": {
+      "telemetry": "none",
+      "marker": "none",
+      "auto": "none",
+      "fullscreen": "none"
+    },
+    "mobile_titles_and_timeline_legible": {
+      "title_font": "64.35px",
+      "quote_font": "14px",
+      "chapters": [
+        [
+          16,
+          67,
+          784,
+          830,
+          "46px"
+        ],
+        [
+          76,
+          127,
+          784,
+          830,
+          "46px"
+        ],
+        [
+          136,
+          254,
+          784,
+          830,
+          "46px"
+        ],
+        [
+          263,
+          314,
+          784,
+          830,
+          "46px"
+        ],
+        [
+          323,
+          374,
+          784,
+          830,
+          "46px"
+        ]
+      ]
+    },
+    "mobile_topbar_controls_44px_touch_font": {
+      "sound": [
+        78.7,
+        32,
+        "7.5px"
+      ],
+      "about": [
+        66.1,
+        32,
+        "7.5px"
+      ],
+      "brand": [
+        131,
+        23
+      ]
+    },
+    "mobile_one_finger_touch_drag_orbits": {
+      "before": {
+        "uYaw": 0,
+        "uPitch": 0
+      },
+      "after": {
+        "uYaw": -0.396,
+        "uPitch": 0.056,
+        "dragging": false,
+        "pointers": 0
+      }
+    },
+    "mobile_tap_canvas_triggers_surge": {
+      "surge": 1,
+      "waves": 1,
+      "cls": true
+    },
+    "mobile_eternity_visible_and_timeline_tap_works": {
+      "act": 4,
+      "title": "Eternity",
+      "text": "“Made of nothing. Built to be remembered.”",
+      "label": "THE ORACLE // TRANSMISSION 05"
+    },
+    "mobile_caption_fits_viewport_above_timeline": {
+      "caption": {
+        "x": 16,
+        "y": 678.2,
+        "r": 374,
+        "b": 770,
+        "w": 358,
+        "h": 91.8,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      "text_font": "21px",
+      "chapter0": {
+        "x": 16,
+        "y": 784,
+        "r": 67.1,
+        "b": 830,
+        "w": 51.1,
+        "h": 46,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "0.74",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      }
+    },
+    "mobile_manifesto_fullwidth_visible_scrollable": {
+      "panel": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "close": [
+        282.203125,
+        20,
+        374,
+        54.5
+      ],
+      "scroll": [
+        0,
+        1480,
+        844
+      ],
+      "panelScrollW": 390,
+      "panelClientW": 390,
+      "docScrollW": 390,
+      "stats": [
+        "14",
+        "9,320",
+        "150",
+        "0"
+      ],
+      "active": "aboutClose",
+      "titleFont": "42.9px"
+    },
+    "mobile_manifesto_close_button_tap_works": "closed",
+    "mobile_no_console_or_page_errors": {
+      "errors": [],
+      "pageerrors": [],
+      "failed": [],
+      "requests": [
+        "/",
+        "/css/style.css",
+        "/favicon.svg",
+        "/js/acts.js",
+        "/js/audio.js",
+        "/js/geometry.js",
+        "/js/gl.js",
+        "/js/main.js",
+        "/js/math.js",
+        "/js/shaders.js"
+      ],
+      "total_requests": 11,
+      "types": {
+        "document": 1,
+        "other": 2,
+        "script": 7,
+        "stylesheet": 1
+      }
+    },
+    "mobile_requests_same_origin_only": {
+      "document": 1,
+      "other": 2,
+      "script": 7,
+      "stylesheet": 1
+    },
+    "landscape_intro_fits_without_overflow": {
+      "meta": {
+        "vw": 844,
+        "vh": 390,
+        "scrollW": 844,
+        "scrollH": 390
+      },
+      "enter": {
+        "x": 37.4,
+        "y": 219.7,
+        "r": 250.2,
+        "b": 274.7,
+        "w": 212.8,
+        "h": 55,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(10, 8, 3)"
+      },
+      "skip": {
+        "x": 259.2,
+        "y": 219.7,
+        "r": 399.4,
+        "b": 274.7,
+        "w": 140.2,
+        "h": 55,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      "title": {
+        "x": 35.4,
+        "y": 135,
+        "r": 285.4,
+        "b": 179.7,
+        "w": 250,
+        "h": 44.7,
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "font": "32px",
+        "color": "rgb(245, 240, 230)"
+      },
+      "actions_disp": null
+    },
+    "landscape_hud_fits_without_overflow": {
+      "title": {
+        "x": 33.8,
+        "y": 181,
+        "r": 423.7,
+        "b": 226.6,
+        "w": 389.9,
+        "h": 45.6,
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "font": "48px",
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      "deck": {
+        "x": 0,
+        "y": 350.5,
+        "r": 844,
+        "b": 390,
+        "w": 844,
+        "h": 39.5,
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      "timeline": {
+        "x": 35.4,
+        "y": 350.5,
+        "r": 808.6,
+        "b": 379,
+        "w": 773.1,
+        "h": 28.5,
+        "vis": "visible",
+        "disp": "grid",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      "brand": {
+        "x": 35.4,
+        "y": 17.5,
+        "r": 179.4,
+        "b": 42.5,
+        "w": 144,
+        "h": 25,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      "sound": {
+        "x": 628.9,
+        "y": 13,
+        "r": 724,
+        "b": 47,
+        "w": 95.1,
+        "h": 34,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "8.5px",
+        "color": "rgba(245, 240, 230, 0.82)"
+      },
+      "about": {
+        "x": 729,
+        "y": 13,
+        "r": 808.6,
+        "b": 47,
+        "w": 79.5,
+        "h": 34,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "8.5px",
+        "color": "rgba(245, 240, 230, 0.82)"
+      },
+      "chapters": [
+        [
+          35,
+          351,
+          182,
+          379
+        ],
+        [
+          192,
+          351,
+          339,
+          379
+        ],
+        [
+          349,
+          351,
+          495,
+          379
+        ],
+        [
+          505,
+          351,
+          652,
+          379
+        ],
+        [
+          662,
+          351,
+          809,
+          379
+        ]
+      ]
+    },
+    "landscape_hides_secondary_controls_and_keeps_sound_manifesto": {
+      "auto": "none",
+      "full": "none",
+      "sound": "flex",
+      "about": "flex",
+      "telemetry": "none"
+    },
+    "landscape_caption_visible_fits_above_deck": {
+      "caption": {
+        "x": 253,
+        "y": 269,
+        "r": 591,
+        "b": 324,
+        "w": 338,
+        "h": 55,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      "text_font": "16px",
+      "deck": 350.5,
+      "title": {
+        "x": 33.8,
+        "y": 181,
+        "r": 423.7,
+        "b": 226.6,
+        "w": 389.9,
+        "h": 45.6,
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "font": "48px",
+        "color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    "landscape_no_console_or_page_errors": {
+      "errors": [],
+      "pageerrors": []
+    },
+    "fallback_shown_when_webgl2_unavailable": {
+      "body": "is-fallback is-ready",
+      "hidden": false,
+      "display": "flex",
+      "visibility": "visible",
+      "heading": "THE ENGINE NEEDS WEBGL2",
+      "text": "Your browser or device refused a WebGL2 context, so the live 3D engine cannot start. Open this page in a current desktop or mobile browser with hardware acceleration enabled.",
+      "detail": "WebGL2 is not available on this device.",
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "scrollW": 1280,
+      "introDisp": "none",
+      "bootDisp": "none",
+      "uiDisp": "none",
+      "hasGl": false,
+      "htmlClass": ""
+    },
+    "fallback_hides_intro_boot_ui_and_fits": {
+      "introDisp": "none",
+      "bootDisp": "none",
+      "uiDisp": "none",
+      "scrollW": 1280,
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ]
+    },
+    "fallback_no_webgl_console_clean": {
+      "console": [],
+      "pageerrors": []
+    },
+    "shader_compile_failure_route_to_fallback_with_message": {
+      "body": "is-fallback is-ready",
+      "display": "flex",
+      "detail": "[shader background.vs] simulated shader compile failure",
+      "introDisp": "none",
+      "bootVis": "hidden",
+      "toast": ""
+    },
+    "shader_compile_failure_is_logged_to_console": [
+      {
+        "type": "error",
+        "text": "[ÆTHERION] GL init failed: Error: [shader background.vs] simulated shader compile failure\n    at compileShader (https://aetherion.sohail-remote.top/js/gl.js:34:11)\n    at new Program (https://aetherion.sohail-remote.top/js/gl.js:43:16)\n    at P (https://aetherion.sohail-remote.top/js/main.js:277:34)\n    at AetherionApp.initGL (https://aetherion.sohail-remote.top/js/main.js:279:11)\n    at new AetherionApp (https://aetherion.sohail-remote.top/js/main.js:162:12)\n    at https://aetherion.sohail-remote.top/js/main.js:1488:13"
+      }
+    ],
+    "webgl_context_loss_flagged_and_toast_shown": {
+      "dispatch": false,
+      "defaultPrevented": true,
+      "contextLost": true,
+      "toast": "GRAPHICS CONTEXT LOST — RESTORING",
+      "toastVisible": true
+    },
+    "rendering_paused_after_context_loss_no_errors": {
+      "frame_delta": 0,
+      "pageerrors": []
+    },
+    "local_repo_boots_enters_audio_and_acts": {
+      "local_url": "http://127.0.0.1:45565/index.html?quality=low&adaptive=0",
+      "ready_s": 2.88,
+      "audio": {
+        "state": "running",
+        "level": 0.0018264197157987355,
+        "bass": 0.3982270588235295,
+        "bins": 178,
+        "act": 0,
+        "title": "Genesis"
+      },
+      "orbit": {
+        "act": 2,
+        "title": "Orbit",
+        "audioAct": 2,
+        "caption": "“Every orbit bends the shape of time.”",
+        "captionVisible": true
+      },
+      "requests": [
+        "/index.html",
+        "/css/style.css",
+        "/js/main.js",
+        "/js/math.js",
+        "/js/gl.js",
+        "/js/geometry.js",
+        "/js/shaders.js",
+        "/js/acts.js",
+        "/js/audio.js",
+        "/favicon.svg",
+        "/favicon.svg"
+      ],
+      "console_errors": [],
+      "pageerrors": [],
+      "failed": []
+    },
+    "local_repo_requests_same_origin_only": [
+      "/css/style.css",
+      "/favicon.svg",
+      "/index.html",
+      "/js/acts.js",
+      "/js/audio.js",
+      "/js/geometry.js",
+      "/js/gl.js",
+      "/js/main.js",
+      "/js/math.js",
+      "/js/shaders.js"
+    ],
+    "local_repo_no_console_or_page_errors": {
+      "console_errors": [],
+      "pageerrors": [],
+      "failed": []
+    }
+  },
+  "raw": {
+    "mobile_boot_s": 4.83,
+    "mobile_intro_metrics": {
+      "#enterBtn": {
+        "x": 20,
+        "y": 457.1,
+        "r": 370,
+        "b": 521.1,
+        "w": 350,
+        "h": 64,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(10, 8, 3)"
+      },
+      "#skipBtn": {
+        "x": 20,
+        "y": 530.1,
+        "r": 370,
+        "b": 574.1,
+        "w": 350,
+        "h": 44,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      ".intro-title": {
+        "x": 20,
+        "y": 236.6,
+        "r": 363.2,
+        "b": 297.9,
+        "w": 343.2,
+        "h": 61.3,
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "font": "32px",
+        "color": "rgb(245, 240, 230)"
+      },
+      ".intro-sub": {
+        "x": 24,
+        "y": 312.9,
+        "r": 370,
+        "b": 326.4,
+        "w": 346,
+        "h": 13.5,
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "font": "9px",
+        "color": "rgb(255, 209, 119)"
+      },
+      ".intro-desc": {
+        "x": 24,
+        "y": 342.4,
+        "r": 370,
+        "b": 434.1,
+        "w": 346,
+        "h": 91.6,
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "font": "14.5px",
+        "color": "rgba(245, 240, 230, 0.84)"
+      },
+      ".intro-actions": {
+        "x": 20,
+        "y": 457.1,
+        "r": 370,
+        "b": 574.1,
+        "w": 350,
+        "h": 117,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      ".intro-note": {
+        "x": 24,
+        "y": 590.1,
+        "r": 370,
+        "b": 603.1,
+        "w": 346,
+        "h": 13,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "6.8px",
+        "color": "rgba(245, 240, 230, 0.43)"
+      },
+      ".intro-foot": {
+        "x": 20,
+        "y": 749.5,
+        "r": 370,
+        "b": 827,
+        "w": 350,
+        "h": 77.5,
+        "vis": "visible",
+        "disp": "grid",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      ".intro-top": {
+        "x": 20,
+        "y": 18,
+        "r": 370,
+        "b": 28.5,
+        "w": 350,
+        "h": 10.5,
+        "vis": "visible",
+        "disp": "flex",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      },
+      ".intro-sigil": {
+        "x": 20,
+        "y": 187.6,
+        "r": 370,
+        "b": 225.6,
+        "w": 350,
+        "h": 38,
+        "vis": "visible",
+        "disp": "block",
+        "op": "1",
+        "font": "16px",
+        "color": "rgb(245, 240, 230)"
+      }
+    },
+    "mobile_meta": {
+      "vw": 390,
+      "vh": 844,
+      "dpr": 2,
+      "scrollW": 390,
+      "scrollH": 844,
+      "innerW": 390,
+      "bodyScrollW": 390,
+      "touch": true,
+      "maxTouch": 1
+    },
+    "mobile_after_skip": {
+      "metrics": {
+        ".topbar": {
+          "x": 0,
+          "y": 0,
+          "r": 390,
+          "b": 59,
+          "w": 390,
+          "h": 59,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".brand": {
+          "x": 18,
+          "y": 19.5,
+          "r": 149,
+          "b": 42.5,
+          "w": 131,
+          "h": 23,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        "#soundBtn": {
+          "x": 223.2,
+          "y": 15,
+          "r": 301.9,
+          "b": 47,
+          "w": 78.7,
+          "h": 32,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "7.5px",
+          "color": "rgba(245, 240, 230, 0.82)"
+        },
+        "#aboutBtn": {
+          "x": 305.9,
+          "y": 15,
+          "r": 372,
+          "b": 47,
+          "w": 66.1,
+          "h": 32,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "7.5px",
+          "color": "rgba(245, 240, 230, 0.82)"
+        },
+        "#autoBtn": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "7.5px",
+          "color": "rgba(245, 240, 230, 0.82)"
+        },
+        "#fullscreenBtn": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "7.5px",
+          "color": "rgba(245, 240, 230, 0.55)"
+        },
+        ".hero": {
+          "x": 20,
+          "y": 86,
+          "r": 370,
+          "b": 245.6,
+          "w": 350,
+          "h": 159.6,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".hero-kicker": {
+          "x": 24,
+          "y": 86,
+          "r": 370,
+          "b": 98.8,
+          "w": 346,
+          "h": 12.8,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "8.5px",
+          "color": "rgb(255, 209, 119)"
+        },
+        ".hero-title": {
+          "x": 17.8,
+          "y": 110.8,
+          "r": 370,
+          "b": 173.1,
+          "w": 352.3,
+          "h": 62.4,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "64.35px",
+          "color": "rgba(0, 0, 0, 0)"
+        },
+        ".hero-quote": {
+          "x": 23,
+          "y": 188.1,
+          "r": 333,
+          "b": 222.1,
+          "w": 310,
+          "h": 34,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "14px",
+          "color": "rgba(245, 240, 230, 0.9)"
+        },
+        ".hero-meta": {
+          "x": 23,
+          "y": 235.1,
+          "r": 370,
+          "b": 245.6,
+          "w": 347,
+          "h": 10.5,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "7px",
+          "color": "rgba(245, 240, 230, 0.62)"
+        },
+        ".telemetry": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".core-marker": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "0.72",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".deck": {
+          "x": 0,
+          "y": 784,
+          "r": 390,
+          "b": 844,
+          "w": 390,
+          "h": 60,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".timeline": {
+          "x": 16,
+          "y": 784,
+          "r": 374,
+          "b": 830,
+          "w": 358,
+          "h": 46,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".chapter[data-act=\"0\"]": {
+          "x": 16,
+          "y": 784,
+          "r": 67.1,
+          "b": 830,
+          "w": 51.1,
+          "h": 46,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "0.74",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".chapter[data-act=\"4\"]": {
+          "x": 322.9,
+          "y": 784,
+          "r": 374,
+          "b": 830,
+          "w": 51.1,
+          "h": 46,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "0.64",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        "#caption": {
+          "x": 16,
+          "y": 690.2,
+          "r": 374,
+          "b": 782,
+          "w": 358,
+          "h": 91.8,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "0",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        }
+      },
+      "state": {
+        "act": 2,
+        "title": "Orbit",
+        "audioAct": 2,
+        "audioStarted": true,
+        "ctxState": "running",
+        "scrollW": 390,
+        "vw": 390,
+        "vh": 844,
+        "chapters": [
+          [
+            16,
+            67,
+            784,
+            830,
+            "46px"
+          ],
+          [
+            76,
+            127,
+            784,
+            830,
+            "46px"
+          ],
+          [
+            136,
+            254,
+            784,
+            830,
+            "46px"
+          ],
+          [
+            263,
+            314,
+            784,
+            830,
+            "46px"
+          ],
+          [
+            323,
+            374,
+            784,
+            830,
+            "46px"
+          ]
+        ],
+        "soundLabel": "Mute sound (M)"
+      }
+    },
+    "mobile_touch_drag": {
+      "before": {
+        "uYaw": 0,
+        "uPitch": 0
+      },
+      "after": {
+        "uYaw": -0.396,
+        "uPitch": 0.056,
+        "dragging": false,
+        "pointers": 0
+      }
+    },
+    "mobile_caption": {
+      "metrics": {
+        "#caption": {
+          "x": 16,
+          "y": 678.2,
+          "r": 374,
+          "b": 770,
+          "w": 358,
+          "h": 91.8,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".caption-text": {
+          "x": 41,
+          "y": 705.7,
+          "r": 359,
+          "b": 759,
+          "w": 318,
+          "h": 53.3,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "21px",
+          "color": "rgb(255, 253, 248)"
+        },
+        ".caption-label": {
+          "x": 41,
+          "y": 689.2,
+          "r": 359,
+          "b": 699.7,
+          "w": 318,
+          "h": 10.5,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "7px",
+          "color": "rgb(255, 231, 169)"
+        },
+        ".timeline": {
+          "x": 16,
+          "y": 784,
+          "r": 374,
+          "b": 830,
+          "w": 358,
+          "h": 46,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".chapter[data-act=\"0\"]": {
+          "x": 16,
+          "y": 784,
+          "r": 67.1,
+          "b": 830,
+          "w": 51.1,
+          "h": 46,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "0.74",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".chapter[data-act=\"4\"]": {
+          "x": 322.9,
+          "y": 784,
+          "r": 374,
+          "b": 830,
+          "w": 51.1,
+          "h": 46,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        }
+      },
+      "state": {
+        "act": 4,
+        "title": "Eternity",
+        "text": "“Made of nothing. Built to be remembered.”",
+        "label": "THE ORACLE // TRANSMISSION 05"
+      }
+    },
+    "mobile_manifesto": {
+      "panel": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "close": [
+        282.203125,
+        20,
+        374,
+        54.5
+      ],
+      "scroll": [
+        0,
+        1480,
+        844
+      ],
+      "panelScrollW": 390,
+      "panelClientW": 390,
+      "docScrollW": 390,
+      "stats": [
+        "14",
+        "9,320",
+        "150",
+        "0"
+      ],
+      "active": "aboutClose",
+      "titleFont": "42.9px"
+    },
+    "mobile_console": {
+      "errors": [],
+      "pageerrors": [],
+      "failed": [],
+      "requests": [
+        "/",
+        "/css/style.css",
+        "/favicon.svg",
+        "/js/acts.js",
+        "/js/audio.js",
+        "/js/geometry.js",
+        "/js/gl.js",
+        "/js/main.js",
+        "/js/math.js",
+        "/js/shaders.js"
+      ],
+      "total_requests": 11,
+      "types": {
+        "document": 1,
+        "other": 2,
+        "script": 7,
+        "stylesheet": 1
+      }
+    },
+    "landscape_intro": {
+      "metrics": {
+        "#enterBtn": {
+          "x": 37.4,
+          "y": 219.7,
+          "r": 250.2,
+          "b": 274.7,
+          "w": 212.8,
+          "h": 55,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(10, 8, 3)"
+        },
+        "#skipBtn": {
+          "x": 259.2,
+          "y": 219.7,
+          "r": 399.4,
+          "b": 274.7,
+          "w": 140.2,
+          "h": 55,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".intro-title": {
+          "x": 35.4,
+          "y": 135,
+          "r": 285.4,
+          "b": 179.7,
+          "w": 250,
+          "h": 44.7,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "32px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".intro-sub": {
+          "x": 39.4,
+          "y": 190.7,
+          "r": 508.1,
+          "b": 202.7,
+          "w": 468.6,
+          "h": 12,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "8px",
+          "color": "rgb(255, 209, 119)"
+        },
+        ".intro-desc": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "14.5px",
+          "color": "rgba(245, 240, 230, 0.78)"
+        },
+        ".intro-note": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "8px",
+          "color": "rgba(245, 240, 230, 0.43)"
+        },
+        ".intro-foot": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".intro-top": {
+          "x": 35.4,
+          "y": 13,
+          "r": 808.6,
+          "b": 25.8,
+          "w": 773.1,
+          "h": 12.8,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".intro-sigil": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".intro-credit": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "7.5px",
+          "color": "rgba(245, 240, 230, 0.38)"
+        }
+      },
+      "meta": {
+        "vw": 844,
+        "vh": 390,
+        "scrollW": 844,
+        "scrollH": 390
+      }
+    },
+    "landscape_after_enter": {
+      "metrics": {
+        ".topbar": {
+          "x": 0,
+          "y": 0,
+          "r": 844,
+          "b": 57,
+          "w": 844,
+          "h": 57,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".brand": {
+          "x": 35.4,
+          "y": 17.5,
+          "r": 179.4,
+          "b": 42.5,
+          "w": 144,
+          "h": 25,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        "#soundBtn": {
+          "x": 628.9,
+          "y": 13,
+          "r": 724,
+          "b": 47,
+          "w": 95.1,
+          "h": 34,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "8.5px",
+          "color": "rgba(245, 240, 230, 0.82)"
+        },
+        "#autoBtn": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "8.5px",
+          "color": "rgba(245, 240, 230, 0.82)"
+        },
+        "#aboutBtn": {
+          "x": 729,
+          "y": 13,
+          "r": 808.6,
+          "b": 47,
+          "w": 79.5,
+          "h": 34,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "8.5px",
+          "color": "rgba(245, 240, 230, 0.82)"
+        },
+        "#fullscreenBtn": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "8.5px",
+          "color": "rgba(245, 240, 230, 0.55)"
+        },
+        ".hero": {
+          "x": 35.4,
+          "y": 158.3,
+          "r": 423.7,
+          "b": 226.6,
+          "w": 388.2,
+          "h": 68.3,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".hero-kicker": {
+          "x": 39.4,
+          "y": 158.3,
+          "r": 423.7,
+          "b": 171,
+          "w": 384.2,
+          "h": 12.8,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "8.5px",
+          "color": "rgb(155, 220, 255)"
+        },
+        ".hero-title": {
+          "x": 33.8,
+          "y": 181,
+          "r": 423.7,
+          "b": 226.6,
+          "w": 389.9,
+          "h": 45.6,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "48px",
+          "color": "rgba(0, 0, 0, 0)"
+        },
+        ".hero-quote": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "13px",
+          "color": "rgba(245, 240, 230, 0.9)"
+        },
+        ".hero-meta": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "7.5px",
+          "color": "rgba(245, 240, 230, 0.62)"
+        },
+        ".telemetry": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".core-marker": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "0.72",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".deck": {
+          "x": 0,
+          "y": 350.5,
+          "r": 844,
+          "b": 390,
+          "w": 844,
+          "h": 39.5,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".deck-top": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "8px",
+          "color": "rgba(245, 240, 230, 0.46)"
+        },
+        ".timeline": {
+          "x": 35.4,
+          "y": 350.5,
+          "r": 808.6,
+          "b": 379,
+          "w": 773.1,
+          "h": 28.5,
+          "vis": "visible",
+          "disp": "grid",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".hint-right": {
+          "x": 0,
+          "y": 0,
+          "r": 0,
+          "b": 0,
+          "w": 0,
+          "h": 0,
+          "vis": "visible",
+          "disp": "none",
+          "op": "1",
+          "font": "8px",
+          "color": "rgba(245, 240, 230, 0.46)"
+        },
+        "#caption": {
+          "x": 273.5,
+          "y": 283,
+          "r": 570.5,
+          "b": 338,
+          "w": 297,
+          "h": 55,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "0",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        }
+      },
+      "state": {
+        "act": 0,
+        "title": "Genesis",
+        "audioAct": 0,
+        "scrollW": 844,
+        "vw": 844,
+        "vh": 390,
+        "ctx": "running",
+        "chapters": [
+          [
+            35,
+            351,
+            182,
+            379
+          ],
+          [
+            192,
+            351,
+            339,
+            379
+          ],
+          [
+            349,
+            351,
+            495,
+            379
+          ],
+          [
+            505,
+            351,
+            652,
+            379
+          ],
+          [
+            662,
+            351,
+            809,
+            379
+          ]
+        ]
+      }
+    },
+    "landscape_caption": {
+      "metrics": {
+        "#caption": {
+          "x": 253,
+          "y": 269,
+          "r": 591,
+          "b": 324,
+          "w": 338,
+          "h": 55,
+          "vis": "visible",
+          "disp": "flex",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".caption-text": {
+          "x": 282,
+          "y": 296,
+          "r": 573,
+          "b": 316,
+          "w": 291,
+          "h": 20,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(255, 253, 248)"
+        },
+        ".timeline": {
+          "x": 35.4,
+          "y": 350.5,
+          "r": 808.6,
+          "b": 379,
+          "w": 773.1,
+          "h": 28.5,
+          "vis": "visible",
+          "disp": "grid",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".deck": {
+          "x": 0,
+          "y": 350.5,
+          "r": 844,
+          "b": 390,
+          "w": 844,
+          "h": 39.5,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "16px",
+          "color": "rgb(245, 240, 230)"
+        },
+        ".hero-title": {
+          "x": 33.8,
+          "y": 181,
+          "r": 423.7,
+          "b": 226.6,
+          "w": 389.9,
+          "h": 45.6,
+          "vis": "visible",
+          "disp": "block",
+          "op": "1",
+          "font": "48px",
+          "color": "rgba(0, 0, 0, 0)"
+        }
+      },
+      "state": {
+        "act": 0,
+        "text": "“Before the first light, there was the engine.”",
+        "label": "THE ORACLE // TRANSMISSION 01"
+      }
+    },
+    "fallback_no_webgl": {
+      "state": {
+        "body": "is-fallback is-ready",
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "heading": "THE ENGINE NEEDS WEBGL2",
+        "text": "Your browser or device refused a WebGL2 context, so the live 3D engine cannot start. Open this page in a current desktop or mobile browser with hardware acceleration enabled.",
+        "detail": "WebGL2 is not available on this device.",
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "scrollW": 1280,
+        "introDisp": "none",
+        "bootDisp": "none",
+        "uiDisp": "none",
+        "hasGl": false,
+        "htmlClass": ""
+      },
+      "console": [],
+      "pageerrors": []
+    },
+    "fallback_shader_failure": {
+      "state": {
+        "body": "is-fallback is-ready",
+        "display": "flex",
+        "detail": "[shader background.vs] simulated shader compile failure",
+        "introDisp": "none",
+        "bootVis": "hidden",
+        "toast": ""
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "[ÆTHERION] GL init failed: Error: [shader background.vs] simulated shader compile failure\n    at compileShader (https://aetherion.sohail-remote.top/js/gl.js:34:11)\n    at new Program (https://aetherion.sohail-remote.top/js/gl.js:43:16)\n    at P (https://aetherion.sohail-remote.top/js/main.js:277:34)\n    at AetherionApp.initGL (https://aetherion.sohail-remote.top/js/main.js:279:11)\n    at new AetherionApp (https://aetherion.sohail-remote.top/js/main.js:162:12)\n    at https://aetherion.sohail-remote.top/js/main.js:1488:13"
+        }
+      ],
+      "pageerrors": []
+    },
+    "context_loss": {
+      "event": {
+        "dispatch": false,
+        "defaultPrevented": true,
+        "contextLost": true,
+        "toast": "GRAPHICS CONTEXT LOST — RESTORING",
+        "toastVisible": true
+      },
+      "frame_delta_after_loss": 0,
+      "console": [],
+      "pageerrors": []
+    },
+    "local_smoke": {
+      "local_url": "http://127.0.0.1:45565/index.html?quality=low&adaptive=0",
+      "ready_s": 2.88,
+      "audio": {
+        "state": "running",
+        "level": 0.0018264197157987355,
+        "bass": 0.3982270588235295,
+        "bins": 178,
+        "act": 0,
+        "title": "Genesis"
+      },
+      "orbit": {
+        "act": 2,
+        "title": "Orbit",
+        "audioAct": 2,
+        "caption": "“Every orbit bends the shape of time.”",
+        "captionVisible": true
+      },
+      "requests": [
+        "/index.html",
+        "/css/style.css",
+        "/js/main.js",
+        "/js/math.js",
+        "/js/gl.js",
+        "/js/geometry.js",
+        "/js/shaders.js",
+        "/js/acts.js",
+        "/js/audio.js",
+        "/favicon.svg",
+        "/favicon.svg"
+      ],
+      "console_errors": [],
+      "pageerrors": [],
+      "failed": []
+    }
+  },
+  "summary": {
+    "passed": 27,
+    "total": 31,
+    "failed": [
+      "mobile_intro_legibility_fonts",
+      "mobile_topbar_controls_44px_touch_font",
+      "fallback_shown_when_webgl2_unavailable",
+      "local_repo_boots_enters_audio_and_acts"
+    ]
+  },
+  "finished_at": "2026-12-17 06:09:04"
+}

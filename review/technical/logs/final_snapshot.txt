@@ -1,0 +1,49 @@
+SNAPSHOT_AT=2026-12-17T06:21:55,882435723+08:00
+GIT_HEAD=113ea80de124e8f51614d2a54d400d2dc6724905
+GIT_BRANCH=feat/aetherion-engine
+GIT_STATUS:
+ M README.md
+ M css/style.css
+ M index.html
+ M js/audio.js
+ M js/main.js
+ M js/shaders.js
+ M verify/audio-offline.html
+ M verify/functional-check.py
+?? LICENSE
+?? docs/
+?? og-cover.jpg
+?? review/
+?? verify/capture-docs.py
+?? verify/live-check.py
+?? verify/live-report.json
+
+== sha256 repo vs /var/www vs live (tail -c +64 of sha256sum: hash path) ==
+index.html repo=d16cd125c16c38f880160d2adae2a50b59644e1af24ddad9522f3122dad27c35 www=d16cd125c16c38f880160d2adae2a50b59644e1af24ddad9522f3122dad27c35 live=d16cd125c16c38f880160d2adae2a50b59644e1af24ddad9522f3122dad27c35 MATCH
+css/style.css repo=f89bc35f44da9080034adf3e2f34fa2feed1a86f96d8631911d6d19cd43106b8 www=2c1c97cf36644cdcbb0b8998bc26b136015225a97d0df4493510d3e2c808c082 live=2c1c97cf36644cdcbb0b8998bc26b136015225a97d0df4493510d3e2c808c082 DIFF/DIFF_LIVE
+favicon.svg repo=ab9bad4ac82a7bb803b9fda90e36f86c6cc91dfcab588fc189d01b1f0fa4fe92 www=ab9bad4ac82a7bb803b9fda90e36f86c6cc91dfcab588fc189d01b1f0fa4fe92 live=ab9bad4ac82a7bb803b9fda90e36f86c6cc91dfcab588fc189d01b1f0fa4fe92 MATCH
+og-cover.jpg repo=e09070e722791a165959000481181cf2b6d719f7085ae66779dbb0271e11982f www=e09070e722791a165959000481181cf2b6d719f7085ae66779dbb0271e11982f live=e09070e722791a165959000481181cf2b6d719f7085ae66779dbb0271e11982f MATCH
+js/acts.js repo=e60cec6ddebc3426662d8c4811320b4b8bc9cb8a14f3d95aae7fe6545dab8445 www=e60cec6ddebc3426662d8c4811320b4b8bc9cb8a14f3d95aae7fe6545dab8445 live=e60cec6ddebc3426662d8c4811320b4b8bc9cb8a14f3d95aae7fe6545dab8445 MATCH
+js/audio.js repo=2bd59c3f39ffe60d1a39e5457482c49ecd4ec8db2abbe8f92d8e72f0eec16a69 www=2bd59c3f39ffe60d1a39e5457482c49ecd4ec8db2abbe8f92d8e72f0eec16a69 live=2bd59c3f39ffe60d1a39e5457482c49ecd4ec8db2abbe8f92d8e72f0eec16a69 MATCH
+js/geometry.js repo=065ca1eeb389db401fb069b2155f039af9023dbf9b962c763b19e4a73d764e5c www=065ca1eeb389db401fb069b2155f039af9023dbf9b962c763b19e4a73d764e5c live=065ca1eeb389db401fb069b2155f039af9023dbf9b962c763b19e4a73d764e5c MATCH
+js/gl.js repo=26af200a0ca68b0f2aed1a4bb877f4206241a6e86b6bb6e8816889e4edc53855 www=26af200a0ca68b0f2aed1a4bb877f4206241a6e86b6bb6e8816889e4edc53855 live=26af200a0ca68b0f2aed1a4bb877f4206241a6e86b6bb6e8816889e4edc53855 MATCH
+js/main.js repo=467f9ff1f1b6062b884b6f7a02dc78e099d57eaceb551235639f02185b59f3c6 www=467f9ff1f1b6062b884b6f7a02dc78e099d57eaceb551235639f02185b59f3c6 live=467f9ff1f1b6062b884b6f7a02dc78e099d57eaceb551235639f02185b59f3c6 MATCH
+js/math.js repo=3daa37bcccf0cb7e720b828e6b2cf7d1842212e5c09ad47223e50dc56301344a www=3daa37bcccf0cb7e720b828e6b2cf7d1842212e5c09ad47223e50dc56301344a live=3daa37bcccf0cb7e720b828e6b2cf7d1842212e5c09ad47223e50dc56301344a MATCH
+js/shaders.js repo=1e34f0f57a527d29891eef837a8a0cae6f14a3df4a7dececfeca1fceda15f2ad www=1e34f0f57a527d29891eef837a8a0cae6f14a3df4a7dececfeca1fceda15f2ad live=1e34f0f57a527d29891eef837a8a0cae6f14a3df4a7dececfeca1fceda15f2ad MATCH
+
+== live headers (root, compressed) ==
+HTTP/2 200 
+alt-svc: h3=":443"; ma=2592000
+cache-control: public, max-age=300
+content-encoding: zstd
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+content-type: text/html; charset=utf-8
+etag: "dnmhr29b3tt8-cxc-zstd"
+last-modified: Wed, 16 Dec 2026 21:56:32 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000
+vary: Accept-Encoding
+x-content-type-options: nosniff
+date: Wed, 16 Dec 2026 22:21:57 GMT
+

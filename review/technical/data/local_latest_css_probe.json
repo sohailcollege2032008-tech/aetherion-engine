@@ -1,0 +1,255 @@
+{
+  "desktop": {
+    "intro": {
+      "vw": 1280,
+      "vh": 720,
+      "scrollW": 1280,
+      "enter": [
+        56,
+        451,
+        313,
+        519
+      ],
+      "skip": [
+        327,
+        451,
+        501,
+        519
+      ],
+      "title": [
+        54,
+        194,
+        553,
+        284
+      ],
+      "foot": [
+        54,
+        647,
+        1226,
+        698
+      ],
+      "quoteFont": "15.36px"
+    },
+    "audio": {
+      "level": 0.1413069208902808,
+      "bass": 0.6552015126742587,
+      "bins": 190,
+      "ctx": "running"
+    },
+    "console_errors": []
+  },
+  "mobile": {
+    "intro": {
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "enter": {
+        "rect": [
+          20,
+          458,
+          370,
+          523
+        ],
+        "font": "16px",
+        "disp": "flex"
+      },
+      "skip": {
+        "rect": [
+          20,
+          532,
+          370,
+          576
+        ],
+        "font": "16px",
+        "disp": "flex"
+      },
+      "title": {
+        "rect": [
+          20,
+          236,
+          363,
+          298
+        ],
+        "font": "32px",
+        "disp": "block"
+      },
+      "desc": {
+        "rect": [
+          24,
+          342,
+          370,
+          434
+        ],
+        "font": "14.5px",
+        "disp": "block"
+      },
+      "note": {
+        "rect": [
+          24,
+          593,
+          370,
+          606
+        ],
+        "font": "6.8px",
+        "disp": "flex"
+      },
+      "foot": {
+        "rect": [
+          20,
+          755,
+          370,
+          832
+        ],
+        "font": "16px",
+        "disp": "grid"
+      },
+      "specSpan": {
+        "rect": [
+          20,
+          768,
+          187,
+          777
+        ],
+        "font": "6.5px",
+        "disp": "block"
+      },
+      "specB": {
+        "rect": [
+          20,
+          782,
+          187,
+          794
+        ],
+        "font": "8px",
+        "disp": "block"
+      },
+      "eyebrow": {
+        "rect": [
+          20,
+          18,
+          199,
+          29
+        ],
+        "font": "7px",
+        "disp": "flex"
+      }
+    },
+    "hud": {
+      "scrollW": 390,
+      "sound": {
+        "rect": [
+          223,
+          15,
+          302,
+          47
+        ],
+        "font": "7.5px",
+        "disp": "flex"
+      },
+      "about": {
+        "rect": [
+          306,
+          15,
+          372,
+          47
+        ],
+        "font": "7.5px",
+        "disp": "flex"
+      },
+      "auto": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "font": "7.5px",
+        "disp": "none"
+      },
+      "title": {
+        "rect": [
+          18,
+          111,
+          370,
+          173
+        ],
+        "font": "64.35px",
+        "disp": "block"
+      },
+      "quote": {
+        "rect": [
+          23,
+          188,
+          333,
+          222
+        ],
+        "font": "14px",
+        "disp": "block"
+      },
+      "meta": {
+        "rect": [
+          23,
+          235,
+          278,
+          262
+        ],
+        "font": "7px",
+        "disp": "inline-flex"
+      },
+      "timeline": {
+        "rect": [
+          16,
+          784,
+          374,
+          830
+        ],
+        "font": "16px",
+        "disp": "flex"
+      }
+    }
+  },
+  "landscape": {
+    "intro": {
+      "vw": 844,
+      "vh": 390,
+      "scrollW": 844,
+      "enter": {
+        "rect": [
+          37,
+          220,
+          250,
+          276
+        ],
+        "disp": "flex"
+      },
+      "skip": {
+        "rect": [
+          259,
+          220,
+          399,
+          276
+        ],
+        "disp": "flex"
+      },
+      "title": {
+        "rect": [
+          35,
+          135,
+          285,
+          180
+        ],
+        "disp": "block"
+      },
+      "sub": {
+        "rect": [
+          39,
+          191,
+          508,
+          203
+        ],
+        "disp": "block"
+      }
+    }
+  }
+}

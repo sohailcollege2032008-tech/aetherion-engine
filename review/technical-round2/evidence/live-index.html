@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03050a">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="ÆTHERION — The Impossible Engine. An original real-time 3D instrument of light, gravity and generative sound, forged from pure WebGL2, Web Audio and mathematics. No libraries, no textures, no models, no samples.">
+  <meta property="og:title" content="ÆTHERION — The Impossible Engine">
+  <meta property="og:description" content="A living instrument of light, gravity and sound. Pure WebGL2 + Web Audio. No libraries. No assets. No samples.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aetherion.sohail-remote.top/">
+  <meta property="og:image" content="https://aetherion.sohail-remote.top/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ÆTHERION — The Impossible Engine: a luminous plasma core ringed by engraved dark-metal armillary rings above a cosmic sea.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ÆTHERION — The Impossible Engine">
+  <meta name="twitter:description" content="A living instrument of light, gravity and sound. Pure WebGL2 + Web Audio. No libraries. No assets. No samples.">
+  <meta name="twitter:image" content="https://aetherion.sohail-remote.top/og-cover.jpg">
+  <title>ÆTHERION — The Impossible Engine</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-intro">
+
+<!-- ══════════════ VECTOR IDENTITY SPRITE (hand-drawn paths, zero fonts) ══════════════ -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="i-sigil" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="11.5" fill="currentColor"/>
+      <circle cx="40" cy="40" r="14.2" fill="none" stroke="currentColor" stroke-opacity=".30" stroke-width=".9"/>
+      <ellipse cx="40" cy="40" rx="35" ry="12.2" fill="none" stroke="currentColor" stroke-width="1.25" transform="rotate(-27 40 40)"/>
+      <ellipse cx="40" cy="40" rx="35" ry="12.2" fill="none" stroke="currentColor" stroke-width="1.25" transform="rotate(33 40 40)"/>
+      <ellipse cx="40" cy="40" rx="35" ry="12.2" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width=".8" transform="rotate(90 40 40)"/>
+      <path d="M40 1.5v6M40 72.5v6M1.5 40h6M72.5 40h6" stroke="currentColor" stroke-width="1" opacity=".75"/>
+      <circle cx="72.8" cy="23.5" r="2.2" fill="currentColor"/>
+      <circle cx="9.5" cy="55.5" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-wordmark" viewBox="0 0 358 64">
+      <g fill="none" stroke="currentColor" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Æ -->
+        <path d="M4 52L24 12V52M24 12H52M24 32H46M24 52H52M12 37H24"/>
+        <!-- T -->
+        <path d="M66 13H94M80 13V52"/>
+        <!-- H -->
+        <path d="M110 13V52M138 13V52M110 32.5H138"/>
+        <!-- E -->
+        <path d="M156 13V52M156 13H182M156 32.5H176M156 52H182"/>
+        <!-- R -->
+        <path d="M198 52V13H217C229 13 232 19 231 25C230 32 221 35 209 35H198M215 35L233 52"/>
+        <!-- I -->
+        <path d="M250 13V52"/>
+        <!-- O -->
+        <ellipse cx="286" cy="32.5" rx="21" ry="20.5"/>
+        <!-- N -->
+        <path d="M322 52V13L350 52V13"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ══════════════ THE ENGINE ══════════════ -->
+<canvas id="gl" role="img" aria-label="ÆTHERION: a luminous cosmic engine — a plasma core encircled by five engraved armillary rings, obsidian shards and a spinning accretion disk above a dark reflecting sea."></canvas>
+<div class="edge-shade" aria-hidden="true"></div>
+
+<!-- ══════════════ HUD ══════════════ -->
+<main id="ui" aria-label="Engine interface">
+  <header id="topbar" class="topbar">
+    <a class="brand" id="brandLink" href="#" aria-label="ÆTHERION — restart engine">
+      <svg class="brand-sigil" aria-hidden="true"><use href="#i-sigil"/></svg>
+      <svg class="brand-word" viewBox="0 0 358 64" aria-hidden="true"><use href="#i-wordmark"/></svg>
+      <span class="brand-sub">THE IMPOSSIBLE ENGINE</span>
+    </a>
+
+    <div class="top-status" aria-hidden="true">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">ENGINE ACTIVE // LIVE SYNTHESIS</span>
+    </div>
+
+    <nav class="controls" aria-label="Engine controls">
+      <button id="soundBtn" class="ctl" type="button" aria-pressed="true" aria-label="Mute sound (M)">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-state">SOUND ON</span>
+        <kbd>M</kbd>
+      </button>
+      <button id="autoBtn" class="ctl" type="button" aria-pressed="true" aria-label="Toggle cinematic auto tour (A)">
+        <span class="auto-state">AUTO ON</span>
+        <kbd>A</kbd>
+      </button>
+      <button id="aboutBtn" class="ctl" type="button" aria-label="Open manifesto and controls (I)">
+        <span>MANIFESTO</span>
+        <kbd>I</kbd>
+      </button>
+      <button id="fullscreenBtn" class="ctl" type="button" aria-pressed="false" aria-label="Toggle fullscreen (F)">
+        <span class="fs-state">FULLSCREEN</span>
+        <kbd>F</kbd>
+      </button>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero swap" aria-live="polite">
+    <p class="hero-kicker"><span class="kicker-line" aria-hidden="true"></span><span id="heroKicker">ACT III — ORBIT</span></p>
+    <h1 id="heroTitle" class="hero-title">Orbit</h1>
+    <p id="heroQuote" class="hero-quote">Every orbit bends the shape of time.</p>
+    <div class="hero-meta">
+      <span id="heroTag">ARMILLARY ONLINE / FULL RESONANCE</span>
+      <span class="hero-sep" aria-hidden="true"></span>
+      <span id="heroActIndex">III / V</span>
+    </div>
+  </section>
+
+  <aside class="telemetry" aria-label="Engine telemetry">
+    <div class="panel-head">
+      <span>ENGINE TELEMETRY</span>
+      <span class="panel-code"><i></i> Æ–01 / LIVE</span>
+    </div>
+    <div class="temp-block">
+      <span class="micro">CORE TEMPERATURE</span>
+      <div class="temp-read">
+        <span id="tempValue">7,842</span><span class="temp-unit">K</span>
+      </div>
+    </div>
+    <div class="gauges">
+      <div class="gauge">
+        <div class="gauge-head"><span>ORBIT VELOCITY</span><b id="orbitValue">0.612 c</b></div>
+        <div class="gauge-track"><i id="orbitFill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-head"><span>HARMONIC FLUX</span><b id="fluxValue">64%</b></div>
+        <div class="gauge-track"><i id="fluxFill"></i></div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-head"><span>ENTROPY</span><b id="entropyValue">0.28</b></div>
+        <div class="gauge-track"><i id="entropyFill"></i></div>
+      </div>
+    </div>
+    <div class="viz-wrap">
+      <div class="viz-head"><span class="micro">HARMONIC SPECTRUM</span><span class="micro dim">LIVE ANALYSER</span></div>
+      <canvas id="viz" width="480" height="80" aria-hidden="true"></canvas>
+    </div>
+    <div class="panel-foot">
+      <span id="coordsValue">AZ 000.0° · EL +0.0°</span>
+      <span id="phaseValue">T+00.00s</span>
+    </div>
+  </aside>
+
+  <div id="coreMarker" class="core-marker" aria-hidden="true">
+    <svg viewBox="0 0 400 400" class="marker-svg">
+      <circle cx="200" cy="200" r="196" class="m-thin"/>
+      <circle cx="200" cy="200" r="168" class="m-dash"/>
+      <g class="m-spin-a">
+        <circle cx="200" cy="200" r="186" class="m-arc"/>
+        <circle cx="200" cy="200" r="186" class="m-arc arc-b"/>
+      </g>
+      <g class="m-spin-b">
+        <path d="M200 18V40M200 360V382M18 200H40M360 200H382" class="m-tick"/>
+        <path d="M200 4V14M200 386V396M4 200H14M386 200H396" class="m-fine"/>
+      </g>
+      <g class="m-spin-c">
+        <path d="M200 35A165 165 0 0 1 365 200" class="m-bracket"/>
+        <path d="M200 365A165 165 0 0 1 35 200" class="m-bracket"/>
+      </g>
+      <circle cx="200" cy="200" r="126" class="m-fine"/>
+      <path d="M200 158V242M158 200H242" class="m-cross"/>
+    </svg>
+    <div class="marker-label">
+      <span id="markerTag">CORE // Æ-03</span>
+      <span id="markerDist">8.55 AU</span>
+    </div>
+  </div>
+
+  <div id="caption" class="caption" role="status" aria-live="polite">
+    <span class="caption-rule" aria-hidden="true"></span>
+    <div class="caption-body">
+      <span id="captionLabel" class="caption-label">THE ORACLE // TRANSMISSION 03</span>
+      <p id="captionText" class="caption-text">“Every orbit bends the shape of time.”</p>
+    </div>
+  </div>
+
+  <footer class="deck">
+    <div class="deck-top">
+      <span class="hint">DRAG TO ORBIT <i>·</i> SCROLL TO ZOOM <i>·</i> CLICK TO SURGE</span>
+      <span class="deck-title">FIVE ACTS <i>/</i> ONE LIVING ENGINE</span>
+      <span class="hint hint-right">SPACE <i>SURGE</i> · H <i>HIDE UI</i></span>
+    </div>
+    <div id="timeline" class="timeline" role="group" aria-label="Acts of the engine"></div>
+  </footer>
+</main>
+
+<button id="uiReveal" class="ui-reveal" type="button" aria-label="Show interface">H · SHOW INTERFACE</button>
+
+<!-- ══════════════ INTRO / TITLE CARD ══════════════ -->
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro-shade" aria-hidden="true"></div>
+  <div class="intro-frame">
+    <div class="intro-top">
+      <span class="eyebrow"><i></i> VOL. 01 — A REAL-TIME ARTIFACT</span>
+      <span class="eyebrow eyebrow-right">NO LIBRARIES · NO ASSETS · NO SAMPLES</span>
+    </div>
+
+    <div class="intro-center">
+      <div class="intro-sigil"><svg aria-hidden="true"><use href="#i-sigil"/></svg></div>
+      <h1 id="introTitle" class="intro-title" aria-label="ÆTHERION">
+        <svg viewBox="0 0 358 64" aria-hidden="true"><use href="#i-wordmark"/></svg>
+      </h1>
+      <p class="intro-sub">THE IMPOSSIBLE ENGINE</p>
+      <p class="intro-desc">A living instrument of light, gravity and sound — forged from pure mathematics and running live in your browser. Nothing was downloaded. Everything was imagined.</p>
+      <div class="intro-actions">
+        <button id="enterBtn" class="btn-primary" type="button">
+          <span class="btn-copy">
+            <span class="btn-kicker">BEGIN THE RITUAL</span>
+            <span class="btn-main">Enter the Engine</span>
+          </span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </button>
+        <button id="skipBtn" class="btn-ghost" type="button">
+          <span class="btn-kicker">SKIP PROLOGUE</span>
+          <span class="btn-ghost-main">Enter at Act III — Orbit</span>
+        </button>
+      </div>
+      <p class="intro-note">
+        <span class="hp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1v-4ZM20 14h-3v5h2a1 1 0 0 0 1-1v-4Z"/></svg></span>
+        HEADPHONES RECOMMENDED · SOUND + ORACLE VOICE SYNTHESISED LIVE
+      </p>
+    </div>
+
+    <div class="intro-foot">
+      <div class="spec"><span>RENDERER</span><b>RAW WEBGL2</b></div>
+      <div class="spec"><span>GEOMETRY</span><b>100% PROCEDURAL</b></div>
+      <div class="spec"><span>AUDIO + VOICE</span><b>GENERATIVE / FORMANT</b></div>
+      <div class="spec"><span>EXTERNAL FILES</span><b>0 BYTES</b></div>
+      <div class="intro-credit">AN ORIGINAL WORK · MMXXVI</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MANIFESTO ══════════════ -->
+<div id="about" class="about" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div id="aboutBackdrop" class="about-backdrop"></div>
+  <div class="about-panel">
+    <div class="about-top">
+      <span class="eyebrow"><i></i> THE MANIFESTO</span>
+      <button id="aboutClose" class="about-close" type="button" aria-label="Close manifesto">CLOSE <kbd>ESC</kbd></button>
+    </div>
+    <h2 id="aboutTitle" class="about-title"><span class="line">Nothing here was</span><br><em>downloaded.</em></h2>
+    <p class="about-lead">ÆTHERION is a single real-time instrument — five acts of light, gravity and sound — written by hand in plain HTML, CSS and JavaScript. No engine, no images, no models, no samples, no fonts, no network calls.</p>
+
+    <div class="about-grid">
+      <div class="about-block">
+        <span class="about-num">01</span>
+        <h3>THE RENDERER</h3>
+        <p>Hand-written WebGL2. A procedural cosmic sea and nebula, a plasma core built from domain-warped noise and thin-film iridescence, engraved armillary rings, 150 instanced obsidian shards, a twin accretion braid of 6,800 particles and 300 light streaks, three-tier bloom, anamorphic flare, chromatic aberration and ACES filmic grading.</p>
+      </div>
+      <div class="about-block">
+        <span class="about-num">02</span>
+        <h3>THE SCORE &amp; THE ORACLE</h3>
+        <p>Every sound is computed live with the Web Audio API: detuned chord pads, sub-bass, synthesised drums, arpeggios, procedural convolution reverb and five distinct movements that respond to the act. The Oracle is our own formant vocal synthesiser — glottal pulse, resonant filters and shaped noise — a deep, otherworldly vocalise carrying five original transmissions; the exact words appear in the synced captions. No recorded samples, no speech engine, no TTS.</p>
+      </div>
+      <div class="about-block">
+        <span class="about-num">03</span>
+        <h3>THE CONTROLS</h3>
+        <ul class="key-list">
+          <li><kbd>DRAG</kbd><span>Orbit the camera</span></li>
+          <li><kbd>SCROLL</kbd><span>Move closer / further</span></li>
+          <li><kbd>CLICK</kbd><span>Release a gravity surge</span></li>
+          <li><kbd>1–5</kbd><span>Jump between acts</span></li>
+          <li><kbd>← →</kbd><span>Previous / next act</span></li>
+          <li><kbd>SPACE</kbd><span>Surge</span></li>
+          <li><kbd>A</kbd><span>Cinematic tour on / off</span></li>
+          <li><kbd>M</kbd><span>Sound on / off</span></li>
+          <li><kbd>H</kbd><span>Hide / show interface</span></li>
+          <li><kbd>R</kbd><span>Reset view</span></li>
+          <li><kbd>F</kbd><span>Fullscreen</span></li>
+        </ul>
+        <div class="about-auto-row">
+          <span class="micro">CINEMATIC TOUR</span>
+          <button id="aboutAutoBtn" class="about-auto-btn" type="button" aria-pressed="true">AUTO TOUR · ON</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-stats">
+      <div><b>14</b><span>HAND-WRITTEN GL PROGRAMS</span></div>
+      <div><b>9,320</b><span>LIVE POINTS OF LIGHT</span></div>
+      <div><b>150</b><span>INSTANCED OBSIDIAN SHARDS</span></div>
+      <div><b>0</b><span>EXTERNAL REQUESTS</span></div>
+    </div>
+    <p class="about-foot">The rings, sphere, shards, ticks, sea, nebula, glyphs, drums, pads, reverb impulse and the Oracle vocalise are generated at runtime from the code in this folder. The vocalise is a stylised synthetic voice, not a speech engine; the transmissions are written out in the captions. No Three.js. No libraries. No images. No textures. No 3D models. No audio samples. No web fonts. No network calls.</p>
+  </div>
+</div>
+
+<!-- ══════════════ BOOT / MISC ══════════════ -->
+<div id="boot" class="boot" role="status" aria-live="polite">
+  <div class="boot-inner">
+    <svg class="boot-sigil" aria-hidden="true"><use href="#i-sigil"/></svg>
+    <div class="boot-word" aria-hidden="true">ÆTHERION</div>
+    <div class="boot-bar"><i></i></div>
+    <div id="bootLog" class="boot-log">FORGING LIGHT · COMPILING SHADERS · TUNING THE ORACLE</div>
+  </div>
+</div>
+
+<div id="fallback" class="fallback" hidden>
+  <div class="fallback-orb" aria-hidden="true"></div>
+  <svg class="fallback-word" viewBox="0 0 358 64" aria-hidden="true"><use href="#i-wordmark"/></svg>
+  <h2>THE ENGINE NEEDS WEBGL2</h2>
+  <p>Your browser or device refused a WebGL2 context, so the live 3D engine cannot start. Open this page in a current desktop or mobile browser with hardware acceleration enabled.</p>
+  <code id="fallbackDetail"></code>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+<div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+
+<noscript>
+  <div class="noscript">ÆTHERION is a live instrument built from JavaScript. Please enable JavaScript to enter the engine.</div>
+</noscript>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

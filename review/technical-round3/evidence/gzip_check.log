@@ -1,0 +1,11 @@
+index.html       HTTP/2 200  content-encoding: gzip vary: Accept-Encoding  wire=5626
+css/style.css    HTTP/2 200  content-encoding: gzip vary: Accept-Encoding  wire=12263
+js/main.js       HTTP/2 200  content-encoding: gzip vary: Accept-Encoding  wire=18321
+js/audio.js      HTTP/2 200  content-encoding: gzip vary: Accept-Encoding  wire=35285
+js/shaders.js    HTTP/2 200  content-encoding: gzip vary: Accept-Encoding  wire=13434
+js/acts.js       HTTP/2 200  content-encoding: gzip vary: Accept-Encoding content-length: 2275  wire=2275
+js/geometry.js   HTTP/2 200  content-encoding: gzip vary: Accept-Encoding content-length: 1947  wire=1947
+js/gl.js         HTTP/2 200  content-encoding: gzip vary: Accept-Encoding content-length: 2412  wire=2412
+js/math.js       HTTP/2 200  content-encoding: gzip vary: Accept-Encoding content-length: 1452  wire=1452
+favicon.svg      HTTP/2 200  content-encoding: gzip vary: Accept-Encoding content-length: 384  wire=384
+og-cover.jpg     HTTP/2 200  vary: Accept-Encoding content-length: 126948  wire=126948
