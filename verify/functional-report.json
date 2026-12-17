@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-17 10:36:19",
-  "elapsed_s": 289.0,
-  "passed": 83,
-  "total": 83,
+  "generated_at": "2026-12-17 12:21:44",
+  "elapsed_s": 319.5,
+  "passed": 85,
+  "total": 85,
   "all_passed": true,
   "checks": {
     "boot_ready_within_60s": true,
@@ -87,17 +87,19 @@
     "landscape_touch_targets_44px": true,
     "landscape_about_targets_44px": true,
     "landscape_reveal_target_44px": true,
-    "no_console_errors_landscape": true
+    "no_console_errors_landscape": true,
+    "no_console_warnings_any_page": true,
+    "invalid_quality_falls_back_to_detected_tier": true
   },
   "notes": {
-    "boot_ready_within_60s": "ready 5.73s after navigation (incl. first WebGL frame on SwiftShader), quality=low",
+    "boot_ready_within_60s": "ready 7.92s after navigation (incl. first WebGL frame on SwiftShader), quality=low",
     "hdr_targets_when_available": "EXT_color_buffer_float on SwiftShader",
     "audio_engine_constructed": "no AudioContext before gesture",
     "intro_layout_in_viewport": "{'e': [55.75, 465.21875, 313.265625, 533.78125], 'f': [53.75, 661.4375, 1226.25, 712.6875], 'l': [57.493896484375, 216.30987548828125, 549.193603515625, 304.20574951171875]}",
-    "canvas_renders_before_enter": "std=0.159",
+    "canvas_renders_before_enter": "std=0.158",
     "enter_starts_act_one": "{'act': 0, 'attract': False, 'started': True, 'muted': False, 'ctxState': 'running', 'title': 'Genesis', 'docTitle': '\u00c6THERION \u2014 Genesis \u00b7 The Impossible Engine', 'introHidden': 'true', 'introVis': 'hidden'}",
     "audio_context_running": "running",
-    "audio_levels_live": "level=0.192 bass=0.523 bins=48",
+    "audio_levels_live": "level=0.199 bass=0.615 bins=48",
     "act_2_keyboard_and_ui": "Awakening / ACT II \u2014 IGNITION",
     "act_3_keyboard_and_ui": "Orbit / ACT III \u2014 ORBIT",
     "act_4_keyboard_and_ui": "Rift / ACT IV \u2014 THE RIFT",
@@ -118,16 +120,16 @@
     "no_console_errors_desktop": "[]",
     "semantic_main_and_inert_intro": "{'ui': True, 'intro': False, 'about': True, 'main': 'MAIN'}",
     "intro_focus_trap": "tab order: enterBtn -> enterBtn -> skipBtn",
-    "act_clock_follows_audio_session": "wall +2.02s, act +2.00s, audio +2.00s, effective_fps=1.48",
-    "caption_synced_on_real_audio_clock": "caption at actTime 5.08s, audio session 5.09s, delta -0.01s",
+    "act_clock_follows_audio_session": "wall +3.19s, act +3.16s, audio +3.15s, effective_fps=0.94 (act follows audio clock; audio can lag wall under heavy CPU starvation)",
+    "caption_synced_on_real_audio_clock": "caption at actTime 4.81s, audio session 4.86s, delta -0.05s",
     "desktop_microtype_floor_9_5px": "0 items <9.5px: []",
     "manifesto_modal_traps_focus_and_inerts_hud": "start=aboutClose, cycle=['aboutAutoBtn', 'aboutClose', 'aboutAutoBtn', 'aboutClose', 'aboutAutoBtn']",
     "manifesto_close_restores_inert_and_focus": "{'ui': False, 'about': True, 'active': 'aboutBtn'}",
     "no_console_errors_keyboard_flow": "[]",
     "reduced_motion_disables_auto_tour_and_reports": "{'rm': True, 'auto': False, 'btn': 'AUTO OFF'}",
-    "reduced_motion_camera_is_static": "max camera drift 0.000000 over 3.79s",
-    "mobile_intro_no_horizontal_overflow": "{'vw': 390, 'vh': 844, 'enter': [20, 438, 370, 504], 'skip': [20, 513, 370, 557], 'title': [20, 218, 363, 279], 'note': [20, 570, 370, 614], 'foot': [20, 738, 370, 827], 'scroll': 390}",
-    "mobile_intro_cta_and_foot_on_screen": "foot bottom 827",
+    "reduced_motion_camera_is_static": "max camera drift 0.000000, fov drift 0.0000 deg over 4.08s",
+    "mobile_intro_no_horizontal_overflow": "{'vw': 390, 'vh': 844, 'enter': [20, 566, 370, 630], 'skip': [20, 639, 370, 683], 'title': [20, 80, 332, 136], 'note': [20, 694, 370, 734], 'foot': [20, 742, 370, 829], 'scroll': 390}",
+    "mobile_intro_cta_and_foot_on_screen": "foot bottom 829",
     "mobile_intro_microtype_floor_9_5px": "0 items <9.5px: []",
     "mobile_skip_to_orbit_layout": "{'act': 2, 'telemetry': False, 'marker': False, 'title': 'Orbit', 'titleRect': [18, 103, 370, 166], 'chapters': [[16, 67, 46], [76, 127, 46], [136, 254, 46], [263, 314, 46], [323, 374, 46]], 'scroll': 390, 'vw': 390, 'vh': 844, 'captionFont': '21px'}",
     "mobile_timeline_fits": "[[16, 67, 46], [76, 127, 46], [136, 254, 46], [263, 314, 46], [323, 374, 46]]",
@@ -148,53 +150,20 @@
     "landscape_touch_targets_44px": "{'brand': 44, 'ctl': [{'txt': 'SOUND ON\\n   ', 'h': 44, 'w': 102}, {'txt': 'MANIFESTO\\n  ', 'h': 44, 'w': 87}], 'chapters': [44, 44, 44, 44, 44], 'scroll': 844}",
     "landscape_about_targets_44px": "{'close': [62, 44], 'auto': [129, 44], 'scroll': 844}",
     "landscape_reveal_target_44px": "{'w': 163, 'h': 44}",
-    "no_console_errors_landscape": "[]"
+    "no_console_errors_landscape": "[]",
+    "no_console_warnings_any_page": "[]",
+    "invalid_quality_falls_back_to_detected_tier": "{'quality': 'soft', 'soft': True}"
   },
-  "console_warnings_or_errors": [
-    {
-      "page": "desktop",
-      "type": "warning",
-      "text": "Oscillator.frequency.value 23502 outside nominal range [-22050, 22050]; value will be clamped."
-    },
-    {
-      "page": "desktop",
-      "type": "warning",
-      "text": "Oscillator.frequency.value 24899.6 outside nominal range [-22050, 22050]; value will be clamped."
-    },
-    {
-      "page": "desktop",
-      "type": "warning",
-      "text": "Oscillator.frequency.value 23502 outside nominal range [-22050, 22050]; value will be clamped."
-    },
-    {
-      "page": "desktop",
-      "type": "warning",
-      "text": "Oscillator.frequency.value 27948.8 outside nominal range [-22050, 22050]; value will be clamped."
-    },
-    {
-      "page": "desktop",
-      "type": "warning",
-      "text": "Oscillator.frequency.value 37307.2 outside nominal range [-22050, 22050]; value will be clamped."
-    },
-    {
-      "page": "desktop",
-      "type": "warning",
-      "text": "Oscillator.frequency.value 23502 outside nominal range [-22050, 22050]; value will be clamped."
-    },
-    {
-      "page": "desktop",
-      "type": "warning",
-      "text": "Oscillator.frequency.value 24899.6 outside nominal range [-22050, 22050]; value will be clamped."
-    }
-  ],
+  "console_warnings_or_errors": [],
   "page_errors": [],
-  "requests_total": 55,
+  "requests_total": 65,
   "requests_external": [],
   "failed_requests": [],
   "request_urls": [
     "/css/style.css",
     "/favicon.svg",
     "/index.html?quality=low&adaptive=0",
+    "/index.html?quality=not-a-tier&adaptive=0",
     "/js/acts.js",
     "/js/audio.js",
     "/js/geometry.js",

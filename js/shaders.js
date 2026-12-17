@@ -735,25 +735,29 @@ void main(){
   vec3 V = normalize(uCamPos - vWorld);
   if(dot(N, V) < 0.0) N = -N;
   float ndv = max(dot(N, V), 0.0);
-  float fres = pow(1.0 - ndv, 2.7);
+  float fres = pow(1.0 - ndv, 3.9);          // tight glass edge, not a broad pale wash across grazing faces
+  float rim = pow(1.0 - ndv, 7.0);            // crisp white-hot bevel line
   vec3 R = reflect(-V, N);
   vec3 L = normalize(vec3(-0.36, 0.82, 0.45));
 
-  vec3 env = mix(uHiCol * 0.016, uHiCol * 0.060, smoothstep(-0.6, 0.9, R.y));
-  env += uHiCol * pow(max(dot(R, L), 0.0), 72.0) * 1.35;
-  env += uAccent * pow(max(dot(R, normalize(vec3(0.75, 0.12, -0.52))), 0.0), 38.0) * 0.56;
+  vec3 env = mix(uHiCol * 0.008, uHiCol * 0.034, smoothstep(-0.6, 0.9, R.y));
+  env += uHiCol * pow(max(dot(R, L), 0.0), 96.0) * 1.45;
+  env += uAccent * pow(max(dot(R, normalize(vec3(0.75, 0.12, -0.52))), 0.0), 52.0) * 0.62;
 
-  vec3 base = mix(uBaseCol * 0.28, uBaseCol, 0.55 + 0.45 * N.y);
-  vec3 col = base * (0.20 + 0.42 * max(dot(N, L), 0.0)) + env * 0.38;
-  col += mix(uAccent, uHiCol, vHue) * fres * (0.86 + 0.95 * uPulse + 0.8 * uSurge);
+  // near-black obsidian interior with strong facet-to-facet contrast
+  vec3 base = mix(uBaseCol * 0.14, uBaseCol * 0.62, 0.5 + 0.5 * N.y);
+  float facet = smoothstep(-0.15, 0.85, dot(N, L));
+  vec3 col = base * (0.10 + 0.34 * facet) + env * 0.24;
+  col += mix(uAccent, uHiCol, vHue) * fres * (0.62 + 0.72 * uPulse + 0.62 * uSurge);
+  col += mix(uHiCol, vec3(1.0), 0.35) * rim * (0.78 + 0.55 * uPulse + 0.55 * uSurge);
 
   // a molten seam along the crystal waist
   float waist = 1.0 - smoothstep(0.012, 0.10, abs(vLocal.y + 0.02));
   float radialMask = 1.0 - smoothstep(0.16, 0.30, length(vLocal.xz));
   float seam = waist * radialMask;
-  col += mix(uEmissive, vec3(1.0, 0.90, 0.74), 0.30) * seam * (0.55 + 1.3 * uPulse + 0.8 * uSurge);
+  col += mix(uEmissive, vec3(1.0, 0.90, 0.74), 0.30) * seam * (0.62 + 1.3 * uPulse + 0.8 * uSurge);
 
-  fragColor = vec4(col * 0.92, 1.0);
+  fragColor = vec4(col * 0.96, 1.0);
 }`;
 
 /* ------------------------------------------------------------------ */

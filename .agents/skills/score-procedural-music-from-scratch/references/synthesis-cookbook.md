@@ -129,22 +129,28 @@ Notes:
 ## Voice chain (current project)
 
 ```
-voiceInput(×2.1) → HP 115 Hz → lowshelf 190 Hz (+2.5 dB) → peaking 2600 Hz (+1.5 dB, Q .85)
+voiceInput(×2.25) → HP 115 Hz → peaking 320 Hz (−2.8 dB, Q .9) → peaking 2500 Hz (+1.0 dB, Q .85)
   → DynamicsCompressor(threshold −22, knee 16, ratio 2.8, attack 4 ms, release 0.14 s)
   → voiceDry(1.25) → preGlue
   → reverb send 0.24 → vocal convolver (3.9 s, decay 3.1) → HP 140 / LP 6200 → return 0.72 → preGlue
   → delay send 0.085 → ping-pong (4 * STEP, feedback 0.24, LP 2600) → return 0.5 → preGlue
 ```
-- **Glottal source:** saw 0.80 + mellow triangle 0.50 (same pitch) + detuned saw halo 0.15 (+7 cents) + sub saw
-  0.05 (×0.5). Pure saw through Q≈10 bandpasses sounds like a buzzy vocoder; the triangle body softens it.
-- **Formants:** four parallel bandpasses, Q ≈ 5.6 / 6.8 / 8.2 / 7.5, gains 1.0 / 0.90 / 0.52 / 0.22, F4 ≈ 3500 Hz
-  tracking F3. Shaped noise path: bandpass → **lowpass 4.8 kHz** → low gain, so dry energy above 2.5 kHz stays
-  ≤ ~20–25%. Use slow `setTargetAtTime` constants (0.02–0.07 s) for legato vowels and soft bursts.
-- **Ducking:** set `musicDuck` gain 1 → 0.48 (0.45 in Eternity) over 0.22 s starting 0.1 s before the line, hold
-  through `duration + 0.08`, recover over 0.54 s. SFX bypasses the duck. Measure **actual output** duck with a
-  duck-only render (glue compression recovers some gain → ~−6 dB, not −6.4 dB).
-- Music-only beds in this project measure centroids 904–1523 Hz, bass+sub 14–30%, bass−treble RMS gap 1.6–8.8 dB;
-  voice vs ducked bed is about +8…+15 dB broadband and ≥ +9.6 dB in 250–4500 Hz.
+- **Glottal source:** saw 0.64 + mellow triangle 0.66 (same pitch) + detuned saw halo 0.12 (+7 cents) + small
+  sub saw 0.025 (×0.5). Pure saw through Q≈10 bandpasses sounds like a buzzy vocoder; the triangle body softens it.
+- **Formants:** four parallel bandpasses, Q ≈ 5.6 / 6.8 / 8.2 / 7.0, gains 1.0 / 0.90 / 0.52 / 0.18, F4 ≈ 3500 Hz
+  tracking F3. Shaped noise path: bandpass → **lowpass 4.2 kHz** → low gain, so dry energy above 2.5 kHz stays
+  ≈ 6–16%. Use slow `setTargetAtTime` constants (0.02–0.07 s) for legato vowels and soft bursts.
+- **Phrase pauses:** do not gate to dead silence during `|`/`||` pauses — sustain a soft hum (voice gain ≈ 0.32)
+  through the same formants. It reads as continuous vocalise and prevents 300 ms SNR dips wherever the bed
+  re-takes the foreground between phrases (Eternity's 300 ms SNR p10 went from −0.4 to +6 dB).
+- **Ducking + keyed presence dip:** set `musicDuck` gain 1 → 0.48 (0.42 in Eternity) over 0.22 s starting 0.1 s
+  before the line, hold through `duration + 0.08`, recover over 0.54 s. In parallel, sweep the music master
+  peaking @ 2.8 kHz (Q .8) from +3.5 dB down to −4.8 dB during the same window and restore after (reset both in
+  `_cancelVoice`). SFX bypasses all of this. Measure the actual output duck with a duck-only render: here −6.4…
+  −8.6 dB; wet voice vs ducked bed is +8.2…+14.3 dB broadband, +9.8…+15.9 dB @ 250–4500 Hz, +10.2…+22.2 dB
+  @ 1–4.5 kHz, p10 +6.0…+11.5 dB.
+- Music-only beds measure centroids 869–1719 Hz, A-weighted treble+air 6.5–12.8%, bass+sub 13.3–29.8%,
+  bass−treble RMS gap 0.4–8.9 dB.
 
 ## Formant speech notes (read before shipping claims)
 

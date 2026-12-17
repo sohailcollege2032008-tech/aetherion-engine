@@ -947,6 +947,7 @@ def main():
     voices = report["voice_lines"]
     checks["offline_rendered_no_exception"] = "fatal_error" not in report and all(str(i) in tracks for i in range(5)) and all(str(i) in report["voice_stems"] for i in range(5))
     checks["console_errors_zero"] = len(console_errors) == 0
+    checks["console_warnings_zero"] = len([c for c in console_all if c.get("type") == "warning"]) == 0
     checks["page_errors_zero"] = len(page_errors) == 0
     report["console"] = {"errors": console_errors, "all": console_all[:60]}
     report["page_errors"] = page_errors
@@ -1011,7 +1012,7 @@ def main():
         checks["oracle_dry_has_formant_body"] = all(450 <= vt[str(i)]["spectral_centroid_hz"] <= 1800 for i in range(5))
     dm = report.get("duck_margin", {})
     if all(str(i) in dm for i in range(5)):
-        checks["duck_depth_measured_3_to_7db"] = all(3.0 <= dm[str(i)]["duck_depth_output_db"] <= 7.0 for i in range(5))
+        checks["duck_depth_measured_3_to_9db"] = all(3.0 <= dm[str(i)]["duck_depth_output_db"] <= 9.0 for i in range(5))
         checks["voice_above_ducked_bed_broadband_pos"] = all(dm[str(i)]["voice_vs_ducked_bed_broadband_db"] >= 3.0 for i in range(5))
         checks["voice_above_ducked_bed_speech_band_pos"] = all(dm[str(i)]["voice_vs_ducked_bed_250_4500_db"] >= 7.0 for i in range(5))
     hb = report.get("high_band_ownership", {})

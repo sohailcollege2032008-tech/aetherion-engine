@@ -1,0 +1,437 @@
+{
+  "checks": {
+    "skip_space_audio_running_non_silent": true,
+    "autotour_advances_at_act_end": true,
+    "autotour_paused_no_advance_past_end": true,
+    "manifesto_auto_tour_button_toggles_off_on": true,
+    "manifesto_open_clock_audio_continue_autotour_waits": true,
+    "manifesto_escape_closes_focus_aboutBtn": true,
+    "autotour_advances_after_manifesto_closed": true,
+    "caption_visible_in_voice_window": false,
+    "act_clock_tracks_audio_session_clock": false,
+    "no_console_or_page_errors": true,
+    "reduced_motion_camera_static_after_enter": true,
+    "reduced_motion_fov_static_after_enter": false,
+    "reduced_motion_fov_static_on_act_switch": false
+  },
+  "notes": {
+    "ready": true,
+    "skip_audio_samples": [
+      {
+        "t": 7.5,
+        "reached": true,
+        "ctx": "running",
+        "cur": 0.01,
+        "startedAt": 0.06,
+        "sc": 0,
+        "level": 0,
+        "bass": 0,
+        "mid": 0,
+        "treble": 0,
+        "binsMax": 0,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 7.9,
+        "reached": true,
+        "ctx": "running",
+        "cur": 0.01,
+        "startedAt": 0.06,
+        "sc": 0,
+        "level": 0,
+        "bass": 0,
+        "mid": 0,
+        "treble": 0,
+        "binsMax": 0,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 8.3,
+        "reached": true,
+        "ctx": "running",
+        "cur": 0.01,
+        "startedAt": 0.06,
+        "sc": 0,
+        "level": 0,
+        "bass": 0,
+        "mid": 0,
+        "treble": 0,
+        "binsMax": 0,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 8.8,
+        "reached": true,
+        "ctx": "running",
+        "cur": 0.01,
+        "startedAt": 0.06,
+        "sc": 0,
+        "level": 0,
+        "bass": 0,
+        "mid": 0,
+        "treble": 0,
+        "binsMax": 0,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 9.2,
+        "reached": true,
+        "ctx": "running",
+        "cur": 0.17,
+        "startedAt": 0.06,
+        "sc": 0.1,
+        "level": 0.0035,
+        "bass": 0.188,
+        "mid": 0.029,
+        "treble": 0,
+        "binsMax": 131,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 9.6,
+        "reached": true,
+        "ctx": "running",
+        "cur": 0.58,
+        "startedAt": 0.06,
+        "sc": 0.52,
+        "level": 0.0333,
+        "bass": 0.356,
+        "mid": 0.129,
+        "treble": 0,
+        "binsMax": 159,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 10,
+        "reached": true,
+        "ctx": "running",
+        "cur": 1,
+        "startedAt": 0.06,
+        "sc": 0.94,
+        "level": 0.0598,
+        "bass": 0.44,
+        "mid": 0.218,
+        "treble": 0,
+        "binsMax": 151,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 10.4,
+        "reached": true,
+        "ctx": "running",
+        "cur": 1.42,
+        "startedAt": 0.06,
+        "sc": 1.35,
+        "level": 0.0803,
+        "bass": 0.508,
+        "mid": 0.281,
+        "treble": 0,
+        "binsMax": 162,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 10.8,
+        "reached": true,
+        "ctx": "running",
+        "cur": 1.81,
+        "startedAt": 0.06,
+        "sc": 1.75,
+        "level": 0.117,
+        "bass": 0.558,
+        "mid": 0.343,
+        "treble": 0.051,
+        "binsMax": 174,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 11.3,
+        "reached": true,
+        "ctx": "running",
+        "cur": 2.23,
+        "startedAt": 0.06,
+        "sc": 2.17,
+        "level": 0.1355,
+        "bass": 0.574,
+        "mid": 0.382,
+        "treble": 0.075,
+        "binsMax": 166,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 11.7,
+        "reached": true,
+        "ctx": "running",
+        "cur": 2.59,
+        "startedAt": 0.06,
+        "sc": 2.53,
+        "level": 0.1802,
+        "bass": 0.604,
+        "mid": 0.445,
+        "treble": 0.136,
+        "binsMax": 185,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 12.1,
+        "reached": true,
+        "ctx": "running",
+        "cur": 2.97,
+        "startedAt": 0.06,
+        "sc": 2.91,
+        "level": 0.2131,
+        "bass": 0.637,
+        "mid": 0.498,
+        "treble": 0.18,
+        "binsMax": 195,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 12.5,
+        "reached": true,
+        "ctx": "running",
+        "cur": 3.39,
+        "startedAt": 0.06,
+        "sc": 3.33,
+        "level": 0.2265,
+        "bass": 0.659,
+        "mid": 0.528,
+        "treble": 0.195,
+        "binsMax": 197,
+        "muted": false,
+        "audioStarted": true
+      },
+      {
+        "t": 13,
+        "reached": true,
+        "ctx": "running",
+        "cur": 3.74,
+        "startedAt": 0.06,
+        "sc": 3.68,
+        "level": 0.2452,
+        "bass": 0.668,
+        "mid": 0.549,
+        "treble": 0.224,
+        "binsMax": 194,
+        "muted": false,
+        "audioStarted": true
+      }
+    ],
+    "skip_space_audio_running_non_silent": "samples=15 good=10 first=[{'t': 7.5, 'reached': True, 'ctx': 'running', 'cur': 0.01, 'startedAt': 0.06, 'sc': 0, 'level': 0, 'bass': 0, 'mid': 0, 'treble': 0, 'binsMax': 0, 'muted': False, 'audioStarted': True}, {'t': 7.9, 'reached': True, 'ctx': 'running', 'cur': 0.01, 'startedAt': 0.06, 'sc': 0, 'level': 0, 'bass': 0, 'mid': 0, 'treble': 0, 'binsMax': 0, 'muted': False, 'audioStarted': True}, {'t': 8.3, 'reached': True, 'ctx': 'running', 'cur': 0.01, 'startedAt': 0.06, 'sc': 0, 'level': 0, 'bass': 0, 'mid': 0, 'treble': 0, 'binsMax': 0, 'muted': False, 'audioStarted': True}] last=[{'t': 13.4, 'reached': True, 'ctx': 'running', 'cur': 4.21, 'startedAt': 0.06, 'sc': 4.15, 'level': 0.256, 'bass': 0.678, 'mid': 0.577, 'treble': 0.236, 'binsMax': 190, 'muted': False, 'audioStarted': True}]",
+    "autotour_advances_at_act_end": "{\"act\": 1, \"title\": \"Awakening\", \"audioAct\": 1, \"actTime\": 0, \"session\": {\"available\": true, \"elapsed\": 0.1088321995464856}}",
+    "autotour_paused_no_advance_past_end": "{\"act\": 1, \"actTime\": 25.47, \"auto\": false}",
+    "manifesto_auto_tour_button_toggles_off_on": "{'text': 'AUTO TOUR \u00b7 OFF', 'pressed': 'false', 'auto': False} -> {'text': 'AUTO TOUR \u00b7 ON', 'pressed': 'true', 'auto': True} -> {'text': 'AUTO TOUR \u00b7 OFF', 'pressed': 'false', 'auto': False} -> {'text': 'AUTO TOUR \u00b7 ON', 'pressed': 'true', 'auto': True}",
+    "manifesto_open_clock_audio_continue_autotour_waits": "act 1->1 actTime 23.2->25.185 (Awakening ends at 24.0) d_act=1.985 d_session=2.101 ctx=running level=0.296 captionVis=False",
+    "manifesto_wait": {
+      "m0": {
+        "act": 1,
+        "actTime": 23.2,
+        "sc": 13.388,
+        "level": 0.2271170758456569,
+        "ctx": "running",
+        "t": 31683.799999952316
+      },
+      "m1": {
+        "act": 1,
+        "actTime": 25.185,
+        "sc": 15.489,
+        "level": 0.29581361848105553,
+        "ctx": "running",
+        "aboutOpen": true,
+        "captionVis": false,
+        "t": 33785
+      }
+    },
+    "manifesto_escape_closes_focus_aboutBtn": "",
+    "autotour_advances_after_manifesto_closed": "{\"act\": 2, \"title\": \"Orbit\"}",
+    "caption_clock": {
+      "switch": {
+        "t": 34390.90000009537,
+        "actTime": 0,
+        "sc": 0.09722222222221788,
+        "avail": true,
+        "auto": false
+      },
+      "at_visible": {
+        "wall": 39340.40000009537,
+        "frame": 38,
+        "actTime": 4.284,
+        "sc": 4.904,
+        "vis": true,
+        "op": 1,
+        "text": "\u201cEvery orbit bends the s"
+      },
+      "session_minus_actTime_lag_s": 0.62,
+      "samples": [
+        {
+          "wall": 34395.5,
+          "frame": 31,
+          "actTime": 0,
+          "sc": 0.1,
+          "vis": false,
+          "op": 0,
+          "text": "\u201cEvery orbit bends the s"
+        },
+        {
+          "wall": 34605.40000009537,
+          "frame": 31,
+          "actTime": 0,
+          "sc": 0.3,
+          "vis": false,
+          "op": 0,
+          "text": "\u201cEvery orbit bends the s"
+        },
+        {
+          "wall": 34812.40000009537,
+          "frame": 32,
+          "actTime": 0,
+          "sc": 0.504,
+          "vis": false,
+          "op": 0,
+          "text": "\u201cEvery orbit bends the s"
+        },
+        {
+          "wall": 35022.10000014305,
+          "frame": 32,
+          "actTime": 0,
+          "sc": 0.718,
+          "vis": false,
+          "op": 0,
+          "text": "\u201cEvery orbit bends the s"
+        },
+        {
+          "wall": 35234.90000009537,
+          "frame": 32,
+          "actTime": 0,
+          "sc": 0.893,
+          "vis": false,
+          "op": 0,
+          "text": "\u201cEvery orbit bends the s"
+        },
+        {
+          "wall": 35449.90000009537,
+          "frame": 32,
+          "actTime": 0,
+          "sc": 1.101,
+          "vis": false,
+          "op": 0,
+          "text": "\u201cEvery orbit bends the s"
+        }
+      ]
+    },
+    "caption_visible_in_voice_window": "{\"wall\": 39340.40000009537, \"frame\": 38, \"actTime\": 4.284, \"sc\": 4.904, \"vis\": true, \"op\": 1, \"text\": \"\\u201cEvery orbit bends the s\"}",
+    "act_clock_tracks_audio_session_clock": "lag(session-actTime)=+0.620s at caption visible; switch actTime=0 sc=0.09722222222221788 -> at_visible actTime=4.284 sc=4.904 (wall 4.95s)",
+    "no_console_or_page_errors": "[]",
+    "console_warnings": [],
+    "reduced_enter_samples": [
+      {
+        "act": 0,
+        "t": 0.69,
+        "fov": 37.5903,
+        "yaw": -0.68,
+        "pitch": 0.13,
+        "dist": 9.9,
+        "targetY": 0.18,
+        "targetX": -1.02,
+        "auto": false
+      },
+      {
+        "act": 0,
+        "t": 2.28,
+        "fov": 37.3407,
+        "yaw": -0.68,
+        "pitch": 0.13,
+        "dist": 9.9,
+        "targetY": 0.18,
+        "targetX": -1.02,
+        "auto": false
+      },
+      {
+        "act": 0,
+        "t": 3.06,
+        "fov": 37.2382,
+        "yaw": -0.68,
+        "pitch": 0.13,
+        "dist": 9.9,
+        "targetY": 0.18,
+        "targetX": -1.02,
+        "auto": false
+      },
+      {
+        "act": 0,
+        "t": 4.9,
+        "fov": 37.0692,
+        "yaw": -0.68,
+        "pitch": 0.13,
+        "dist": 9.9,
+        "targetY": 0.18,
+        "targetX": -1.02,
+        "auto": false
+      },
+      {
+        "act": 0,
+        "t": 6.57,
+        "fov": 36.9389,
+        "yaw": -0.68,
+        "pitch": 0.13,
+        "dist": 9.9,
+        "targetY": 0.18,
+        "targetX": -1.02,
+        "auto": false
+      },
+      {
+        "act": 0,
+        "t": 8.46,
+        "fov": 36.7971,
+        "yaw": -0.68,
+        "pitch": 0.13,
+        "dist": 9.9,
+        "targetY": 0.18,
+        "targetX": -1.02,
+        "auto": false
+      }
+    ],
+    "reduced_motion_camera_static_after_enter": "{\"fov\": 0.7932, \"yaw\": 0.0, \"pitch\": 0.0, \"dist\": 0.0, \"targetY\": 0.0, \"targetX\": 0.0}",
+    "reduced_motion_fov_static_after_enter": "FOV drifted 0.7932 deg over ~7.8s act time: [37.5903, 37.3407, 37.2382, 37.0692, 36.9389, 36.7971] (README: camera damping disabled under reduced motion)",
+    "reduced_rift_samples": [
+      {
+        "t": 0,
+        "fov": 37.0669,
+        "yaw": 1.58,
+        "targetY": 0.1
+      },
+      {
+        "t": 0.93,
+        "fov": 37.6239,
+        "yaw": 1.58,
+        "targetY": 0.1
+      },
+      {
+        "t": 2.28,
+        "fov": 38.0535,
+        "yaw": 1.58,
+        "targetY": 0.1
+      },
+      {
+        "t": 4.2,
+        "fov": 38.5206,
+        "yaw": 1.58,
+        "targetY": 0.1
+      }
+    ],
+    "reduced_motion_fov_static_on_act_switch": "after switch to Rift fov samples: [37.0669, 37.6239, 38.0535, 38.5206] (target 39.5)"
+  },
+  "passed": 9,
+  "total": 13
+}

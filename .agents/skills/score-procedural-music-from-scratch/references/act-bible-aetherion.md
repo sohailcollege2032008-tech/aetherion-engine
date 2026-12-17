@@ -53,6 +53,13 @@ formant voice, spectrograms, and an offline harness — but failed four of its o
 | Voice too quiet under music | Voice stem active ~-19 dB RMS; music duck only −3.35 dB | Voice gain low, music bed high, too much vocal reverb/delay | Voice input ×1.9, dry gain 1.18, EQ +3.2 dB @2.8 kHz, air shelf +2.2 dB, reverb send .34→.24, delay .13→.085; duck 0.68→0.50 (−6 dB); longer phrases (targets 4.3/3.65/4.15/4.7/5.05 s) |
 | Voice line missing from test diff | Test correlation ≈ 0 | Test sliced the voice-only stem at the mix time (2.75 s) instead of its own 0.35 s offset, dropping the first 2.4 s of speech; ducking also confounds raw diff if windows are wrong | Align diff `[2.4+0.05, 2.4+dur+0.05]` with stem `[0.35+0.05, 0.35+dur+0.05]` → r = 0.983 @ 0 ms |
 
+> **Superseded settings (Round 4 final):** the Round-1/2 master EQ (−7.5/+5.5 dB), voice EQ (+3.2/+2.2 dB),
+> and 50% duck listed above were later replaced after independent reviewers showed the music-only bed was still
+> bass-drowned and the voice noise-forward. Current final settings live in `SKILL.md` §7 and
+> `synthesis-cookbook.md`: 30 Hz HPF, low shelf −10 dB @115, mud cut −2.5 dB @320, +1.5 dB @900, +3.5 dB @2.8k,
+> high shelf +5 dB @5.2k, glue 2.0:1 / 28 ms / −14 dB; voice chain HP 115 → −2.8 dB @320 → +1.0 dB @2.5k → comp;
+> duck 48% (42% Eternity) + keyed presence dip (+3.5 → −4.8 dB @2.8k) during the Oracle window.
+
 The director's pass also caught and fixed a self-inflicted bug: when the master EQ chain was inserted, only the
 music bus was connected into it, leaving `voiceDry → mix` with no path to the compressor. Music sounded, voice
 was silent. A 10-second voice-only offline render exposed it immediately; rewiring `mix → EQ → glue` fixed it.

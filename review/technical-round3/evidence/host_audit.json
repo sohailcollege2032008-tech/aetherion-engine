@@ -1,0 +1,520 @@
+{
+  "files": {
+    "index.html": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "72e656f65713ebb3e0278eb6ac093b7132d8256909ecdde34e8a29f58b06dd40",
+      "sha_repo": "72e656f65713ebb3e0278eb6ac093b7132d8256909ecdde34e8a29f58b06dd40",
+      "sha_www": "72e656f65713ebb3e0278eb6ac093b7132d8256909ecdde34e8a29f58b06dd40",
+      "consistent": true,
+      "content_type": "text/html; charset=utf-8",
+      "content_encoding_compressed_req": "zstd",
+      "identity_content_length": 17747,
+      "identity_bytes": 17747,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    },
+    "favicon.svg": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "ab9bad4ac82a7bb803b9fda90e36f86c6cc91dfcab588fc189d01b1f0fa4fe92",
+      "sha_repo": "ab9bad4ac82a7bb803b9fda90e36f86c6cc91dfcab588fc189d01b1f0fa4fe92",
+      "sha_www": "ab9bad4ac82a7bb803b9fda90e36f86c6cc91dfcab588fc189d01b1f0fa4fe92",
+      "consistent": true,
+      "content_type": "image/svg+xml",
+      "content_encoding_compressed_req": "zstd",
+      "identity_content_length": 855,
+      "identity_bytes": 855,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    },
+    "og-cover.jpg": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "345c20ce5e9675bac1f248e8fe1c72999499d2fe51ed05b05edf31f50fd156a7",
+      "sha_repo": "345c20ce5e9675bac1f248e8fe1c72999499d2fe51ed05b05edf31f50fd156a7",
+      "sha_www": "345c20ce5e9675bac1f248e8fe1c72999499d2fe51ed05b05edf31f50fd156a7",
+      "consistent": true,
+      "content_type": "image/jpeg",
+      "content_encoding_compressed_req": null,
+      "identity_content_length": 126948,
+      "identity_bytes": 126948,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    },
+    "css/style.css": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "cbcfe331ebc0a31102aab04f94d3f85bf887b89621047993109de05f02424b6f",
+      "sha_repo": "cbcfe331ebc0a31102aab04f94d3f85bf887b89621047993109de05f02424b6f",
+      "sha_www": "cbcfe331ebc0a31102aab04f94d3f85bf887b89621047993109de05f02424b6f",
+      "consistent": true,
+      "content_type": "text/css; charset=utf-8",
+      "content_encoding_compressed_req": "zstd",
+      "identity_content_length": 57564,
+      "identity_bytes": 57564,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    },
+    "js/acts.js": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "5e51030360bc397d24f9280204f9c54203ed50ba2469b04530966e9ecfc96d28",
+      "sha_repo": "5e51030360bc397d24f9280204f9c54203ed50ba2469b04530966e9ecfc96d28",
+      "sha_www": "5e51030360bc397d24f9280204f9c54203ed50ba2469b04530966e9ecfc96d28",
+      "consistent": true,
+      "content_type": "text/javascript; charset=utf-8",
+      "content_encoding_compressed_req": "zstd",
+      "identity_content_length": 6866,
+      "identity_bytes": 6866,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    },
+    "js/audio.js": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "7cab72f7342c982842893c3387826edb7b01646b44928bc466bace2df5ff1df2",
+      "sha_repo": "7cab72f7342c982842893c3387826edb7b01646b44928bc466bace2df5ff1df2",
+      "sha_www": "7cab72f7342c982842893c3387826edb7b01646b44928bc466bace2df5ff1df2",
+      "consistent": true,
+      "content_type": "text/javascript; charset=utf-8",
+      "content_encoding_compressed_req": "zstd",
+      "identity_content_length": 128682,
+      "identity_bytes": 128682,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    },
+    "js/geometry.js": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "065ca1eeb389db401fb069b2155f039af9023dbf9b962c763b19e4a73d764e5c",
+      "sha_repo": "065ca1eeb389db401fb069b2155f039af9023dbf9b962c763b19e4a73d764e5c",
+      "sha_www": "065ca1eeb389db401fb069b2155f039af9023dbf9b962c763b19e4a73d764e5c",
+      "consistent": true,
+      "content_type": "text/javascript; charset=utf-8",
+      "content_encoding_compressed_req": "zstd",
+      "identity_content_length": 7187,
+      "identity_bytes": 7187,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    },
+    "js/gl.js": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "26af200a0ca68b0f2aed1a4bb877f4206241a6e86b6bb6e8816889e4edc53855",
+      "sha_repo": "26af200a0ca68b0f2aed1a4bb877f4206241a6e86b6bb6e8816889e4edc53855",
+      "sha_www": "26af200a0ca68b0f2aed1a4bb877f4206241a6e86b6bb6e8816889e4edc53855",
+      "consistent": true,
+      "content_type": "text/javascript; charset=utf-8",
+      "content_encoding_compressed_req": "zstd",
+      "identity_content_length": 7669,
+      "identity_bytes": 7669,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    },
+    "js/main.js": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "19bfc5d38d2dbed9cb53fb531439754e873be398a9a8602a8c2d33b68cd7c68f",
+      "sha_repo": "19bfc5d38d2dbed9cb53fb531439754e873be398a9a8602a8c2d33b68cd7c68f",
+      "sha_www": "19bfc5d38d2dbed9cb53fb531439754e873be398a9a8602a8c2d33b68cd7c68f",
+      "consistent": true,
+      "content_type": "text/javascript; charset=utf-8",
+      "content_encoding_compressed_req": "zstd",
+      "identity_content_length": 64984,
+      "identity_bytes": 64984,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    },
+    "js/math.js": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "3daa37bcccf0cb7e720b828e6b2cf7d1842212e5c09ad47223e50dc56301344a",
+      "sha_repo": "3daa37bcccf0cb7e720b828e6b2cf7d1842212e5c09ad47223e50dc56301344a",
+      "sha_www": "3daa37bcccf0cb7e720b828e6b2cf7d1842212e5c09ad47223e50dc56301344a",
+      "consistent": true,
+      "content_type": "text/javascript; charset=utf-8",
+      "content_encoding_compressed_req": "zstd",
+      "identity_content_length": 4185,
+      "identity_bytes": 4185,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    },
+    "js/shaders.js": {
+      "status": "HTTP/2 200 ",
+      "sha_live": "b6084d4e3c567b11598097489c79d73a9d785c6e1db6e8cf88d78b79a8f5933d",
+      "sha_repo": "b6084d4e3c567b11598097489c79d73a9d785c6e1db6e8cf88d78b79a8f5933d",
+      "sha_www": "b6084d4e3c567b11598097489c79d73a9d785c6e1db6e8cf88d78b79a8f5933d",
+      "consistent": true,
+      "content_type": "text/javascript; charset=utf-8",
+      "content_encoding_compressed_req": "zstd",
+      "identity_content_length": 47108,
+      "identity_bytes": 47108,
+      "cache_control": "public, max-age=300",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+      "hsts": "max-age=31536000",
+      "nosniff": "nosniff",
+      "xfo": "DENY",
+      "referrer": "strict-origin-when-cross-origin",
+      "permissions": "camera=(), microphone=(), geolocation=()",
+      "server": null,
+      "gzip_ok": false
+    }
+  },
+  "issues": [],
+  "index_gzip_headers": {
+    "first": "HTTP/2 200 ",
+    "alt-svc": "h3=\":443\"; ma=2592000",
+    "cache-control": "public, max-age=300",
+    "content-encoding": "gzip",
+    "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+    "content-type": "text/html; charset=utf-8",
+    "etag": "\"dnmlvpx69017-doz-gzip\"",
+    "last-modified": "Thu, 17 Dec 2026 01:10:42 GMT",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "strict-transport-security": "max-age=31536000",
+    "vary": "Accept-Encoding",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "date": "Thu, 17 Dec 2026 02:53:04 GMT"
+  },
+  "http_redirect": "HTTP/1.1 308 Permanent Redirect\r\nConnection: close\r\nLocation: https://aetherion.sohail-remote.top/\r\nServer: Caddy\r\nDate: Thu, 17 Dec 2026 02:53:04 GMT\r\nContent-Length: 0\r\n\r\n",
+  "options": "HTTP/2 405 \r\nallow: GET, HEAD\r\nalt-svc: h3=\":443\"; ma=2592000\r\nserver: Caddy\r\nvary: Accept-Encoding\r\ncontent-length: 0\r\ndate: Thu, 17 Dec 2026 02:53:04 GMT\r\n\r\n",
+  "head_index": "HTTP/2 200 \r\naccept-ranges: bytes\r\nalt-svc: h3=\":443\"; ma=2592000\r\ncache-control: public, max-age=300\r\ncontent-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'\r\ncontent-type: text/html; charset=utf-8\r\netag: \"dnmlvpx69017-doz\"\r\nlast-modified: Thu, 17 Dec 2026 01:10:42 GMT\r\npermissions-policy: camera=(), microphone=(), geolocation=()\r\nreferrer-policy: strict-origin-when-cross-origin\r\nstrict-transport-security: max-age=31536000\r\nvary: Accept-Encoding\r\nx-content-type-options: nosniff\r\nx-frame-options: DENY\r\ncontent-length: 17747\r\ndate: Thu, 17 Dec 2026 02:53:05 GMT\r\n\r\n",
+  "tls": {
+    "subject": "CN = aetherion.sohail-remote.top",
+    "issuer": "C = US, O = Let's Encrypt, CN = YE2",
+    "verify_returncode": 0,
+    "x509": [
+      "notBefore=Dec 16 20:42:37 2026 GMT",
+      "notAfter=Mar 16 20:42:36 2027 GMT",
+      "subject=CN = aetherion.sohail-remote.top",
+      "issuer=C = US, O = Let's Encrypt, CN = YE2"
+    ],
+    "versions": "tls1_2: New, TLSv1.2, Cipher is ECDHE-ECDSA-AES128-GCM-SHA256\ntls1_3: New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256"
+  },
+  "dependency_manifests": [],
+  "top_level_tree": [
+    ".agents",
+    ".claude",
+    ".git",
+    ".gitignore",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "LICENSE",
+    "README.md",
+    "css",
+    "docs",
+    "favicon.svg",
+    "index.html",
+    "js",
+    "og-cover.jpg",
+    "review",
+    "verify"
+  ],
+  "deployed_tree": [
+    "css",
+    "css/style.css",
+    "favicon.svg",
+    "index.html",
+    "js",
+    "js/acts.js",
+    "js/audio.js",
+    "js/geometry.js",
+    "js/gl.js",
+    "js/main.js",
+    "js/math.js",
+    "js/shaders.js",
+    "og-cover.jpg"
+  ],
+  "purity_scan": {
+    "http_url": {
+      "count": 4,
+      "hits": [
+        [
+          "index.html",
+          12,
+          "<meta property=\"og:url\" content=\"https://aetherion.sohail-remote.top/\">"
+        ],
+        [
+          "index.html",
+          13,
+          "<meta property=\"og:image\" content=\"https://aetherion.sohail-remote.top/og-cover.jpg\">"
+        ],
+        [
+          "index.html",
+          20,
+          "<meta name=\"twitter:image\" content=\"https://aetherion.sohail-remote.top/og-cover.jpg\">"
+        ],
+        [
+          "favicon.svg",
+          1,
+          "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\">"
+        ]
+      ]
+    },
+    "fetch": {
+      "count": 0,
+      "hits": []
+    },
+    "xhr": {
+      "count": 0,
+      "hits": []
+    },
+    "websocket": {
+      "count": 0,
+      "hits": []
+    },
+    "eventsource": {
+      "count": 0,
+      "hits": []
+    },
+    "sendbeacon": {
+      "count": 0,
+      "hits": []
+    },
+    "dynamic_import_any": {
+      "count": 1,
+      "hits": [
+        [
+          "js/main.js",
+          37,
+          "const mod = await import('./audio.js');"
+        ]
+      ]
+    },
+    "speechSynthesis": {
+      "count": 0,
+      "hits": []
+    },
+    "audio_element": {
+      "count": 0,
+      "hits": []
+    },
+    "font_face": {
+      "count": 0,
+      "hits": []
+    },
+    "binary_assets": {
+      "count": 10,
+      "hits": [
+        [
+          "index.html",
+          13,
+          "<meta property=\"og:image\" content=\"https://aetherion.sohail-remote.top/og-cover.jpg\">"
+        ],
+        [
+          "index.html",
+          20,
+          "<meta name=\"twitter:image\" content=\"https://aetherion.sohail-remote.top/og-cover.jpg\">"
+        ],
+        [
+          "js/gl.js",
+          102,
+          "this.hdr = hdr;"
+        ],
+        [
+          "js/gl.js",
+          122,
+          "const internal = this.hdr ? gl.RGBA16F : gl.RGBA8;"
+        ],
+        [
+          "js/gl.js",
+          123,
+          "const type = this.hdr ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;"
+        ],
+        [
+          "js/main.js",
+          65,
+          "this.hdr = this.ctx.hdr;"
+        ],
+        [
+          "js/main.js",
+          321,
+          "this.rtScene = new RenderTarget(gl, 4, 4, { hdr: this.hdr, depth: true });"
+        ],
+        [
+          "js/main.js",
+          326,
+          "this.rtB.push(new RenderTarget(gl, 4, 4, { hdr: this.hdr }));"
+        ],
+        [
+          "js/main.js",
+          327,
+          "this.rtBt.push(new RenderTarget(gl, 4, 4, { hdr: this.hdr }));"
+        ],
+        [
+          "js/main.js",
+          328,
+          "this.rtBb.push(new RenderTarget(gl, 4, 4, { hdr: this.hdr }));"
+        ]
+      ]
+    },
+    "base64": {
+      "count": 0,
+      "hits": []
+    },
+    "three": {
+      "count": 2,
+      "hits": [
+        [
+          "index.html",
+          299,
+          "<p class=\"about-foot\">The rings, sphere, shards, ticks, sea, nebula, glyphs, drums, pads, reverb impulse and the Oracle vocalise are generated at runtime from t"
+        ],
+        [
+          "js/main.js",
+          3,
+          "// No Three.js. No libraries. No textures. No models. No samples."
+        ]
+      ]
+    },
+    "other_libs": {
+      "count": 17,
+      "hits": [
+        [
+          "js/audio.js",
+          402,
+          "name: 'Dm(add9)', root: 'D2', notes: ['D2', 'A2', 'D3', 'F3', 'A3', 'E4'],"
+        ],
+        [
+          "js/audio.js",
+          407,
+          "name: 'Bbmaj7#11', root: 'Bb1', notes: ['Bb1', 'F2', 'Bb2', 'D3', 'A3', 'E4'],"
+        ],
+        [
+          "js/audio.js",
+          417,
+          "name: 'A7sus4(b13)', root: 'A1', notes: ['A1', 'E2', 'A2', 'D3', 'G3', 'F4'],"
+        ],
+        [
+          "js/audio.js",
+          442,
+          "name: 'Dm9', root: 'D2', notes: ['D2', 'A2', 'D3', 'F3', 'A3', 'C4', 'E4'],"
+        ],
+        [
+          "js/audio.js",
+          446,
+          "name: 'Bbmaj7', root: 'Bb1', notes: ['Bb1', 'F2', 'Bb2', 'D3', 'F3', 'A3', 'D4'],"
+        ],
+        [
+          "js/audio.js",
+          477,
+          "name: 'Dm(add9)', root: 'D2', notes: ['D2', 'A2', 'D3', 'F3', 'A3', 'C4', 'E4', 'A4'],"
+        ],
+        [
+          "js/audio.js",
+          481,
+          "name: 'Bbmaj7', root: 'Bb1', notes: ['Bb1', 'F2', 'Bb2', 'D3', 'F3', 'A3', 'C4', 'F4'],"
+        ],
+        [
+          "js/audio.js",
+          514,
+          "name: 'Dm(add9)', root: 'D2', notes: ['D2', 'A2', 'D3', 'F3', 'A3', 'C4', 'E4'],"
+        ],
+        [
+          "js/audio.js",
+          518,
+          "name: 'Bb', root: 'Bb1', notes: ['Bb1', 'F2', 'Bb2', 'D3', 'F3', 'A3', 'D4'],"
+        ],
+        [
+          "js/audio.js",
+          522,
+          "name: 'Gm', root: 'G1', notes: ['G1', 'D2', 'G2', 'Bb2', 'D3', 'F3', 'Bb3', 'D4'],"
+        ],
+        [
+          "js/audio.js",
+          530,
+          "name: 'Dm(add9)', root: 'D2', notes: ['D2', 'A2', 'D3', 'F3', 'A3', 'C4', 'E4'],"
+        ],
+        [
+          "js/audio.js",
+          534,
+          "name: 'Bbmaj7#11', root: 'Bb1', notes: ['Bb1', 'F2', 'Bb2', 'D3', 'F3', 'A3', 'E4'],"
+        ]
+      ]
+    },
+    "eval": {
+      "count": 0,
+      "hits": []
+    }
+  },
+  "source_facts": {
+    "gl_programs_in_prog_obj": 14,
+    "shards_buildShardSeeds": "150",
+    "ticks_buildTickSeeds": "108",
+    "disk_buildDiskSeeds": "6800",
+    "dust_buildDustSeeds": "620",
+    "stars_buildStarData": "1900",
+    "streaks_buildStreakSeeds": "300",
+    "points_sum": 9320,
+    "acts_count": 5,
+    "oracle_lines_count": 5,
+    "bpm": "96",
+    "js_modules": 7,
+    "rings_count": 5
+  },
+  "css_font_sizes_below_9_5px": [],
+  "secret_scan_hits": []
+}

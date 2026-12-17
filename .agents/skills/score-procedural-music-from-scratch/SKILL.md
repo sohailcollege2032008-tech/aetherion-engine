@@ -331,9 +331,13 @@ Build an offline harness (`verify/audio-offline.html`) and a Python check script
    the words reliably, either fix articulation or describe it honestly as a stylised/“wordless” oracle voice
    with on-screen captions. Never write "pronounces word for word" until proven.
 
-Useful acceptance numbers from ÆTHERION after fixes (see `references/verification-protocol.md` for commands):
-acts LUFS −15.0…−13.3; true peaks −2.8…−1.9 dBFS; 0 clipped; Orbit bands 3.1/41.6/24.1/17.0/8.8/4.5/0.9%;
-voice-in-mix mid-band envelope r = 0.983 @ 0 ms; +5.8 dB presence lift in 250–4500 Hz; 33/33 audio checks.
+Useful acceptance numbers from ÆTHERION after the Round-4 mix/voice rebuild (see `references/verification-protocol.md` for commands):
+full mixes −16.5…−13.5 LUFS, true peaks −3.4…−1.8 dBFS, 0 clipped; **music-only beds** centroids 869–1719 Hz,
+A-weighted treble+air 6.5–12.8%, bass+sub 13.3–29.8%, bass−treble RMS gap 0.4–8.9 dB; dry Oracle >2.5 kHz
+5.9–16.2% (centroid 717–1189 Hz); measured output duck −6.4…−8.6 dB (42% Eternity + keyed presence dip);
+voice vs ducked bed +8.2…+14.3 dB broadband, +9.8…+15.9 dB @ 250–4500 Hz, +10.2…+22.2 dB @ 1–4.5 kHz, 300 ms
+SNR p10 +6.0…+11.5 dB; voice-in-mix envelope r = 0.985 @ 0 ms; 68/68 audio checks. Blind ASR still describes a
+synthetic, vocoded voice — keep the “vocalise + captions” framing.
 
 ### Pitfalls that actually cost time
 - Voice silent while music plays → a master EQ chain was wired only to the music bus, leaving `voiceDry → mix`

@@ -32,3 +32,5 @@ review/technical-round2/audio/spec/*.png
 review/audio-round2/renders/
 review/audio-round2/stems/
 review/audio-round2/analysis/*.png
+review/*/audio/*.wav
+review/*/raw/*.png

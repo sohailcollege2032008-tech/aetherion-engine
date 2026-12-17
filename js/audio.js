@@ -65,7 +65,7 @@
  *  Oracle voice: saw + mellow triangle glottal body (+detuned halo +sub octave) -> 4 parallel formant
  *  bandpasses (F1-F4) + low-passed shaped noise frication/breath -> HP 115 Hz -> low-shelf/presence EQ ->
  *  compressor -> dry + dedicated long vocal reverb + vocal ping-pong delay -> preGlue (bypasses music EQ).
- *  SFX/UI also enter at preGlue. Music ducks to 48% (45% in Eternity) while she speaks.
+ *  SFX/UI also enter at preGlue. Music ducks to 48% (42% in Eternity) with a keyed presence dip while she speaks.
  */
 
 const BPM = 96;
@@ -78,7 +78,7 @@ const LOOKAHEAD = 0.14;
 const TIMER_MS = 25;
 const MASTER_OUT = 0.86; // -1.31 dBFS hardware ceiling after the soft limiter
 const VOICE_DUCK = 0.48; // music bed drops to 48% (-6.4 dB) while the oracle speaks
-const voiceDuckForAct = (act) => (act === 4 ? 0.45 : VOICE_DUCK); // finale sits slightly deeper under the Oracle
+const voiceDuckForAct = (act) => (act === 4 ? 0.42 : VOICE_DUCK); // finale sits slightly deeper under the Oracle
 const TWO_PI = Math.PI * 2;
 
 // ============================================================================
@@ -162,18 +162,18 @@ const CONS = {
   D: { kind: 'vstop', dur: 0.070, closed: 0.50, burstF: 3600, burstQ: 1.2, aspF: 1900, aspQ: 0.6, aspG: 0.04, locus: [250, 1700, 2600] },
   G: { kind: 'vstop', dur: 0.075, closed: 0.52, burstF: 2300, burstQ: 1.1, aspF: 1700, aspQ: 0.6, aspG: 0.04, locus: [250, 2200, 2450] },
   // fricatives (nf/nq = noise bandpass centre/Q, an = noise gain, av = voice gain)
-  S: { kind: 'fric', dur: 0.115, nf: 5600, nq: 1.35, an: 0.24, av: 0, locus: [300, 1900, 2700] },
-  Z: { kind: 'fric', dur: 0.095, nf: 5400, nq: 1.25, an: 0.15, av: 0.40, locus: [300, 1800, 2700] },
-  SH: { kind: 'fric', dur: 0.120, nf: 2900, nq: 1.35, an: 0.26, av: 0, locus: [300, 1900, 2500] },
-  ZH: { kind: 'fric', dur: 0.085, nf: 2800, nq: 1.25, an: 0.15, av: 0.40, locus: [300, 1900, 2500] },
-  F: { kind: 'fric', dur: 0.100, nf: 4200, nq: 0.55, an: 0.12, av: 0, locus: [300, 1300, 2500] },
-  V: { kind: 'fric', dur: 0.072, nf: 3800, nq: 0.55, an: 0.08, av: 0.42, locus: [300, 1300, 2500] },
-  TH: { kind: 'fric', dur: 0.095, nf: 4800, nq: 0.5, an: 0.11, av: 0, locus: [300, 1500, 2600] },
-  DH: { kind: 'fric', dur: 0.062, nf: 4400, nq: 0.5, an: 0.06, av: 0.50, locus: [300, 1500, 2600] },
-  HH: { kind: 'fric', dur: 0.078, nf: 1500, nq: 0.45, an: 0.17, av: 0, locus: [500, 1500, 2500] },
+  S: { kind: 'fric', dur: 0.115, nf: 5400, nq: 1.35, an: 0.19, av: 0, locus: [300, 1900, 2700] },
+  Z: { kind: 'fric', dur: 0.095, nf: 5200, nq: 1.25, an: 0.12, av: 0.42, locus: [300, 1800, 2700] },
+  SH: { kind: 'fric', dur: 0.120, nf: 2900, nq: 1.35, an: 0.20, av: 0, locus: [300, 1900, 2500] },
+  ZH: { kind: 'fric', dur: 0.085, nf: 2800, nq: 1.25, an: 0.12, av: 0.42, locus: [300, 1900, 2500] },
+  F: { kind: 'fric', dur: 0.100, nf: 4000, nq: 0.55, an: 0.09, av: 0, locus: [300, 1300, 2500] },
+  V: { kind: 'fric', dur: 0.072, nf: 3700, nq: 0.55, an: 0.06, av: 0.42, locus: [300, 1300, 2500] },
+  TH: { kind: 'fric', dur: 0.095, nf: 4600, nq: 0.5, an: 0.085, av: 0, locus: [300, 1500, 2600] },
+  DH: { kind: 'fric', dur: 0.062, nf: 4200, nq: 0.5, an: 0.05, av: 0.50, locus: [300, 1500, 2600] },
+  HH: { kind: 'fric', dur: 0.078, nf: 1500, nq: 0.45, an: 0.13, av: 0, locus: [500, 1500, 2500] },
   // affricates (closure then frication)
-  CH: { kind: 'aff', dur: 0.145, closed: 0.36, nf: 3000, nq: 1.2, an: 0.24, av: 0, burstG: 0.16, locus: [250, 1900, 2600] },
-  JH: { kind: 'aff', dur: 0.105, closed: 0.36, nf: 2800, nq: 1.2, an: 0.15, av: 0.40, burstG: 0.12, locus: [250, 1900, 2600] },
+  CH: { kind: 'aff', dur: 0.145, closed: 0.36, nf: 3000, nq: 1.2, an: 0.19, av: 0, burstG: 0.12, locus: [250, 1900, 2600] },
+  JH: { kind: 'aff', dur: 0.105, closed: 0.36, nf: 2800, nq: 1.2, an: 0.12, av: 0.42, burstG: 0.09, locus: [250, 1900, 2600] },
   // nasals and approximants (voiced, formant targets, lower amplitude)
   M: { kind: 'voiced', dur: 0.075, f: [250, 1050, 2200], av: 0.58 },
   N: { kind: 'voiced', dur: 0.075, f: [260, 1650, 2600], av: 0.58 },
@@ -544,12 +544,12 @@ const ACTS = [
       }),
     ],
     pad: {
-      hp: 130, cutoff: 1300, q: 1.3, attack: 0.12, release: 0.38, waves: ['sawtooth', 'square', 'sawtooth'],
-      detunes: [-11, 0, 10], pans: [-0.62, 0, 0.62], osc: 0.38, gain: 0.30, lfoRate: 0.19, lfoDepth: 180,
+      hp: 150, cutoff: 1400, q: 1.3, attack: 0.12, release: 0.38, waves: ['sawtooth', 'square', 'sawtooth'],
+      detunes: [-11, 0, 10], pans: [-0.62, 0, 0.62], osc: 0.38, gain: 0.28, lfoRate: 0.19, lfoDepth: 180,
       rev: 0.2, openStart: 0.9, openEnd: 1.1, distort: 1.7,
     },
     acid: { gain: 0.155, cutoff: 600, envAmt: 4.4, q: 10.5, drive: 2.5, fdecay: 0.085, sub: 0.24 },
-    arp: { gain: 0.32, cutoff: 2850, q: 3.8, fdecay: 0.068, rev: 0.1, del: 0.22 },
+    arp: { gain: 0.355, cutoff: 3050, q: 3.8, fdecay: 0.07, rev: 0.1, del: 0.22 },
   },
 
   // --------------------------------------------------------------------------
@@ -558,7 +558,7 @@ const ACTS = [
   {
     name: 'ETERNITY',
     seed: 0x5005,
-    trim: 1.0,
+    trim: 0.90,
     chordBars: 2,
     chords: [
       chord({
@@ -584,10 +584,10 @@ const ACTS = [
       rev: 0.4, openStart: 0.86, openEnd: 1.14,
     },
     choir: {
-      formants: [780, 1220, 3100, 4600], qs: [8, 10, 11, 8], weights: [1.0, 0.62, 0.42, 0.38],
-      gain: 0.62, attack: 0.72, release: 1.45, rev: 0.54, cutoff: 7600, osc: 0.36,
+      formants: [780, 1220, 3100, 4600], qs: [8, 10, 11, 8], weights: [1.0, 0.62, 0.42, 0.46],
+      gain: 0.62, attack: 0.72, release: 1.45, rev: 0.54, cutoff: 8200, osc: 0.36,
     },
-    lead: { gain: 0.34, cutoff: 4600, q: 0.85, attack: 0.09, release: 0.32, detune: 10, rev: 0.4, del: 0.24 },
+    lead: { gain: 0.31, cutoff: 4700, q: 0.85, attack: 0.09, release: 0.32, detune: 10, rev: 0.4, del: 0.24 },
   },
 ];
 
@@ -817,10 +817,10 @@ function buildGraph(ctx, opts = {}) {
   musicDelayReturn.connect(musicDuck);
 
   // ---- oracle voice chain (not ducked; keeps the vocalise clearly above the music) ----
-  const voiceInput = gainNode(ctx, 2.1);
+  const voiceInput = gainNode(ctx, 2.25);
   const voiceHP = biquad(ctx, 'highpass', 115, 0.7);
-  const voiceEQ = biquad(ctx, 'peaking', 2600, 0.85, 1.5);
-  const voiceAir = biquad(ctx, 'lowshelf', 190, 0.7, 2.5);
+  const voiceMud = biquad(ctx, 'peaking', 320, 0.9, -2.8);   // cut boxy low-mid
+  const voiceEQ = biquad(ctx, 'peaking', 2500, 0.85, 1.0);   // gentle clarity only; no high boost on fricatives
   const voiceComp = ctx.createDynamicsCompressor();
   voiceComp.threshold.value = -22;
   voiceComp.knee.value = 16;
@@ -829,9 +829,9 @@ function buildGraph(ctx, opts = {}) {
   voiceComp.release.value = 0.14;
   const voiceDry = gainNode(ctx, 1.25);
   voiceInput.connect(voiceHP);
-  voiceHP.connect(voiceEQ);
-  voiceEQ.connect(voiceAir);
-  voiceAir.connect(voiceComp);
+  voiceHP.connect(voiceMud);
+  voiceMud.connect(voiceEQ);
+  voiceEQ.connect(voiceComp);
   voiceComp.connect(voiceDry);
   voiceDry.connect(preGlue);
 
@@ -864,7 +864,7 @@ function buildGraph(ctx, opts = {}) {
   uiBus.connect(preGlue);
 
   return {
-    ctx, mix, preGlue, glue, masterGain, shaper, outGain, offlineFade, analyser, musicDuck,
+    ctx, mix, preGlue, glue, masterGain, shaper, outGain, offlineFade, analyser, musicDuck, musicEQpres,
     musicRevIn, musicConvolver, musicRevReturn, musicDelay, musicDelayIn, musicDelayReturn,
     voiceInput, voiceDry, voiceComp, voiceRevReturn, voiceDelayReturn,
     sfxDry, uiBus,
@@ -907,7 +907,7 @@ function createSession(ctx, graph, act, startTime) {
 function makeTransient(ctx, graph) {
   return {
     act: -1, cfg: null, trim: 1, dry: graph.sfxDry, rev: graph.musicRevIn, del: graph.musicDelayIn,
-    bassDuck: graph.sfxDry, noiseBuf: graph.noiseBuf, rng: mulberry32((Math.random() * 0x7fffffff) | 0),
+    bassDuck: graph.sfxDry, noiseBuf: graph.noiseBuf, rng: mulberry32(0x51f0),
     graph,
   };
 }
@@ -1297,12 +1297,15 @@ function playShimmer(ctx, sess, t, dur, notes, gainLevel, o = {}) {
   const partials = [
     { mult: 0.997, lvl: 0.72, pan: -1, atk: 0.9 },
     { mult: 1.003, lvl: 0.72, pan: 1, atk: 1.0 },
-    { mult: 3.985, lvl: 0.58, pan: 0.35, atk: 0.72 }, // glassy upper octave -> air band
-    { mult: 7.94, lvl: 0.16, pan: -0.4, atk: 0.9 },  // fine frost partial -> treble sheen
+    { mult: 2.0, lvl: 0.52, pan: -0.2, atk: 0.8 },  // upper octave (5-7 kHz): A-weighted treble body
+    { mult: 3.0, lvl: 0.38, pan: 0.15, atk: 0.76 },  // 12th (7-10.5 kHz): treble presence
+    { mult: 3.985, lvl: 0.46, pan: 0.35, atk: 0.72 }, // glassy 2-octave partial -> air band
+    { mult: 7.94, lvl: 0.14, pan: -0.4, atk: 0.9 },  // fine frost partial (clamped below Nyquist)
   ];
   for (let i = 0; i < n; i++) {
     const f = hz(notes[i]);
     for (const pt of partials) {
+      if (f * pt.mult >= 0.45 * ctx.sampleRate) continue; // never schedule oscillators near/above Nyquist
       const osc = ctx.createOscillator();
       osc.type = 'sine';
       osc.frequency.value = f * pt.mult;
@@ -1548,6 +1551,8 @@ function playLead(ctx, sess, t, freq, dur, o = {}) {
 //  5. Oracle formant vocalise synthesiser (per-phoneme scheduling)
 // ============================================================================
 
+const PRESENCE_BASE_DB = 3.5;   // music master peaking @ 2.8 kHz (0.8 Q)
+const PRESENCE_DUCK_DB = -4.8;  // keyed sidechain dip in the 1-4.5 kHz presence zone while the Oracle speaks
 function scheduleVoiceDuck(graph, tVoice, duration, depth = VOICE_DUCK) {
   const p = graph.musicDuck.gain;
   const t0 = Math.max(0, tVoice - 0.1);
@@ -1555,6 +1560,14 @@ function scheduleVoiceDuck(graph, tVoice, duration, depth = VOICE_DUCK) {
   p.linearRampToValueAtTime(depth, t0 + 0.22);
   p.setValueAtTime(depth, tVoice + duration + 0.08);
   p.linearRampToValueAtTime(1, tVoice + duration + 0.62);
+  // Voice-keyed dynamic presence dip: carves the bed's 1-4.5 kHz presence zone slightly further under the Oracle.
+  if (graph.musicEQpres) {
+    const q = graph.musicEQpres.gain;
+    q.setValueAtTime(PRESENCE_BASE_DB, t0);
+    q.linearRampToValueAtTime(PRESENCE_DUCK_DB, t0 + 0.22);
+    q.setValueAtTime(PRESENCE_DUCK_DB, tVoice + duration + 0.08);
+    q.linearRampToValueAtTime(PRESENCE_BASE_DB, tVoice + duration + 0.62);
+  }
 }
 
 /**
@@ -1573,10 +1586,10 @@ function scheduleVoiceLine(ctx, graph, act, lineT, opts = {}) {
   // ---- glottal excitation: saw main + slightly detuned shimmer + sub-octave ----
   const voiceG = gainNode(ctx, 0.0001); // voicing envelope on the glottal path
   const branches = [
-    { wave: 'sawtooth', gain: 0.80, mult: 1, detune: 0 },   // glottal buzz
-    { wave: 'triangle', gain: 0.50, mult: 1, detune: 0 },   // soft glottal body (mellower, less bit-crushed)
-    { wave: 'sawtooth', gain: 0.15, mult: 1, detune: 7 },   // +7 cents halo
-    { wave: 'sawtooth', gain: 0.05, mult: 0.5, detune: 0 }, // subtle sub octave
+    { wave: 'sawtooth', gain: 0.64, mult: 1, detune: 0 },   // glottal buzz
+    { wave: 'triangle', gain: 0.66, mult: 1, detune: 0 },   // soft glottal body (mellower, less bit-crushed)
+    { wave: 'sawtooth', gain: 0.12, mult: 1, detune: 7 },   // +7 cents halo
+    { wave: 'sawtooth', gain: 0.025, mult: 0.5, detune: 0 }, // minimal sub octave (no mud)
   ];
   const glottalOscs = [];
   for (const b of branches) {
@@ -1595,7 +1608,7 @@ function scheduleVoiceLine(ctx, graph, act, lineT, opts = {}) {
     { f: biquad(ctx, 'bandpass', 500, 5.6), g: gainNode(ctx, 1.0) },
     { f: biquad(ctx, 'bandpass', 1500, 6.8), g: gainNode(ctx, 0.90) },
     { f: biquad(ctx, 'bandpass', 2500, 8.2), g: gainNode(ctx, 0.52) },
-    { f: biquad(ctx, 'bandpass', 3500, 7.5), g: gainNode(ctx, 0.22) },
+    { f: biquad(ctx, 'bandpass', 3500, 7.0), g: gainNode(ctx, 0.18) },
   ];
   for (const { f, g } of formants) {
     voiceG.connect(f);
@@ -1608,7 +1621,7 @@ function scheduleVoiceLine(ctx, graph, act, lineT, opts = {}) {
   nSrc.buffer = graph.noiseBuf;
   nSrc.loop = true;
   const nFilt = biquad(ctx, 'bandpass', 5000, 1.2);
-  const nLP = biquad(ctx, 'lowpass', 4800, 0.7);
+  const nLP = biquad(ctx, 'lowpass', 4200, 0.7);
   const nGain = gainNode(ctx, 0.0001);
   nSrc.connect(nFilt);
   nFilt.connect(nLP);
@@ -1664,8 +1677,10 @@ function scheduleVoiceLine(ctx, graph, act, lineT, opts = {}) {
     const d = it.dur;
 
     if (info.pause) {
-      voiceG.gain.setTargetAtTime(0.0001, t + 0.015, 0.014);
-      nGain.gain.setTargetAtTime(0.001, t + 0.01, 0.018);
+      // Keep a soft sustained vocalise hum through phrase pauses instead of cutting to silence:
+      // smoother musical line and no holes where the bed re-takes the foreground.
+      voiceG.gain.setTargetAtTime(0.32, t + 0.015, 0.05);
+      nGain.gain.setTargetAtTime(0.002, t + 0.01, 0.03);
       continue;
     }
 
@@ -1679,12 +1694,12 @@ function scheduleVoiceLine(ctx, graph, act, lineT, opts = {}) {
         nFilt.frequency.setTargetAtTime(info.f0[1], t, 0.03);
         nFilt.frequency.setTargetAtTime(info.f1[1], tMid, 0.06);
         nFilt.Q.setTargetAtTime(1.35, t, 0.03);
-        nGain.gain.setTargetAtTime(0.008, t, 0.03);
+        nGain.gain.setTargetAtTime(0.0055, t, 0.03);
       } else {
         setFormants(info.f, t, 0.045);
         nFilt.frequency.setTargetAtTime(info.f[1], t, 0.04);
         nFilt.Q.setTargetAtTime(1.3, t, 0.03);
-        nGain.gain.setTargetAtTime(0.007, t, 0.03);
+        nGain.gain.setTargetAtTime(0.0048, t, 0.03);
       }
       continue;
     }
@@ -1695,7 +1710,7 @@ function scheduleVoiceLine(ctx, graph, act, lineT, opts = {}) {
       voiceG.gain.setTargetAtTime(def.av, t, 0.022);
       nFilt.frequency.setTargetAtTime(def.f[1], t, 0.03);
       nFilt.Q.setTargetAtTime(1.2, t, 0.03);
-      nGain.gain.setTargetAtTime(0.004, t, 0.03);
+      nGain.gain.setTargetAtTime(0.003, t, 0.03);
       continue;
     }
 
@@ -1724,7 +1739,7 @@ function scheduleVoiceLine(ctx, graph, act, lineT, opts = {}) {
       // burst
       nFilt.frequency.setValueAtTime(def.burstF, tb);
       nFilt.Q.setValueAtTime(def.burstQ, tb);
-      const burstAmp = def.kind === 'ustop' ? 0.18 : 0.12;
+      const burstAmp = def.kind === 'ustop' ? 0.145 : 0.10;
       nGain.gain.setTargetAtTime(burstAmp, tb, 0.002);
       // aspiration
       const ta = tb + burstDur;
@@ -1870,24 +1885,24 @@ function playSurge(ctx, graph, act, now) {
 function playTransition(ctx, graph, fromAct, toAct, now) {
   const tx = makeTransient(ctx, graph);
   const t = now + 0.004;
-  playImpact(ctx, tx, t, { gain: 0.36, f0: 92, f1: 30, decay: 1.9, rev: 0.42, wash: 0.1, crash: 0.07 });
+  playImpact(ctx, tx, t, { gain: 0.29, f0: 92, f1: 32, decay: 1.7, rev: 0.42, wash: 0.1, crash: 0.08 });
   // reverse swell leading into the crash hit
   playReverseSwell(ctx, tx, t, 0.72, { gain: 0.065 });
   // upward riser with slight tail that lands on the new downbeat shimmer
   playRiser(ctx, tx, t + 0.04, 0.7, { gain: 0.085, f0: 260, f1: 6500, q: 1.1, rev: 0.35 });
   const hit = t + 0.74;
-  playCrash(ctx, tx, hit, { gain: 0.13, decay: 1.55, rev: 0.42, hp: 4300 });
+  playCrash(ctx, tx, hit, { gain: 0.16, decay: 1.6, rev: 0.42, hp: 4100 });
   // sparkle cluster in the destination key
   const ch = ACTS[toAct].chords[0];
   const top = ch.arpMidis.slice(-4).map((m) => m + 12);
   const notes = top.map((m) => hz(m));
   for (let i = 0; i < notes.length; i++) {
     playBell(ctx, tx, hit + i * 0.055, notes[i], {
-      gain: 0.05, dur: 1.15, index: 0.95, ratio: 2.005, pan: i % 2 ? 0.3 : -0.3, rev: 0.48, del: 0.32, tine: 0.16, lp: 9000,
+      gain: 0.06, dur: 1.15, index: 1.0, ratio: 2.005, pan: i % 2 ? 0.3 : -0.3, rev: 0.48, del: 0.32, tine: 0.2, lp: 10200,
     });
   }
   // soft key-root chime anchoring the new act
-  playBell(ctx, tx, hit, hz(ch.rootMidi + 24), { gain: 0.045, dur: 1.4, index: 1.0, ratio: 2.005, rev: 0.5, del: 0.25, tine: 0.18 });
+  playBell(ctx, tx, hit, hz(ch.rootMidi + 24), { gain: 0.05, dur: 1.4, index: 1.05, ratio: 2.005, rev: 0.5, del: 0.25, tine: 0.2, lp: 10000 });
   void fromAct;
 }
 
@@ -2075,7 +2090,7 @@ function triggerChord(ctx, sess, act, chord, chordIdx, bar, time, opts) {
     case 3: {
       const loop = Math.floor(bar / 8);
       const tension = chord.name.indexOf('A7b9') === 0 ? 1.12 : 1.0;
-      playPadChord(ctx, sess, time, chordDur, chord.noteMidis, A.pad, (0.88 + 0.075 * Math.min(loop, 4)) * tension, 0.96);
+      playPadChord(ctx, sess, time, chordDur, chord.noteMidis, A.pad, (0.68 + 0.16 * Math.min(loop, 4)) * tension, 0.96);
       playSub(ctx, sess, time, chordDur, chord.rootMidi, { gain: 0.095, attack: 0.04, release: 0.25, rev: 0.03 });
       break;
     }
@@ -2091,10 +2106,11 @@ function triggerChord(ctx, sess, act, chord, chordIdx, bar, time, opts) {
         playChoirPad(ctx, sess, time, chordDur, chord.choirMidis.slice(1, 4).map((m) => m + 12), {
           ...A.choir, gain: A.choir.gain * 0.4, rev: 0.62, cutoff: 6800,
         }, Math.min(1, 0.55 + 0.13 * (phase - 2)));
-        playShimmer(ctx, sess, time, chordDur, chord.arpMidis.slice(-4).map((m) => m + 12), 0.024 * (0.55 + 0.16 * Math.min(phase, 4)), { attack: 1.1, release: 1.5, rev: 0.52, panSpread: 0.6 });
       }
+      // Eternity glass air: present from the opening chord, opening up across phases (opens the 5-12 kHz top)
+      playShimmer(ctx, sess, time, chordDur, chord.arpMidis.slice(-4).map((m) => m + 12), (phase >= 1 ? 0.086 : 0.055) * (0.55 + 0.18 * Math.min(phase, 4)), { attack: 1.1, release: 1.5, rev: 0.52, panSpread: 0.6 });
       // long noble sub root under the bass pattern
-      playSub(ctx, sess, time, chordDur, chord.rootMidi, { gain: 0.06 + 0.010 * Math.min(phase, 4), attack: 0.22, release: 0.8, rev: 0.06 });
+      playSub(ctx, sess, time, chordDur, chord.rootMidi, { gain: 0.044 + 0.008 * Math.min(phase, 4), attack: 0.22, release: 0.8, rev: 0.06 });
       scheduleChordPhrases(ctx, sess, act, chord, chordIdx, bar, time, opts);
       break;
     }
@@ -2320,7 +2336,7 @@ function stepRift(ctx, sess, A, bar, s, time, chord, chordIdx, barInChord, opts)
   // rolling 16th hats with accented opens; 32nd rolls on turnaround bars
   {
     const accent = s % 4 === 0 ? 1.0 : s % 4 === 2 ? 0.9 : 0.62;
-    playHat(ctx, sess, time, { gain: 0.285 * accent, decay: s % 4 === 2 ? 0.15 : 0.052, hp: s % 4 === 2 ? 7000 : 7500, bp: s % 4 === 2 ? 9700 : 10200, pan: s % 2 ? 0.16 : -0.16, rev: 0.035 });
+    playHat(ctx, sess, time, { gain: (0.26 + 0.03 * Math.min(loop, 2)) * accent, decay: s % 4 === 2 ? 0.15 : 0.054, hp: s % 4 === 2 ? 7000 : 7500, bp: s % 4 === 2 ? 9700 : 10200, pan: s % 2 ? 0.16 : -0.16, rev: 0.035 });
     if (loop >= 1 && s % 2 === 1) {
       playHat(ctx, sess, time + STEP * 0.5, { gain: 0.115, decay: 0.04, hp: 7800, bp: 10600, pan: s % 2 ? -0.24 : 0.24, rev: 0.03 });
     }
@@ -2353,7 +2369,7 @@ function stepRift(ctx, sess, A, bar, s, time, chord, chordIdx, barInChord, opts)
     if (inHorizon(opts, tt)) {
       const frequency = hz(arp[idx]);
       playPluck(ctx, sess, tt, frequency, {
-        gain: A.arp.gain * (0.92 + 0.025 * Math.min(loop, 3)) * vel, dur: 0.155, cutoff: 1960 + 190 * Math.min(loop, 3) + (s % 4 === 0 ? 330 : 0),
+        gain: A.arp.gain * (0.72 + 0.16 * Math.min(loop, 3)) * vel, dur: 0.155, cutoff: 2000 + 260 * Math.min(loop, 3) + (s % 4 === 0 ? 330 : 0),
         q: 4.0, fdecay: 0.055, rev: 0.11, del: 0.21, pan: s % 2 ? 0.27 : -0.27, wave1: 'sawtooth', wave2: 'square', detune: 5, attack: 0.002,
       });
       if (loop >= 1 && s % 2 === 0) {
@@ -2431,8 +2447,8 @@ function stepEternity(ctx, sess, A, bar, s, time, chord, chordIdx, barInChord, o
       if (inHorizon(opts, tt)) {
         const accent = s % 4 === 0;
         playBell(ctx, sess, tt, hz(note), {
-          gain: (accent ? 0.27 : 0.205) * (0.78 + 0.09 * k), dur: 1.3 + 0.08 * k, index: 1.35, ratio: 3.005, rev: 0.42, del: 0.34,
-          pan: j % 2 ? 0.38 : -0.38, tine: 0.22, lp: 9800,
+          gain: (accent ? 0.34 : 0.26) * (0.78 + 0.09 * k), dur: 1.3 + 0.08 * k, index: 1.55, ratio: 3.005, rev: 0.42, del: 0.34,
+          pan: j % 2 ? 0.38 : -0.38, tine: 0.26, lp: 11800,
         });
       }
     }
@@ -2441,8 +2457,8 @@ function stepEternity(ctx, sess, A, bar, s, time, chord, chordIdx, barInChord, o
       if (inHorizon(opts, tt)) {
         const note = arp[(s * 3 + chordIdx * 2 + 2) % arp.length] + 12;
         playBell(ctx, sess, tt, hz(note), {
-          gain: 0.14 + 0.016 * Math.min(phase, 3), dur: 0.86, index: 1.2, ratio: 2.003, rev: 0.42, del: 0.36,
-          pan: s % 4 === 3 ? -0.5 : 0.5, tine: 0.14, lp: 10800,
+          gain: 0.21 + 0.022 * Math.min(phase, 3), dur: 0.86, index: 1.3, ratio: 2.003, rev: 0.42, del: 0.36,
+          pan: s % 4 === 3 ? -0.5 : 0.5, tine: 0.18, lp: 12500,
         });
       }
     }
@@ -2748,6 +2764,11 @@ class AudioEngine {
       const p = this._graph.musicDuck.gain;
       holdParam(p, now);
       p.linearRampToValueAtTime(1, now + 0.16);
+      if (this._graph.musicEQpres) {
+        const q = this._graph.musicEQpres.gain;
+        holdParam(q, now);
+        q.linearRampToValueAtTime(PRESENCE_BASE_DB, now + 0.16);
+      }
     }
   }
 

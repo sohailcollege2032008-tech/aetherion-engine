@@ -1,0 +1,106 @@
+rendered rerender_act2_full14 2688044 bytes in 35.0s
+rendered rerender_act2_novoice14 2688044 bytes in 30.8s
+rendered rerender_act2_duckonly14 2688044 bytes in 28.7s
+rendered rerender_act2_voicewet 1142444 bytes in 1.8s
+rendered rerender_act2_voicedry 1104044 bytes in 1.7s
+rendered rerender_act4_voicedry 1276844 bytes in 1.8s
+rendered rerender_sfx_surge_act2 537644 bytes in 1.3s
+rendered rerender_sfx_hover 192044 bytes in 0.7s
+=== SUMMARY ===
+{
+  "elapsed_render_s": 105.3,
+  "determinism_vs_existing": {
+    "rerender_act2_full14": {
+      "ref": "verify/audio/act2_orbit.wav",
+      "same_sha256": false,
+      "mine_sha": "308680298f08c9c1",
+      "ref_sha": "ccfb59a78a4fdc3f"
+    },
+    "rerender_act2_novoice14": {
+      "ref": "verify/audio/act2_orbit_novoice.wav",
+      "same_sha256": false,
+      "mine_sha": "8113b726d28862f4",
+      "ref_sha": "fe544e595b8d578a"
+    },
+    "rerender_act2_duckonly14": {
+      "ref": "verify/audio/act2_orbit_duckonly.wav",
+      "same_sha256": false,
+      "mine_sha": "c8e1056fbb644476",
+      "ref_sha": "c20e71eb666e175a"
+    },
+    "rerender_act2_voicewet": {
+      "ref": "verify/audio/voice_act2_orbit.wav",
+      "same_sha256": false,
+      "mine_sha": "828837cc334dbcd3",
+      "ref_sha": "d9f8fa934aac91fe"
+    },
+    "rerender_act2_voicedry": {
+      "ref": "verify/audio/voice_act2_orbit_dry.wav",
+      "same_sha256": false,
+      "mine_sha": "3996d405e8387428",
+      "ref_sha": "051fe576a761c7f9"
+    },
+    "rerender_act4_voicedry": {
+      "ref": "verify/audio/voice_act4_eternity_dry.wav",
+      "same_sha256": false,
+      "mine_sha": "ca79cce406800e1e",
+      "ref_sha": "4495689581d03c1e"
+    },
+    "rerender_sfx_surge_act2": {
+      "ref": "verify/audio/sfx_surge_act2.wav",
+      "same_sha256": false,
+      "mine_sha": "2c0cd65c4c50fc6a",
+      "ref_sha": "a743e31f8d43165f"
+    },
+    "rerender_sfx_hover": {
+      "ref": "verify/audio/sfx_hover.wav",
+      "same_sha256": true,
+      "mine_sha": "2852673459e90bc6",
+      "ref_sha": "2852673459e90bc6"
+    }
+  },
+  "checks": {
+    "no_console_errors": true,
+    "act2_dry_above_2_5k_le_20": true,
+    "all_dry_above_2_5k_le_20": true,
+    "duck_depth_3_to_7db_act2_ours": true,
+    "all_duck_depth_3_to_7db": true,
+    "all_voice_margin_250_4500_ge_7db": true,
+    "music_only_centroids_all_match_readme_range_904_1522": true,
+    "music_only_bass_sub_all_le_30": true,
+    "act2_voice_in_mix_corr_ge_0_9_ours": true,
+    "long25_act4_dynamic_arc_range_ge_1_5db": true,
+    "sfx_all_unclipped": true,
+    "rerenders_deterministic_vs_existing": false
+  },
+  "all_checks_passed": false,
+  "console_errors": [],
+  "page_errors": []
+}
+OURS act2_full14: {'dur': 14.0, 'peak_dbfs': -1.79, 'rms_dbfs': -18.28, 'clipped': 0, 'lufs': -15.0, 'true_peak': -1.8}
+OURS act2_novoice14: {'dur': 14.0, 'peak_dbfs': -1.79, 'rms_dbfs': -20.21, 'clipped': 0, 'lufs': -16.9, 'true_peak': -1.8, 'tonal': {'centroid_hz': 1413.2, 'bands_pct': {'sub_20_60': 2.12, 'bass_60_160': 27.28, 'lowmid_160_500': 22.98, 'mid_500_2000': 30.15, 'highmid_2k_5k': 10.23, 'treble_5k_12k': 5.29, 'air_12k_20k': 1.96}, 'bass_sub_pct': 29.4, 'treble_air_raw_pct': 7.25, 'treble_air_a_weighted_pct': 9.19, 'bass_rms_dbfs': -26.22, 'treble_rms_dbfs': -33.3, 'bass_minus_treble_db': 7.08}}
+OURS act2_voicedry: {'dur': 5.75, 'peak_dbfs': -3.34, 'rms_dbfs': -17.39, 'clipped': 0, 'lufs': -12.6, 'true_peak': -3.3, 'dry_timbre': {'centroid_hz': 865.5, 'above_2k_pct': 12.8, 'above_2_5k_pct': 9.98, 'above_4_5k_pct': 2.2}}
+OURS act2_duck_margin: {'duck_depth_db': 6.12, 'voice_vs_ducked_broadband_db': 11.67, 'voice_vs_ducked_250_4500_db': 13.8, 'voice_vs_ducked_1k_4500_db': 12.8, 'snr_300ms_p10_db': 9.9, 'snr_300ms_median_db': 11.69}
+OURS act2_voice_in_mix: {'diff_pre_dbfs': -49.45, 'diff_during_dbfs': -15.67, 'envelope_corr': 0.978, 'best_lag_ms': 0}
+OURS act2 high ownership: {'full_high_energy': 1488.26, 'music_only_high_energy': 1035.94, 'oracle_excess_share_pct': 30.39}
+OURS act4 dry timbre: {'centroid_hz': 664.9, 'above_2k_pct': 8.76, 'above_2_5k_pct': 5.88, 'above_4_5k_pct': 1.35}
+OURS sfx: {'dur': 2.8, 'peak_dbfs': -13.69, 'rms_dbfs': -32.75, 'centroid_hz': 873.0, 'clipped': 0} {'dur': 1.0, 'peak_dbfs': -38.76, 'rms_dbfs': -64.33, 'centroid_hz': 1578.0, 'clipped': 0}
+ACT 0: music centroid 1522.0 Hz, bass+sub 13.96%, treble+air A 8.15%, raw 6.86%, gap 1.56 dB | dry >2.5k 13.14% centroid 1041.6 | duck 6.29 dB, margin broad 12.16, 250-4500 13.51, 1k-4500 10.2, p10 7.75 | long25 delta 2.45 dB bars [-23.55, -21.77, -22.07, -22.02, -21.13, -20.45, -20.83, -20.15, -19.67, -18.94] | ownership 37.91%
+ACT 1: music centroid 1123.0 Hz, bass+sub 29.79%, treble+air A 12.81%, raw 6.96%, gap 6.8 dB | dry >2.5k 8.66% centroid 823.1 | duck 6.33 dB, margin broad 14.97, 250-4500 16.34, 1k-4500 18.16, p10 12.08 | long25 delta 4.49 dB bars [-26.25, -25.15, -22.26, -22.67, -19.22, -19.35, -19.9, -19.97, -19.03, -19.46] | ownership 54.51%
+ACT 2: music centroid 1413.2 Hz, bass+sub 29.4%, treble+air A 9.19%, raw 7.25%, gap 7.08 dB | dry >2.5k 9.98% centroid 865.5 | duck 6.13 dB, margin broad 11.68, 250-4500 13.83, 1k-4500 12.86, p10 9.88 | long25 delta 1.67 dB bars [-22.25, -21.73, -20.35, -21.66, -18.22, -20.48, -18.79, -20.88, -18.77, -20.87] | ownership 30.39%
+ACT 3: music centroid 904.3 Hz, bass+sub 29.21%, treble+air A 7.55%, raw 4.46%, gap 8.83 dB | dry >2.5k 16.8% centroid 1219.0 | duck 5.91 dB, margin broad 8.01, 250-4500 10.51, 1k-4500 10.85, p10 3.22 | long25 delta 0.11 dB bars [-18.11, -18.41, -18.55, -18.4, -17.61, -18.31, -18.52, -18.34, -17.76, -18.42] | ownership 51.07%
+ACT 4: music centroid 1295.4 Hz, bass+sub 25.73%, treble+air A 4.56%, raw 4.47%, gap 7.94 dB | dry >2.5k 5.88% centroid 664.9 | duck 6.51 dB, margin broad 9.21, 250-4500 9.61, 1k-4500 6.66, p10 -0.34 | long25 delta 2.23 dB bars [-19.72, -20.06, -17.59, -18.15, -16.62, -17.89, -16.94, -17.14, -15.93, -16.59] | ownership 4.87%
+EXISTING act2 voice_in_mix: {'diff_pre_dbfs': -49.45, 'diff_during_dbfs': -15.67, 'envelope_corr': 0.978, 'best_lag_ms': 0}
+EXISTING sfx_click.wav {'dur': 1.0, 'peak_dbfs': -34.63, 'rms_dbfs': -58.01, 'centroid_hz': 1131.0, 'clipped': 0}
+EXISTING sfx_hover.wav {'dur': 1.0, 'peak_dbfs': -38.76, 'rms_dbfs': -64.33, 'centroid_hz': 1578.0, 'clipped': 0}
+EXISTING sfx_surge_act0.wav {'dur': 2.8, 'peak_dbfs': -13.69, 'rms_dbfs': -32.79, 'centroid_hz': 891.0, 'clipped': 0}
+EXISTING sfx_surge_act1.wav {'dur': 2.8, 'peak_dbfs': -13.69, 'rms_dbfs': -32.61, 'centroid_hz': 869.0, 'clipped': 0}
+EXISTING sfx_surge_act2.wav {'dur': 2.8, 'peak_dbfs': -13.69, 'rms_dbfs': -32.76, 'centroid_hz': 866.0, 'clipped': 0}
+EXISTING sfx_surge_act3.wav {'dur': 2.8, 'peak_dbfs': -13.69, 'rms_dbfs': -32.66, 'centroid_hz': 880.0, 'clipped': 0}
+EXISTING sfx_surge_act4.wav {'dur': 2.8, 'peak_dbfs': -13.69, 'rms_dbfs': -32.75, 'centroid_hz': 896.0, 'clipped': 0}
+EXISTING sfx_transition_0to1.wav {'dur': 4.2, 'peak_dbfs': -12.06, 'rms_dbfs': -28.5, 'centroid_hz': 600.0, 'clipped': 0}
+EXISTING sfx_transition_1to2.wav {'dur': 4.2, 'peak_dbfs': -12.27, 'rms_dbfs': -28.52, 'centroid_hz': 596.0, 'clipped': 0}
+EXISTING sfx_transition_2to3.wav {'dur': 4.2, 'peak_dbfs': -11.96, 'rms_dbfs': -28.58, 'centroid_hz': 569.0, 'clipped': 0}
+EXISTING sfx_transition_3to4.wav {'dur': 4.2, 'peak_dbfs': -12.19, 'rms_dbfs': -28.5, 'centroid_hz': 673.0, 'clipped': 0}
+EXISTING sfx_transition_4to0.wav {'dur': 4.2, 'peak_dbfs': -12.37, 'rms_dbfs': -28.57, 'centroid_hz': 487.0, 'clipped': 0}
+EXIT=0

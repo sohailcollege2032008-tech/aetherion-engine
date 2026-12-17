@@ -1,0 +1,144 @@
+PROBE FOLLOWUP: 9/13 passed
+PASS skip_space_audio_running_non_silent
+PASS autotour_advances_at_act_end
+PASS autotour_paused_no_advance_past_end
+PASS manifesto_auto_tour_button_toggles_off_on
+PASS manifesto_open_clock_audio_continue_autotour_waits
+PASS manifesto_escape_closes_focus_aboutBtn
+PASS autotour_advances_after_manifesto_closed
+FAIL caption_visible_in_voice_window  [{"wall": 39340.40000009537, "frame": 38, "actTime": 4.284, "sc": 4.904, "vis": true, "op": 1, "text": "\u201cEvery orbit bends the s"}]
+FAIL act_clock_tracks_audio_session_clock  [lag(session-actTime)=+0.620s at caption visible; switch actTime=0 sc=0.09722222222221788 -> at_visible actTime=4.284 sc=4.904 (wall 4.95s)]
+PASS no_console_or_page_errors
+PASS reduced_motion_camera_static_after_enter
+FAIL reduced_motion_fov_static_after_enter  [FOV drifted 0.7932 deg over ~7.8s act time: [37.5903, 37.3407, 37.2382, 37.0692, 36.9389, 36.7971] (README: camera damping disabled under reduced motion)]
+FAIL reduced_motion_fov_static_on_act_switch  [after switch to Rift fov samples: [37.0669, 37.6239, 38.0535, 38.5206] (target 39.5)]
+notes: {
+ "caption_clock": {
+  "switch": {
+   "t": 34390.90000009537,
+   "actTime": 0,
+   "sc": 0.09722222222221788,
+   "avail": true,
+   "auto": false
+  },
+  "at_visible": {
+   "wall": 39340.40000009537,
+   "frame": 38,
+   "actTime": 4.284,
+   "sc": 4.904,
+   "vis": true,
+   "op": 1,
+   "text": "\u201cEvery orbit bends the s"
+  },
+  "session_minus_actTime_lag_s": 0.62,
+  "samples": [
+   {
+    "wall": 34395.5,
+    "frame": 31,
+    "actTime": 0,
+    "sc": 0.1,
+    "vis": false,
+    "op": 0,
+    "text": "\u201cEvery orbit bends the s"
+   },
+   {
+    "wall": 34605.40000009537,
+    "frame": 31,
+    "actTime": 0,
+    "sc": 0.3,
+    "vis": false,
+    "op": 0,
+    "text": "\u201cEvery orbit bends the s"
+   },
+   {
+    "wall": 34812.40000009537,
+    "frame": 32,
+    "actTime": 0,
+    "sc": 0.504,
+    "vis": false,
+    "op": 0,
+    "text": "\u201cEvery orbit bends the s"
+   },
+   {
+    "wall": 35022.10000014305,
+    "frame": 32,
+    "actTime": 0,
+    "sc": 0.718,
+    "vis": false,
+    "op": 0,
+    "text": "\u201cEvery orbit bends the s"
+   },
+   {
+    "wall": 35234.90000009537,
+    "frame": 32,
+    "actTime": 0,
+    "sc": 0.893,
+    "vis": false,
+    "op": 0,
+    "text": "\u201cEvery orbit bends the s"
+   },
+   {
+    "wall": 35449.90000009537,
+    "frame": 32,
+    "actTime": 0,
+    "sc": 1.101,
+    "vis": false,
+    "op": 0,
+    "text": "\u201cEvery orbit bends the s"
+   }
+  ]
+ },
+ "reduced_enter_samples": [
+  {
+   "act": 0,
+   "t": 0.69,
+   "fov": 37.5903,
+   "yaw": -0.68,
+   "pitch": 0.13,
+   "dist": 9.9,
+   "targetY": 0.18,
+   "targetX": -1.02,
+   "auto": false
+  },
+  {
+   "act": 0,
+   "t": 2.28,
+   "fov": 37.3407,
+   "yaw": -0.68,
+   "pitch": 0.13,
+   "dist": 9.9,
+   "targetY": 0.18,
+   "targetX": -1.02,
+   "auto": false
+  },
+  {
+   "act": 0,
+   "t": 3.06,
+   "fov": 37.2382,
+   "yaw": -0.68,
+   "pitch": 0.13,
+   "dist": 9.9,
+   "targetY": 0.18,
+   "targetX": -1.02,
+   "auto": false
+  },
+  {
+   "act": 0,
+   "t": 4.9,
+   "fov": 37.0692,
+   "yaw": -0.68,
+   "pitch": 0.13,
+   "dist": 9.9,
+   "targetY": 0.18,
+   "targetX": -1.02,
+   "auto": false
+  },
+  {
+   "act": 0,
+   "t": 6.57,
+   "fov": 36.9389,
+   "yaw": -0.68,
+   "pitch": 0.13,
+   "dist": 9.9,
+   "targetY": 0.18,
+   "targ

@@ -1,0 +1,8 @@
+attract: True ctx: {'started': False, 'act': 0, 'muted': False, 'ctxState': 'none', 'sr': 0, 'ctxTime': 0, 'ticks': 0, 'clock': {'available': False, 'elapsed': 0}}
+after enter: {'started': True, 'act': 0, 'muted': False, 'ctxState': 'running', 'sr': 44100, 'ctxTime': 1.1639002267573697, 'ticks': 38, 'clock': {'available': True, 'elapsed': 0.6495011337868482}} levels: {'level': 0.013404136549280882, 'bass': 0.14894117647058824, 'mid': 0.03683823529411766, 'treble': 0, 'binsMax': 105, 'binsSum': 2611}
+act 1 -> audio.act= 1 ctx= running
+act 2 -> audio.act= 2 ctx= running
+act 3 -> audio.act= 3 ctx= running
+act 4 -> audio.act= 4 ctx= running
+act 0 -> audio.act= 0 ctx= running
+SUMMARY: {"total_requests": 11, "external_requests": [], "console_errors": [{"type": "warning", "text": "Oscillator.frequency.value 24899.6 outside nominal range [-22050, 22050]; value will be clamped."}], "pageerrors": []}

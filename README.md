@@ -118,8 +118,8 @@ All programs are hand-written GLSL ES 3.00, compiled at boot with explicit error
   - Eternity — half-time finale: noble bass, soaring lead, four-formant vowel choir, sparkling high bells, glass air and a staged dynamic lift.
 - **Synthesis only:** oscillators, filtered noise, waveshapers, biquads, a procedural stereo convolution impulse, tempo-synced ping-pong delay, compressor and soft-knee limiter. No samples, no TTS, no `speechSynthesis`, no external audio.
 - **Master chain (music only):** 30 Hz HPF → low shelf −10 dB @ 115 Hz → mud cut −2.5 dB @ 320 Hz → +1.5 dB @ 900 Hz → presence +3.5 dB @ 2.8 kHz → high shelf +5 dB @ 5.2 kHz → glue compressor (threshold −14 dB, ratio 2.0:1, attack 28 ms) → master gain 0.88 → soft-knee limiter → output ceiling. **The Oracle and SFX enter after the music EQ**, so their tone is independent of the music bus.
-- **Balance comes from the sources, not just EQ:** kick/sub/bass gains and decays cut, pads high-passed (110–210 Hz) and opened, hats/plucks/leads/bells/choir lifted, a fourth choir formant and brighter shimmer partials added, reverb/delay returns opened up. The music bed now carries its own highs instead of relying on the Oracle's noise: music-only beds measure centroids 904–1522 Hz, bass+sub 14.0–29.8%, and bass−treble band-RMS gaps of 1.6–8.8 dB.
-- **Oracle vocalise:** each transmission is scheduled 2.4 s after its act begins. She is a custom four-formant vocal synthesiser — saw + mellow triangle glottal body, detuned halo and sub-octave into four parallel formant bandpasses (F1–F4), plus a low-passed shaped-noise path for fricatives, plosive bursts and soft breath, with slower formant/amplitude transitions than the first revision. Music ducks to 48% (45% in Eternity) while she speaks. Dry vocal energy above 2.5 kHz is now 5.9–16.8% (was 29–55%). Blind listening/transcription still describes a synthetic, vocoded voice and does not reliably recover the words as plain English speech — so she is presented honestly as a **stylised synthetic vocalise**, the exact words live in the synced captions, and there is **no speech-engine, TTS or word-for-word claim**.
+- **Balance comes from the sources, not just EQ:** kick/sub/bass gains and decays cut, pads high-passed (110–210 Hz) and opened, hats/plucks/leads/bells/choir lifted, a fourth choir formant and brighter shimmer partials added, reverb/delay returns opened up. The music bed now carries its own highs instead of relying on the Oracle's noise: music-only beds measure centroids 869–1721 Hz, bass+sub 13.3–29.9%, and bass−treble band-RMS gaps of 0.4–8.9 dB.
+- **Oracle vocalise:** each transmission is scheduled 2.4 s after its act begins. She is a custom four-formant vocal synthesiser — saw plus a stronger mellow triangle glottal body, detuned halo and minimal sub-octave into four parallel formant bandpasses (F1–F4), plus a low-passed (~4.2 kHz) shaped-noise path for fricatives, plosive bursts and soft breath; the voice chain is HP 115 Hz → low-mid cut −2.8 dB @ 320 Hz → gentle clarity +1.0 dB @ 2.5 kHz → compressor (no presence/air boost, no 190 Hz shelf). Music ducks to 48% (42% in Eternity) and a keyed master presence dip in the 1–4.5 kHz zone carves extra room while she speaks. Dry vocal energy above 2.5 kHz is now 6.4–14.8% (was 29–55%). Blind listening/transcription still describes a synthetic, vocoded voice and does not reliably recover the words as plain English speech — so she is presented honestly as a **stylised synthetic vocalise**, the exact words live in the synced captions, and there is **no speech-engine, TTS or word-for-word claim**.
 - **Captions & clock:** the act clock, caption window and auto-tour are driven by the live `AudioContext` session clock once entered (attract mode uses wall time), so captions and the vocalise cannot drift apart when the audio sink starts late or software frames stall. Auto-tour waits while the Manifesto is open; audio keeps playing.
 - **Audio-reactive visuals:** bass/level drive core pulse, halo brightness, shard/bloom reaction and HUD spectrum.
 
@@ -131,85 +131,85 @@ All tests are reproducible from the repo root (Python 3 + Playwright + ffmpeg ar
 
 ### 1. Functional acceptance — `python3 verify/functional-check.py`
 
-**83/83 checks pass** (desktop 1280×720, keyboard/focus/clock flow, reduced-motion flow, phone 390×844 touch + landscape 844×390), **zero console errors/page errors**, **zero external requests**, 10 same-origin static requests total.
+**85/85 checks pass** (desktop 1280×720, keyboard/focus/clock flow, reduced-motion flow, phone 390×844 touch + landscape 844×390), **zero console errors/page errors**, **zero external requests**, 10 same-origin static requests total.
 
-Covered: WebGL2 + HDR targets, intro/attract + inert HUD, intro layout, rendering before entry, button entry + audio context running + non-silent analyser levels, all five acts via keys, timeline click, arrow keys, Oracle caption timing, auto-tour advance + pause, manual act selection pausing the tour, click + Space surge, drag orbit, wheel zoom, reset, mute/unmute, Manifesto open/Esc close, hide/show UI, real 20 s idle-dim timer + wake, request audit, semantic `<main>`, keyboard Skip CTA, focus trap + `inert` for title dialog and Manifesto, **act clock + real-time captions following the live AudioContext session** (no forced `actTime`), **reduced-motion static camera** and auto-tour off, mobile intro/Orbit/caption layouts, **44 px touch targets in portrait and landscape** (including `#uiReveal`, chapters, Manifesto close and AUTO TOUR), **9.5 px microtype floor checks** in intro/HUD/Manifesto on desktop and phone, touch legend swap, in-flow Manifesto close + 2-line headline, Manifesto AUTO TOUR touch button, tap surge, landscape intro + quote/HUD fit. Report: [`verify/functional-report.json`](verify/functional-report.json).
+Covered: WebGL2 + HDR targets, intro/attract + inert HUD, intro layout, rendering before entry, button entry + audio context running + non-silent analyser levels, all five acts via keys, timeline click, arrow keys, Oracle caption timing, auto-tour advance + pause, manual act selection pausing the tour, click + Space surge, drag orbit, wheel zoom, reset, mute/unmute, Manifesto open/Esc close, hide/show UI, real 20 s idle-dim timer + wake, request audit, semantic `<main>`, keyboard Skip CTA, focus trap + `inert` for title dialog and Manifesto, **act clock + real-time captions following the live AudioContext session** (no forced `actTime`), **reduced-motion static camera** and auto-tour off, mobile intro/Orbit/caption layouts, **44 px touch targets in portrait and landscape** (including `#uiReveal`, chapters, Manifesto close and AUTO TOUR), **9.5 px microtype floor checks** in intro/HUD/Manifesto on desktop and phone, touch legend swap, sticky Manifesto header (Close stays visible at any scroll depth) + 2-line headline, Manifesto AUTO TOUR touch button, tap surge, landscape intro + quote/HUD fit. Report: [`verify/functional-report.json`](verify/functional-report.json).
 
 ### 2. Audio verification — `python3 verify/audio-check.py`
 
-**67/67 checks pass.** Offline renders use the same graph, scheduler and vocalise code as live playback; analysis uses numpy + ffmpeg (EBU R128 loudness, true peak, spectral bands, A-weighted treble share, onset density, pitch, envelope correlation, ducking, brick-wall band RMS) and writes spectrogram/overview sheets to `verify/audio/`.
+**68/68 checks pass.** Offline renders use the same graph, scheduler and vocalise code as live playback; analysis uses numpy + ffmpeg (EBU R128 loudness, true peak, spectral bands, A-weighted treble share, onset density, pitch, envelope correlation, ducking, brick-wall band RMS) and writes spectrogram/overview sheets to `verify/audio/`.
 
 **Full mixes (14 s, stereo 48 kHz, voice-in-mix):**
 
 | Act | Integrated loudness | True peak | RMS | Onsets/s | Band split sub/bass/low-mid/mid/hi-mid/treble/air % |
 |---|---|---|---|---|---|
-| I Genesis | -15.1 LUFS | -2.8 dBFS | -18.8 dBFS | 4.0 | 2.1 / 11.3 / 34.4 / 35.5 / 11.9 / 4.7 / 0.1 |
-| II Awakening | -16.0 LUFS | -1.9 dBFS | -19.0 dBFS | 3.9 | 1.8 / 19.7 / 44.2 / 23.1 / 7.0 / 3.2 / 1.0 |
-| III Orbit | -15.0 LUFS | -1.8 dBFS | -18.3 dBFS | 6.6 | 0.7 / 20.0 / 34.7 / 28.9 / 11.4 / 3.4 / 1.0 |
-| IV Rift | -14.2 LUFS | -1.7 dBFS | -17.2 dBFS | 6.9 | 2.4 / 19.1 / 42.0 / 24.5 / 7.2 / 4.0 / 0.8 |
-| V Eternity | -13.6 LUFS | -1.7 dBFS | -16.8 dBFS | 4.6 | 4.6 / 16.8 / 32.8 / 32.4 / 10.3 / 2.3 / 0.7 |
+| I Genesis | -15.5 LUFS | -3.4 dBFS | -19.2 dBFS | 4.9 | 2.3 / 13.5 / 28.8 / 37.1 / 13.3 / 4.8 / 0.1 |
+| II Awakening | -16.5 LUFS | -1.9 dBFS | -19.5 dBFS | 3.8 | 2.0 / 22.9 / 38.6 / 25.1 / 7.0 / 3.2 / 1.2 |
+| III Orbit | -15.5 LUFS | -1.8 dBFS | -18.8 dBFS | 6.5 | 0.8 / 22.7 / 30.4 / 29.9 / 11.8 / 3.4 / 1.1 |
+| IV Rift | -14.7 LUFS | -1.8 dBFS | -17.7 dBFS | 6.9 | 2.7 / 20.7 / 41.4 / 24.2 / 7.0 / 3.1 / 0.8 |
+| V Eternity | -13.3 LUFS | -2.1 dBFS | -16.9 dBFS | 4.8 | 3.6 / 16.5 / 23.6 / 36.2 / 15.2 / 4.1 / 0.9 |
 
-- 0 clipped samples; true peaks ≤ -1.7 dBFS; integrated loudness -16.0…-13.6 LUFS; all five acts spectrally distinct; no long silence.
-- Oracle wet stems are 3.65–5.05 s of phoneme timeline inside 5.45–6.85 s rendered stems (0.35 s lead-in + tail); median F0 90.6–93.1 Hz.
+- 0 clipped samples; true peaks ≤ -1.8 dBFS; integrated loudness -16.5…-13.3 LUFS; all five acts distinct in rhythm, density and energy (pairwise band profiles differ most pairs; Awakening–Rift are closest by design); no long silence.
+- Oracle wet stems are 3.65–5.05 s of phoneme timeline inside 5.45–6.85 s rendered stems (0.35 s lead-in + tail); median F0 91.1–93.3 Hz.
 
 **Music-only beds (14 s, `includeVoice:false`) — proof the bed is not relying on the Oracle for highs:**
 
 | Act | Loudness | Centroid | A-weighted treble+air | Raw treble+air | >2 kHz | Bass+sub | Bass − treble RMS gap | Band split sub/bass/low-mid/mid/hi-mid/treble/air % |
 |---|---|---|---|---|---|---|---|---|
-| I Genesis | -16.9 LUFS | 1522 Hz | 8.2% | 6.9% | 18.3% | 14.0% | 1.6 dB | 4.3 / 9.7 / 25.5 / 42.2 / 11.4 / 6.6 / 0.3 |
-| II Awakening | -18.9 LUFS | 1123 Hz | 12.8% | 7.0% | 9.6% | 29.8% | 6.8 dB | 5.3 / 24.4 / 41.2 / 19.5 / 2.5 / 4.9 / 2.0 |
+| I Genesis | -16.6 LUFS | 1604 Hz | 10.8% | 8.5% | 22.5% | 13.3% | 0.4 dB | 4.1 / 9.2 / 24.2 / 40.0 / 14.0 / 8.3 / 0.2 |
+| II Awakening | -18.9 LUFS | 1125 Hz | 12.9% | 7.0% | 9.6% | 29.9% | 6.8 dB | 5.4 / 24.5 / 41.3 / 19.3 / 2.5 / 4.9 / 2.1 |
 | III Orbit | -16.9 LUFS | 1413 Hz | 9.2% | 7.2% | 17.6% | 29.4% | 7.1 dB | 2.1 / 27.3 / 23.0 / 30.1 / 10.2 / 5.3 / 2.0 |
-| IV Rift | -15.3 LUFS | 904 Hz | 7.5% | 4.5% | 7.1% | 29.2% | 8.8 dB | 5.0 / 24.2 / 39.4 / 24.3 / 2.6 / 3.1 / 1.3 |
-| V Eternity | -14.3 LUFS | 1295 Hz | 4.6% | 4.5% | 16.3% | 25.7% | 7.9 dB | 7.4 / 18.4 / 14.0 / 44.0 / 11.8 / 3.3 / 1.1 |
+| IV Rift | -15.8 LUFS | 869 Hz | 7.8% | 4.3% | 6.8% | 29.6% | 8.9 dB | 5.5 / 24.1 / 40.8 / 22.8 / 2.5 / 3.0 / 1.3 |
+| V Eternity | -13.2 LUFS | 1721 Hz | 6.6% | 7.1% | 25.6% | 18.0% | 4.0 dB | 5.0 / 13.0 / 10.9 / 45.6 / 18.4 / 5.9 / 1.2 |
 
-- High-band ownership: the Oracle contributes only 4.9–54.5% of the full mix's >2 kHz energy (was 93–99% in the Round-2 audit); the music carries the rest.
+- High-band ownership: the Oracle's excess share of the full mix's >2 kHz energy is at most 49.4% (0.0% in Eternity, where the bed already carries the top; was 93–99% in the Round-2 audit) — the music carries the highs.
 
 **Oracle dry timbre (phoneme window, `voiceOnly + voiceDry`):**
 
 | Act | Dry centroid | >2 kHz | >2.5 kHz | >4.5 kHz |
 |---|---|---|---|---|
-| I Genesis | 1042 Hz | 15.6% | 13.1% | 4.7% |
-| II Awakening | 823 Hz | 11.9% | 8.7% | 2.1% |
-| III Orbit | 866 Hz | 12.8% | 10.0% | 2.2% |
-| IV Rift | 1219 Hz | 19.1% | 16.8% | 7.8% |
-| V Eternity | 665 Hz | 8.8% | 5.9% | 1.4% |
+| I Genesis | 1022 Hz | 15.4% | 12.4% | 3.3% |
+| II Awakening | 851 Hz | 12.5% | 8.5% | 1.5% |
+| III Orbit | 901 Hz | 13.9% | 10.3% | 1.7% |
+| IV Rift | 1136 Hz | 17.8% | 14.8% | 5.3% |
+| V Eternity | 717 Hz | 10.3% | 6.4% | 1.0% |
 
 **Duck depth and voice margin (music-only vs duck-only vs wet voice stem, 14 s):**
 
 | Act | Duck bus | Measured output duck | Voice vs ducked bed (broadband) | 250–4500 Hz | 1–4.5 kHz | 300 ms SNR p10 |
 |---|---|---|---|---|---|---|
-| I Genesis | 48% | −6.29 dB | +12.16 dB | +13.51 dB | +10.20 dB | +7.75 dB |
-| II Awakening | 48% | −6.33 dB | +14.97 dB | +16.34 dB | +18.16 dB | +12.08 dB |
-| III Orbit | 48% | −6.13 dB | +11.68 dB | +13.83 dB | +12.86 dB | +9.88 dB |
-| IV Rift | 48% | −5.91 dB | +8.01 dB | +10.51 dB | +10.85 dB | +3.22 dB |
-| V Eternity | 45% | −6.51 dB | +9.21 dB | +9.61 dB | +6.66 dB | -0.34 dB |
+| I Genesis | 48% | −7.83 dB | +12.61 dB | +14.72 dB | +13.96 dB | +10.35 dB |
+| II Awakening | 48% | −6.79 dB | +14.34 dB | +15.91 dB | +22.20 dB | +11.47 dB |
+| III Orbit | 48% | −6.87 dB | +11.36 dB | +14.24 dB | +17.35 dB | +9.91 dB |
+| IV Rift | 48% | −6.41 dB | +8.16 dB | +11.30 dB | +15.89 dB | +6.28 dB |
+| V Eternity | 42% | −8.70 dB | +10.12 dB | +10.49 dB | +10.84 dB | +6.68 dB |
 
-- Voice-in-mix (Act III full vs no-voice): the 250–4500 Hz difference envelope correlates with the aligned dry stem at **r = 0.985 at 0 ms**, pre-voice residual -49.5 dBFS.
+- Voice-in-mix (Act III full vs no-voice): the 250–4500 Hz difference envelope correlates with the aligned dry stem at **r = 0.976 at 0 ms**, pre-voice residual -49.5 dBFS.
 
 **Long-form music-only renders (25 s, bar RMS dBFS — every act covers its full 22–26 s duration):**
 
 | Act | Bar RMS dBFS (2.5 s bars) | Last 4 bars − first 4 bars |
 |---|---|---|
-| I Genesis | -23.6 · -21.8 · -22.1 · -22.0 · -21.1 · -20.4 · -20.8 · -20.1 · -19.7 · -18.9 | +2.45 dB |
-| II Awakening | -26.2 · -25.1 · -22.3 · -22.7 · -19.2 · -19.4 · -19.9 · -20.0 · -19.0 · -19.5 | +4.49 dB |
-| III Orbit | -22.2 · -21.7 · -20.4 · -21.7 · -18.2 · -20.5 · -18.8 · -20.9 · -18.8 · -20.9 | +1.67 dB |
-| IV Rift | -18.1 · -18.4 · -18.6 · -18.4 · -17.6 · -18.3 · -18.5 · -18.3 · -17.8 · -18.4 | +0.11 dB |
-| V Eternity | -19.7 · -20.1 · -17.6 · -18.1 · -16.6 · -17.9 · -16.9 · -17.1 · -15.9 · -16.6 | +2.23 dB |
+| I Genesis | -23.4 · -21.6 · -21.9 · -21.8 · -20.9 · -20.2 · -20.5 · -19.8 · -19.4 · -18.8 | +2.56 dB |
+| II Awakening | -26.2 · -25.1 · -22.3 · -22.7 · -19.2 · -19.3 · -19.9 · -20.0 · -19.0 · -19.4 | +4.50 dB |
+| III Orbit | -22.2 · -21.7 · -20.3 · -21.6 · -18.2 · -20.4 · -18.8 · -20.9 · -18.8 · -20.8 | +1.67 dB |
+| IV Rift | -18.4 · -18.8 · -18.9 · -18.8 · -17.9 · -18.6 · -18.9 · -18.6 · -18.0 · -18.7 | +0.15 dB |
+| V Eternity | -19.8 · -19.7 · -17.3 · -17.4 · -16.3 · -17.1 · -16.4 · -16.3 · -15.3 · -15.5 | +2.67 dB |
 
 **Offline SFX renders (surge, act-to-act transitions, UI hover/click):**
 
 | SFX | Peak dBFS | RMS dBFS | Centroid Hz | Clipped |
 |---|---|---|---|---|
-| `surge_act0` | -13.7 | -32.8 | 1048 | 0 |
-| `surge_act1` | -13.7 | -32.6 | 1005 | 0 |
-| `surge_act2` | -13.7 | -32.8 | 1005 | 0 |
-| `surge_act3` | -13.7 | -32.7 | 1029 | 0 |
-| `surge_act4` | -13.7 | -32.8 | 1045 | 0 |
-| `transition_0_1` | -12.1 | -28.5 | 617 | 0 |
-| `transition_1_2` | -12.3 | -28.5 | 611 | 0 |
-| `transition_2_3` | -12.0 | -28.6 | 583 | 0 |
-| `transition_3_4` | -12.2 | -28.5 | 697 | 0 |
-| `transition_4_0` | -12.4 | -28.6 | 500 | 0 |
+| `surge_act0` | -13.7 | -32.8 | 1061 | 0 |
+| `surge_act1` | -13.7 | -32.6 | 1025 | 0 |
+| `surge_act2` | -13.7 | -32.7 | 1022 | 0 |
+| `surge_act3` | -13.7 | -32.7 | 1028 | 0 |
+| `surge_act4` | -13.7 | -32.7 | 1057 | 0 |
+| `transition_0_1` | -13.4 | -29.9 | 1200 | 0 |
+| `transition_1_2` | -13.6 | -29.9 | 1200 | 0 |
+| `transition_2_3` | -13.6 | -30.0 | 1165 | 0 |
+| `transition_3_4` | -13.0 | -29.9 | 1363 | 0 |
+| `transition_4_0` | -13.2 | -30.0 | 993 | 0 |
 | `hover` | -38.8 | -64.3 | 1599 | 0 |
 | `click` | -34.6 | -58.0 | 1190 | 0 |
 
@@ -250,15 +250,18 @@ Independent reviewers were given the live URL and repo with a strict "do not inf
 - **Technical validator** — **8.7/10 — NOT PASSED** — [`review/technical-round2/REPORT.md`](review/technical-round2/REPORT.md). P1: microtype-floor claim false (8 px items remained), reveal pill 139×32 px and landscape targets 25–38 px, no CSP/clickjacking protection with an unsupported CSP rationale. P2: wall-clock captions led the real AudioContext session by up to ~2.6 s on this headless host, plus README factual errors. P3: reduced-motion target-height sine still drifted, Manifesto paused the clock while audio continued, `Server` header on Caddy 308/OPTIONS, missing deployment docs.
 - **Audio director** — **6.5/10 — NOT PASSED** — [`review/audio-round2/REPORT.md`](review/audio-round2/REPORT.md). Purity 10/10, arrangement 7/10, **mix/master 4/10**: music-only beds were bass-drowned and dark (centroid 200–336 Hz, treble 0.0–0.3%, bass−treble band gap 20–54 dB; the Oracle supplied 93–99% of >2 kHz energy). Oracle 6/10: framing was honest but 29–55% of dry energy sat above 2.5 kHz and blind listeners heard static/vocoder; Eternity voice sat only +2.4 dB over the bed; README overstated margins and stem durations; Eternity's macro-dynamics were flat.
 
-**Round 3 (this build — fixes in response to all three Round-2 reports):**
-- **Art direction:** Eternity's core is now a dedicated molten-gold vortex dynamo (spiral plasma streams pouring into a compact white-hot eye) and Orbit carries saturated molten belts with deep magnetic grooves and thin cyan lines; core ROI moved from 0.12 saturation / 54% bright-desaturated to ~0.46 / ~11% (Eternity) and ~0.43 / ~13% (Orbit). Portrait camera pushes the engine further down; dark glass plates/scrims protect quote, meta and caption. Custom cursor is a difference-blended white dot + ring. Idle dim softened (20 s, hero 86%, chrome 66%).
-- **HUD, touch & accessibility:** every literal font size is now ≥9.5 px on all breakpoints; reveal pill 44 px; landscape topbar, chapter buttons, Manifesto close and AUTO TOUR are 44 px; touch legend replaces keyboard shortcuts on coarse pointers; mobile intro shade lightened; Manifesto close keeps focus returning to `aboutBtn`; reduced motion also gates the target-height sine and snaps camera/mood damping; `.is-soft` animation timing yields to `prefers-reduced-motion`; Manifesto no longer pauses the act clock (audio keeps running; auto-tour waits while the modal is open).
-- **Clock & security:** once entered, the act clock, captions and auto-tour run from `AudioEngine.getSessionClock()` (the live `AudioContext` session clock), so captions/vocalise stay locked even when the audio sink starts late or software frames stall. Caddy now serves a strict `Content-Security-Policy` (`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`) plus `X-Frame-Options: DENY`; the inaccurate CSP rationale is gone.
-- **Music & mix:** music-only beds rebalanced end-to-end — kick/sub/bass cut and softened, pads high-passed and opened up, hats/plucks/leads/bells/choir lifted, 4th choir formant, brighter delay/reverb, mud cut + high-shelf master EQ, gentle 2.0:1 glue; Oracle now bypasses the music master EQ. Measured result (music-only 14 s): centroids 904–1523 Hz, bass+sub 14–35%, bass−treble gap 1.6–8.8 dB, A-weighted treble+air 4.4–12.7% (see table below). Eternity gained a real dynamic arc (+2.2 dB from bars 1–4 to 7–10; Awakening +4.5 dB, Orbit +1.7 dB, Genesis +2.3 dB).
-- **Oracle vocalise:** four-formant voice (F1–F4) with saw + mellow triangle glottal body, slower formant/amplitude transitions, 4th formant, low-passed noise path, rebalanced frication/burst/breath gains, voice presence/air EQ removed, deeper finale duck. Dry energy above 2.5 kHz dropped to 5–16%; the Oracle now sits clearly above the ducked bed (measured per-act margins below). The honest framing is unchanged: a stylised synthetic **vocalise** with caption-carried words — no speech engine, no TTS, no word-for-word claim.
-- **Verification:** audio suite extended from 33 to 67 checks (music-only tonal balance, dry voice timbre, duck depth and voice margin per act, high-band ownership, 25 s music-only evolution renders, offline SFX renders, live engine). Functional suite extended to 81 checks (microtype floor, reveal pill, landscape touch targets, audio-session clock + caption sync). Added `verify/docs-check.py` to keep README numbers consistent with source and reports.
+**Round 3 (independent reviews of commit `b8e2592` — all three NOT PASSED, reports kept as history):**
+- **Visual critic** — **9.3/10 — NOT PASSED** — [`review/visual-round3/REVIEW.md`](review/visual-round3/REVIEW.md). P1: on mobile the Manifesto's only Close button scrolled 600 px out of view (full-width panel, no tappable backdrop); the mobile intro still buried the 3D hero behind the description/CTA stack with a large dead upper band. P2: core-marker arcs painted over the Oracle caption; Rift kicker collided with a bright streak at early act time; large shards read as flat pale triangles in Awakening/Rift; telemetry headed `Æ-01 / LIVE` while the marker updated to `Æ-02…05`; 56 px hover ring veiled the CTA label; no touch gesture hint on the HUD; soft tier visibly soft.
+- **Technical validator** — **9.5/10 — NOT PASSED** — [`review/technical-round3/REPORT.md`](review/technical-round3/REPORT.md). Five categories 10/10 (purity, hosting/TLS/headers/sync, 3D engine & art direction, procedural music, procedural vocalise + honesty); remaining: FOV still damped under reduced motion; act clock dropped one frame on enter/setAct; README Round-3 summary slips and stale harness copy; reports straddled an audio comment edit; 7 Chrome oscillator warnings from >Nyquist Eternity shimmer partials; invalid `?quality=` fell back to `high` even on SwiftShader; `toggleMute` with no AudioContext announced "SOUND ARMED" before failing; evidence freshness.
+- **Audio director** — **8.9/10 — NOT PASSED** — [`review/audio-round3/REPORT.md`](review/audio-round3/REPORT.md). Purity **10**, composition **9**, mix/master **8**, SFX/transitions **9**, Oracle design + framing **8**, live integration **9**, verification/claims **9**. P1: Eternity Oracle masking (1–4.5 kHz margin +6.69 dB, 300 ms SNR p10 −0.40 dB); Eternity top end borderline (A-weighted treble+air 4.56%); Oracle still heard blind as buzzy/muddy vocoder and Rift dry stem brightest over the darkest bed; Eternity shimmer partials exceeded Nyquist. P2/P3: first-frame clock delta, non-bit-exact wording, stale harness copy, “all five acts spectrally distinct” overstatement, Rift flat macro-dynamics (+0.11 dB), sub-heavy transitions.
 
-Fresh independent Round-3 reviews live in [`review/visual-round3/`](review/visual-round3/), [`review/technical-round3/`](review/technical-round3/) and [`review/audio-round3/`](review/audio-round3/) — results recorded below when returned.
+**Round 4 (this build — fixes in response to all three Round-3 reports):**
+- **Mobile & Manifesto:** `.about-top` is now a sticky full-width dark-glass bar (no content peeks above it) holding the 44 px CLOSE button at any scroll depth. The phone intro is recomposed as a poster: title + description at the top, a **clear 3D band** with the engine framed larger and higher (portrait attract camera `dist ×1.20`, `targetY +0.78`), the CTA stack and footer below, and a lighter mid shade with a stronger top scrim.
+- **Desktop polish:** `.caption` now paints above the core marker; the hero scrim is radial-only (no blur-rectangle edge) with a kicker text-shadow and a soft glass status plate; obsidian shards are darker with tighter Fresnel and a crisp white rim; the hover cursor is an outline-only 46 px ring; telemetry reads `UNIT Æ-01 / LIVE`; a transient touch gesture hint fades in above the timeline after entering (hidden while the Oracle caption is on).
+- **Clock & robustness:** the act clock jumps to the audio session's elapsed time on the first available frame after enter/setAct (no one-frame lag); FOV snaps under `prefers-reduced-motion` (and is covered by the static-camera test); invalid `?quality=` falls back to the detected tier (`soft` on software GL); `toggleMute` reports the real `start()` outcome (no transient “SOUND ARMED”); console **errors and warnings** are both asserted zero; all shimmer partials are skipped above 0.45 × sampleRate.
+- **Audio:** Eternity duck 42% plus a **voice-keyed dynamic presence dip** (music peaking @ 2.8 kHz swept from +3.5 dB to −4.8 dB while the Oracle speaks) for every act; Eternity glass air plays from the opening chord with 2×/3×/3.985× shimmer partials (all below Nyquist), brighter bells, trimmed sub root; Rift bed brightened, loop 0 restrained and loop 1+ lifted; Oracle glottal blend softened (saw 0.64 + triangle 0.66, sub-octave 0.025), 4th formant + noise path low-passed at 4.2 kHz, fricatives/bursts trimmed, voice chain = HP 115 Hz → low-mid cut −2.8 dB @ 320 Hz → gentle +1.0 dB @ 2.5 kHz (no presence/air boosts), voice input 2.25; the vocalise sustains a soft hum through phrase pauses; transitions are less sub-heavy and transient noise is seeded.
+
+Fresh independent Round-4 reviews live in [`review/visual-round4/`](review/visual-round4/), [`review/technical-round4/`](review/technical-round4/) and [`review/audio-round4/`](review/audio-round4/) — results recorded below when returned.
 
 ---
 

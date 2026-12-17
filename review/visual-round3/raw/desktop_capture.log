@@ -1,0 +1,23 @@
+/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/visual-round3/scripts/capture_desktop.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  record = {"url": URL, "viewport": "1440x900", "dpr": 1, "shots": [], "console": [], "pageerrors": [], "started": datetime.datetime.utcnow().isoformat()+"Z"}
+ENV {'quality': 'high', 'softwareGL': False, 'glRenderer': 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Direct3D11 vs_5_0 ps_5_0, D3D11)', 'renderScale': 1, 'sceneW': 1440, 'sceneH': 900, 'canvasW': 1440, 'canvasH': 900, 'finePointer': True, 'isTouch': False, 'dpr': 1}
+/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/visual-round3/scripts/capture_desktop.py:60: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  rec.update({"name": name, "file": p, "secs": round(time.time()-t, 2), "utc": datetime.datetime.utcnow().isoformat()+"Z"})
+SHOT desktop-intro 11.95 s act 2 4.000900000000003 surge 0 caption 0 False
+SHOT desktop-intro-cta-hover 10.95 s act 2 4.700900000000001 surge 0 caption 0 False
+SHOT desktop-act1-genesis 26.61 s act 0 12.599999999999998 surge 0 caption 0 False
+SHOT desktop-act1-genesis-caption 20.8 s act 0 4.1 surge 0 caption 1 True
+SHOT desktop-act2-awakening 33.49 s act 1 12.699999999999998 surge 0 caption 0 False
+SHOT desktop-act2-awakening-caption 29.58 s act 1 4.1 surge 0 caption 1 True
+SHOT desktop-act3-orbit 33.55 s act 2 12.699999999999998 surge 0 caption 0 False
+SHOT desktop-act3-orbit-caption 16.11 s act 2 4.1 surge 0 caption 1 True
+SHOT desktop-act4-rift 26.06 s act 3 12.699999999999998 surge 0 caption 0 False
+SHOT desktop-act4-rift-caption 24.51 s act 3 4.1 surge 0 caption 1 True
+SHOT desktop-act5-eternity 20.62 s act 4 12.699999999999998 surge 0 caption 0 False
+SHOT desktop-act5-eternity-caption 17.26 s act 4 4.1 surge 0 caption 1 True
+SHOT desktop-orbit-surge 19.12 s act 2 11.099999999999998 surge 0.341 caption 0 False
+SHOT desktop-manifesto-top 25.48 s act 2 12.999999999999996 surge 0 caption 0 False
+SHOT desktop-manifesto-bottom 18.34 s act 2 13.499999999999995 surge 0 caption 0 False
+/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/visual-round3/scripts/capture_desktop.py:152: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  record["finished"] = datetime.datetime.utcnow().isoformat()+"Z"
+DONE 2026-12-17T03:07:23.411021Z errors [] console_count 0

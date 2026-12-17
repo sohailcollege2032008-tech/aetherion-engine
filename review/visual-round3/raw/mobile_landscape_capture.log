@@ -1,0 +1,17 @@
+/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/visual-round3/scripts/capture_mobile_landscape.py:18: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  record = {"url": URL, "shots": [], "console": [], "pageerrors": [], "started": datetime.datetime.utcnow().isoformat()+"Z"}
+ENV mobile ready 13.16 {'quality': 'high', 'softwareGL': False, 'renderScale': 1, 'sceneW': 780, 'sceneH': 1688, 'canvasW': 780, 'canvasH': 1688, 'dpr': 2, 'isTouch': True, 'finePointer': False, 'cls': 'is-intro is-touch is-muted is-ready'}
+/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/visual-round3/scripts/capture_mobile_landscape.py:80: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  rec.update({"name": name, "file": p, "secs": round(time.time()-t,2), "utc": datetime.datetime.utcnow().isoformat()+"Z"})
+SHOT mobile-intro 37.53 s act 2 4.23 cls is-intro is-touch is-muted is-ready cap 0 False
+SHOT mobile-orbit 38.48 s act 2 12.72 cls is-touch is-ready is-entered cap 0 False
+SHOT mobile-orbit-caption 31.97 s act 2 4.23 cls is-touch is-ready is-entered cap 1 True
+SHOT mobile-manifesto-top 37.87 s act 2 12.93 cls is-touch is-ready is-entered about-open cap 0 False
+SHOT mobile-manifesto-bottom 38.09 s act 2 13.55 cls is-touch is-ready is-entered about-open cap 0 False
+ENV landscape ready 10.42 {'quality': 'high', 'softwareGL': False, 'renderScale': 1, 'sceneW': 1688, 'sceneH': 780, 'canvasW': 1688, 'canvasH': 780, 'dpr': 2, 'isTouch': True, 'finePointer': False, 'cls': 'is-intro is-touch is-muted is-ready'}
+SHOT landscape-intro 33.75 s act 2 4.22 cls is-intro is-touch is-muted is-ready cap 0 False
+SHOT landscape-orbit 24.33 s act 2 12.55 cls is-touch is-ready is-entered cap 0 False
+SHOT landscape-orbit-caption 22.01 s act 2 4.47 cls is-touch is-ready is-entered cap 1 True
+/home/ubuntu/.t3/scratch/2026-12-16-goal-3d-s-tier-5-b8da3eac/review/visual-round3/scripts/capture_mobile_landscape.py:158: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  record["finished"] = datetime.datetime.utcnow().isoformat()+"Z"
+DONE 2026-12-17T03:05:38.211302Z errors []

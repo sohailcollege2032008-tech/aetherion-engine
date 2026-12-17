@@ -77,7 +77,8 @@ class AetherionApp {
     this.softwareGL = /swiftshader|llvmpipe|software|softpipe|basic render/i.test(glRenderer);
     const qParam = params.get('quality');
     const knownQ = ['ultra', 'high', 'balanced', 'low', 'soft'];
-    this.quality = qParam ? (knownQ.includes(qParam.toLowerCase()) ? qParam.toLowerCase() : 'high') : (this.softwareGL ? 'soft' : 'high');
+    const qRaw = qParam ? qParam.toLowerCase() : '';
+    this.quality = knownQ.includes(qRaw) ? qRaw : (this.softwareGL ? 'soft' : 'high'); // invalid ?quality= falls back to the detected default tier
     const qualityMap = {
       ultra: { base: 1.0, floor: 1.0, adaptive: false },
       high: { base: 1.0, floor: 0.76, adaptive: params.get('adaptive') !== '0' },
@@ -110,6 +111,7 @@ class AetherionApp {
     this.frameCount = 0;
     this.lastFrame = 0;
     this._audioElapsedPrev = null;
+    this._syncActClock = false;
     this.cssW = Math.max(1, innerWidth);
     this.cssH = Math.max(1, innerHeight);
     this.sceneW = 1;
@@ -567,6 +569,7 @@ class AetherionApp {
       this.captionVisible = false;
       d.caption.classList.remove('is-visible');
     }
+    d.body.classList.toggle('caption-on', show);
   }
 
   updateTelemetry(dt) {
@@ -922,6 +925,7 @@ class AetherionApp {
     this.actIndex = i;
     this.actTime = 0;
     this._audioElapsedPrev = null;
+    this._syncActClock = true;
     this.captionAct = -1;
     this.captionVisible = false;
     this.applyActUI(i, false);
@@ -933,26 +937,30 @@ class AetherionApp {
   }
 
   startAudioFor(index) {
-    if (!this.audio) return;
+    if (!this.audio) return Promise.resolve(false);
     try {
       const res = this.audio.start(index);
       this.audioStarted = true;
       this.audioMuted = false;
       // audio.start(act) already starts that act's score and schedules its oracle line.
-      Promise.resolve(res).then((ok) => {
+      return Promise.resolve(res).then((ok) => {
         if (ok === false) {
           this.audioStarted = false;
           this.updateSoundUI();
+          return false;
         }
+        return true;
       }).catch((err) => {
         console.warn('[ÆTHERION] audio start failed:', err);
         this.audioStarted = false;
         this.updateSoundUI();
+        return false;
       });
     } catch (err) {
       console.warn('[ÆTHERION] audio start failed:', err);
       this.audioStarted = false;
       this.updateSoundUI();
+      return Promise.resolve(false);
     }
   }
 
@@ -970,6 +978,7 @@ class AetherionApp {
     this.actIndex = i;
     this.actTime = Number.isFinite(opts.atTime) ? Math.max(0, opts.atTime) : 0;
     this._audioElapsedPrev = null;
+    this._syncActClock = (opts.syncAudio !== false && !!this.audio && this.audioStarted);
     this.captionAct = -1;
     this.captionVisible = false;
     this.applyActUI(i, false);
@@ -1012,10 +1021,21 @@ class AetherionApp {
       return;
     }
     if (!this.audioStarted) {
-      this.startAudioFor(this.actIndex);
       this.audioMuted = false;
-      this.showToast('SOUND ARMED');
-      this.updateSoundUI();
+      const pending = this.startAudioFor(this.actIndex);
+      // Do not announce "armed" before the AudioContext actually starts; report the real outcome.
+      Promise.resolve(pending).then((ok) => {
+        if (ok) {
+          this.audioMuted = false;
+          this.updateSoundUI();
+          this.showToast('SOUND ON');
+        } else {
+          this.audioStarted = false;
+          this.audioMuted = false;
+          this.updateSoundUI();
+          this.showToast('AUDIO UNAVAILABLE IN THIS BROWSER');
+        }
+      });
       return;
     }
     this.audioMuted = !this.audioMuted;
@@ -1139,7 +1159,14 @@ class AetherionApp {
       const sc = this.audio.getSessionClock();
       if (sc && sc.available) {
         const prev = this._audioElapsedPrev;
-        clockDt = (prev === null || sc.elapsed < prev) ? 0 : clamp(sc.elapsed - prev, 0, 30.0);
+        if (prev === null || sc.elapsed < prev) {
+          // First frame of a freshly entered/synced audio session: jump straight to the audio session's elapsed
+          // time so a slow first frame on a software renderer cannot drop the opening interval.
+          if (this._syncActClock) { this.actTime = sc.elapsed; this._syncActClock = false; }
+          clockDt = 0;
+        } else {
+          clockDt = clamp(sc.elapsed - prev, 0, 30.0);
+        }
         this._audioElapsedPrev = sc.elapsed;
       } else {
         // Audio session exists but is starting/suspended: freeze the act clock with it.
@@ -1148,6 +1175,7 @@ class AetherionApp {
       }
     } else if (this.attract) {
       this._audioElapsedPrev = null;
+      this._syncActClock = false;
     }
 
     this.time += dt;
@@ -1241,14 +1269,17 @@ class AetherionApp {
     let yaw = c.yaw + (t * drift + 0.055 * Math.sin(t * 0.125 + 0.3)) * motion + (this.attract ? 0 : this.userYaw);
     let pitch = c.pitch + 0.024 * Math.sin(t * 0.165 + 0.9) * motion + (this.attract ? 0 : this.userPitch);
     let dist = c.dist + (c.introDolly * Math.exp(-t * 0.21) + 0.22 * Math.sin(t * 0.105 + 0.2)) * motion;
-    dist *= 1 + 0.33 * portrait;
+    dist *= 1 + (this.attract ? 0.20 : 0.33) * portrait;
     dist *= 1 - 0.09 * shortLand;
     if (!this.attract) dist *= this.userZoom;
     // In portrait the engine sits lower on screen, beneath the title block.
     pitch = clamp(pitch + 0.035 * portrait, 0.025, 0.63);
     dist = clamp(dist, 4.4, 20.5);
     const targetX = -1.02 * wide;
-    const targetY = c.targetY + 0.98 * portrait + 0.042 * Math.sin(t * 0.09 + 0.4) * motion;
+    // Portrait attract (title card) frames the engine larger and higher so it reads in the clear band
+    // between the copy and the CTA stack; normal portrait pushes it lower beneath the title block.
+    const pTarget = this.attract ? 0.78 * portrait : 0.98 * portrait;
+    const targetY = c.targetY + pTarget + 0.042 * Math.sin(t * 0.09 + 0.4) * motion;
 
     const k = (this.dbg.includes('snap') || this.reducedMotion) ? 1000 : 1.25;
     const ks = (this.dbg.includes('snap') || this.reducedMotion) ? 1000 : 1.0;
@@ -1257,7 +1288,7 @@ class AetherionApp {
     this.cam.dist = damp(this.cam.dist, dist, k, dt);
     this.cam.targetX = damp(this.cam.targetX, targetX, ks, dt);
     this.cam.targetY = damp(this.cam.targetY, targetY, k, dt);
-    this.cam.fov = damp(this.cam.fov, c.fov + 5.0 * portrait, this.dbg.includes('snap') ? 1000 : 1.3, dt);
+    this.cam.fov = damp(this.cam.fov, c.fov + 5.0 * portrait, (this.dbg.includes('snap') || this.reducedMotion) ? 1000 : 1.3, dt);
 
     const cam = this.cam;
     const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
